@@ -21,41 +21,52 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # Optional: if the signing key is stored as repo secrets, the APK is signed here.
+      # Without them an unsigned APK is produced and signed outside GitHub.
       - name: Decode signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then echo "KEYSTORE_BASE64 secret is missing"; exit 1; fi
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/dockby.jks"
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/dockby.jks"
+            echo "KEYSTORE_FILE=$RUNNER_TEMP/dockby.jks" >> "$GITHUB_ENV"
+          fi
 
-      - name: Build signed release APK
+      - name: Build release APK
         env:
-          KEYSTORE_FILE: ${{ runner.temp }}/dockby.jks
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           VERSION_CODE: ${{ github.run_number }}
-        run: ./gradlew --no-daemon --stacktrace assembleRelease
-
-      - name: Check signature
         run: |
-          cp app/build/outputs/apk/release/app-release.apk Dockby.apk
-          APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
-          "$APKSIGNER" verify --print-certs Dockby.apk | tee signature.txt
-          "$ANDROID_HOME"/build-tools/*/aapt2 dump badging Dockby.apk 2>/dev/null | head -3 | tee -a signature.txt || true
+          set -o pipefail
+          mkdir -p out
+          ./gradlew --no-daemon --stacktrace assembleRelease 2>&1 | tee out/build.log
+
+      - name: Collect output
+        if: always()
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/release/*.apk out/ 2>/dev/null || true
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
+          cp "${BT}lib/apksigner.jar" out/ 2>/dev/null || true
+          for f in out/*.apk; do
+            if [ -f "$f" ]; then "${BT}aapt2" dump badging "$f" | head -5 > out/badging.txt || true; fi
+          done
+          echo "run ${{ github.run_number }} sha ${{ github.sha }} status ${{ job.status }}" > out/run.txt
+          rm -f "$RUNNER_TEMP/dockby.jks"
+
+      - name: Publish to build-output branch
+        if: always()
+        run: |
+          cd out
+          git init -q -b build-output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Build ${{ github.run_number }} of ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" build-output
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: Dockby
-          path: |
-            Dockby.apk
-            signature.txt
-
-      - name: Publish release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          TAG="build-${{ github.run_number }}"
-          gh release create "$TAG" Dockby.apk signature.txt --title "Dockby build ${{ github.run_number }}" --notes "Signed APK for com.ry4nyeo.dockby" --target "${{ github.sha }}"
-
-      - name: Remove signing key
-        if: always()
-        run: rm -f "$RUNNER_TEMP/dockby.jks"
+          path: out/
