@@ -51,6 +51,9 @@ adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
 adb shell cmd notification allow_listener $PKG/$PKG.DockListenerService
 adb shell settings put system screen_off_timeout 1800000
 adb shell settings put secure immersive_mode_confirmations confirmed
+# Do not let "<system app> isn't responding" dialogs from the slow CI emulator cover the screen.
+adb shell settings put global hide_error_dialogs 1
+adb shell settings put system time_12_24 24
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
 sleep 2
