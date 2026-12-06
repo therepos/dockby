@@ -22,9 +22,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="A clock and the messages that need you, shown while your phone charges in landscape. Finish the steps below, then put the phone on its charger sideways and lock it."
+            android:text="A clock and the messages that need you, shown while your phone charges on a stand. Finish the steps below, then put the phone on its charger, sideways or upright, and lock it."
             android:textColor="@color/text_2"
-            android:textSize="15sp" />
+            android:textSize="14sp" />
 
         <TextView
             android:layout_width="match_parent"
@@ -35,174 +35,174 @@
             android:text="SETUP"
             android:textColor="@color/text_3"
             android:textSize="13sp" />
-            <LinearLayout
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/setup_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/setup_card"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:fontFamily="sans-serif-medium"
+                android:text="1. Notification access"
+                android:textColor="@color/text"
+                android:textSize="16sp" />
 
-                <TextView
-                    android:id="@+id/notif_title"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="1. Notification access"
-                    android:textColor="@color/text"
-                    android:textSize="16sp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Lets Dockby read your notifications so it can show them. If the switch is greyed out, go to Settings, Apps, Dockby, tap the three dots at the top right and choose Allow restricted settings, then come back."
-                    android:textColor="@color/text_2"
-                    android:textSize="14sp" />
-
-                <TextView
-                    android:id="@+id/notif_status"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:fontFamily="sans-serif-medium"
-                    android:textColor="@color/accent"
-                    android:textSize="14sp" />
-
-                <Button
-                    android:id="@+id/notif_button"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:minHeight="48dp"
-                    android:text="Open notification access" />
-            </LinearLayout>
-            <LinearLayout
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/setup_card"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:layout_marginTop="4dp"
+                android:text="Lets Dockby read your notifications so it can show them. If the switch is greyed out, go to Settings, Apps, Dockby, tap the three dots at the top right and choose Allow restricted settings, then come back."
+                android:textColor="@color/text_2"
+                android:textSize="14sp" />
 
-                <TextView
-                    android:id="@+id/overlay_title"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="2. Appear on top"
-                    android:textColor="@color/text"
-                    android:textSize="16sp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Lets Dockby open by itself when the phone is charging, sideways and locked."
-                    android:textColor="@color/text_2"
-                    android:textSize="14sp" />
-
-                <TextView
-                    android:id="@+id/overlay_status"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:fontFamily="sans-serif-medium"
-                    android:textColor="@color/accent"
-                    android:textSize="14sp" />
-
-                <Button
-                    android:id="@+id/overlay_button"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:minHeight="48dp"
-                    android:text="Open appear on top" />
-            </LinearLayout>
-            <LinearLayout
+            <TextView
+                android:id="@+id/notif_status"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/setup_card"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:layout_marginTop="8dp"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/accent"
+                android:textSize="14sp" />
 
-                <TextView
-                    android:id="@+id/cal_title"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="3. Calendar (optional)"
-                    android:textColor="@color/text"
-                    android:textSize="16sp" />
+            <Button
+                android:id="@+id/notif_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:minHeight="48dp"
+                android:text="Open notification access" />
+        </LinearLayout>
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Shows your next event under the clock."
-                    android:textColor="@color/text_2"
-                    android:textSize="14sp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/setup_card"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-                <TextView
-                    android:id="@+id/cal_status"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:fontFamily="sans-serif-medium"
-                    android:textColor="@color/accent"
-                    android:textSize="14sp" />
-
-                <Button
-                    android:id="@+id/cal_button"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:minHeight="48dp"
-                    android:text="Allow calendar" />
-            </LinearLayout>
-            <LinearLayout
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/setup_card"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:fontFamily="sans-serif-medium"
+                android:text="2. Appear on top"
+                android:textColor="@color/text"
+                android:textSize="16sp" />
 
-                <TextView
-                    android:id="@+id/batt_title"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="4. Battery (optional)"
-                    android:textColor="@color/text"
-                    android:textSize="16sp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Lets Dockby open by itself when the phone is charging, standing and locked."
+                android:textColor="@color/text_2"
+                android:textSize="14sp" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Stops Samsung from putting Dockby to sleep in the background."
-                    android:textColor="@color/text_2"
-                    android:textSize="14sp" />
+            <TextView
+                android:id="@+id/overlay_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/accent"
+                android:textSize="14sp" />
 
-                <TextView
-                    android:id="@+id/batt_status"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:fontFamily="sans-serif-medium"
-                    android:textColor="@color/accent"
-                    android:textSize="14sp" />
+            <Button
+                android:id="@+id/overlay_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:minHeight="48dp"
+                android:text="Open appear on top" />
+        </LinearLayout>
 
-                <Button
-                    android:id="@+id/batt_button"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:minHeight="48dp"
-                    android:text="Allow background use" />
-            </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/setup_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="3. Calendar (optional)"
+                android:textColor="@color/text"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Shows your next three events under the clock."
+                android:textColor="@color/text_2"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/cal_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/accent"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/cal_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:minHeight="48dp"
+                android:text="Allow calendar" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/setup_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="4. Battery (optional)"
+                android:textColor="@color/text"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Stops Samsung from putting Dockby to sleep in the background."
+                android:textColor="@color/text_2"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/batt_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/accent"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/batt_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:minHeight="48dp"
+                android:text="Allow background use" />
+        </LinearLayout>
 
         <TextView
             android:layout_width="match_parent"
@@ -210,7 +210,7 @@
             android:layout_marginTop="28dp"
             android:fontFamily="sans-serif-medium"
             android:letterSpacing="0.06"
-            android:text="OPTIONS"
+            android:text="WHEN IT OPENS"
             android:textColor="@color/text_3"
             android:textSize="13sp" />
 
@@ -218,11 +218,56 @@
             android:id="@+id/switch_auto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
             android:minHeight="56dp"
-            android:text="Open automatically when charging sideways"
+            android:text="Open automatically when charging on a stand"
             android:textColor="@color/text"
             android:textSize="16sp" />
+
+        <Switch
+            android:id="@+id/switch_upright"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:text="Also open when the phone stands upright"
+            android:textColor="@color/text"
+            android:textSize="16sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.06"
+            android:text="CLOCK"
+            android:textColor="@color/text_3"
+            android:textSize="13sp" />
+
+        <Switch
+            android:id="@+id/switch_analog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:text="Analog clock"
+            android:textColor="@color/text"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/button_city"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="52dp"
+            android:text="Second clock: Off" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.06"
+            android:text="NOTIFICATIONS"
+            android:textColor="@color/text_3"
+            android:textSize="13sp" />
 
         <Switch
             android:id="@+id/switch_previews"
@@ -246,6 +291,138 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
+            android:text=""
+            android:textColor="@color/text_2"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.06"
+            android:text="POMODORO TIMER"
+            android:textColor="@color/text_3"
+            android:textSize="13sp" />
+
+        <Switch
+            android:id="@+id/switch_pomo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:text="Show pomodoro timer"
+            android:textColor="@color/text"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/button_focus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="52dp"
+            android:text="Focus: 25 min" />
+
+        <Button
+            android:id="@+id/button_short"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="52dp"
+            android:text="Short break: 5 min" />
+
+        <Button
+            android:id="@+id/button_long"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="52dp"
+            android:text="Long break: 15 min" />
+
+        <Button
+            android:id="@+id/button_rounds"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="52dp"
+            android:text="Rounds before a long break: 4" />
+
+        <Switch
+            android:id="@+id/switch_pomo_auto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:text="Start the next session automatically"
+            android:textColor="@color/text"
+            android:textSize="16sp" />
+
+        <Switch
+            android:id="@+id/switch_chime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:text="Chime when time is up"
+            android:textColor="@color/text"
+            android:textSize="16sp" />
+
+        <Switch
+            android:id="@+id/switch_vibrate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:text="Vibrate when time is up"
+            android:textColor="@color/text"
+            android:textSize="16sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.06"
+            android:text="TOUCH LOCK"
+            android:textColor="@color/text_3"
+            android:textSize="13sp" />
+
+        <Switch
+            android:id="@+id/switch_lock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:text="Lock touches after 10 seconds"
+            android:textColor="@color/text"
+            android:textSize="16sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.06"
+            android:text="HOW TO USE"
+            android:textColor="@color/text_3"
+            android:textSize="13sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Timer: tap to start or pause, hold to reset, double-tap to skip to the next session. Tap 25, 5 or 15 to switch session."
+            android:textColor="@color/text_2"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Notifications: tap to open, swipe sideways to clear from the phone."
+            android:textColor="@color/text_2"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Padlock (top corner): tap to lock touches, hold to unlock."
             android:textColor="@color/text_2"
             android:textSize="14sp" />
 
@@ -253,9 +430,17 @@
             android:id="@+id/button_preview"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="24dp"
             android:minHeight="52dp"
             android:text="Preview Dockby now" />
+
+        <Button
+            android:id="@+id/button_demo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="52dp"
+            android:text="Preview with sample content" />
 
         <TextView
             android:id="@+id/version"

@@ -15,7 +15,8 @@ data class DockItem(
     val postTime: Long,
     val priority: Boolean,
     val kind: Int,
-    val contentIntent: PendingIntent?
+    val contentIntent: PendingIntent?,
+    val clearable: Boolean
 ) {
     companion object {
         const val KIND_CHAT = 0
@@ -29,7 +30,9 @@ object DockState {
     @Volatile var items: List<DockItem> = emptyList()
     @Volatile var listenerConnected = false
     @Volatile var charging = false
-    @Volatile var landscape = false
+
+    /** One of the OrientationClassifier values. */
+    @Volatile var orientation = OrientationClassifier.NONE
 
     /** The user left the charging screen (back, home, opened a notification). */
     @Volatile var dismissed = false
@@ -38,9 +41,16 @@ object DockState {
     @Volatile var suppressed = false
 
     @Volatile var standbyAlive = false
+    @Volatile var standbyVisible = false
 
     /** Set by the listener service; asks it to rebuild the list (for example after options change). */
     @Volatile var requestRefresh: Runnable? = null
+
+    /** Set by the listener service; clears a notification from the phone by its key. */
+    @Volatile var cancelNotification: ((String) -> Unit)? = null
+
+    /** Uptime of the last pomodoro session change, so the screen can pulse. */
+    @Volatile var pomodoroPulseAt = 0L
 
     private val main = Handler(Looper.getMainLooper())
     private val listeners = CopyOnWriteArraySet<Runnable>()
@@ -56,25 +66,69 @@ object DockState {
     fun notifyChanged() {
         main.post { for (l in listeners) l.run() }
     }
+
+    /** True when the phone is propped up in a way Dockby should show for. */
+    fun standing(c: Context): Boolean = when (orientation) {
+        OrientationClassifier.LANDSCAPE -> true
+        OrientationClassifier.UPRIGHT -> Prefs.openUpright(c)
+        else -> false
+    }
 }
 
 object Prefs {
     private const val FILE = "dockby"
-    private const val KEY_PREVIEWS = "show_previews"
-    private const val KEY_AUTO = "auto_launch"
-    private const val KEY_APPS = "attention_apps"
+    const val CLOCK_DIGITAL = "digital"
+    const val CLOCK_ANALOG = "analog"
 
-    private fun sp(c: Context) = c.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+    fun sp(c: Context) = c.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
-    fun showPreviews(c: Context) = sp(c).getBoolean(KEY_PREVIEWS, true)
-    fun setShowPreviews(c: Context, v: Boolean) = sp(c).edit().putBoolean(KEY_PREVIEWS, v).apply()
+    private fun bool(c: Context, key: String, def: Boolean) = sp(c).getBoolean(key, def)
+    private fun setBool(c: Context, key: String, v: Boolean) = sp(c).edit().putBoolean(key, v).apply()
+    private fun int(c: Context, key: String, def: Int) = sp(c).getInt(key, def)
+    private fun setInt(c: Context, key: String, v: Int) = sp(c).edit().putInt(key, v).apply()
 
-    fun autoLaunch(c: Context) = sp(c).getBoolean(KEY_AUTO, true)
-    fun setAutoLaunch(c: Context, v: Boolean) = sp(c).edit().putBoolean(KEY_AUTO, v).apply()
+    fun showPreviews(c: Context) = bool(c, "show_previews", true)
+    fun setShowPreviews(c: Context, v: Boolean) = setBool(c, "show_previews", v)
+
+    fun autoLaunch(c: Context) = bool(c, "auto_launch", true)
+    fun setAutoLaunch(c: Context, v: Boolean) = setBool(c, "auto_launch", v)
+
+    fun openUpright(c: Context) = bool(c, "open_upright", true)
+    fun setOpenUpright(c: Context, v: Boolean) = setBool(c, "open_upright", v)
+
+    fun analogClock(c: Context) = sp(c).getString("clock_style", CLOCK_DIGITAL) == CLOCK_ANALOG
+    fun setAnalogClock(c: Context, v: Boolean) =
+        sp(c).edit().putString("clock_style", if (v) CLOCK_ANALOG else CLOCK_DIGITAL).apply()
+
+    /** Time zone id of the second clock, or null when it is off. */
+    fun secondZone(c: Context): String? = sp(c).getString("second_zone", null)?.takeIf { it.isNotEmpty() }
+    fun setSecondZone(c: Context, v: String?) = sp(c).edit().putString("second_zone", v ?: "").apply()
+
+    fun pomodoroShown(c: Context) = bool(c, "pomo_shown", false)
+    fun setPomodoroShown(c: Context, v: Boolean) = setBool(c, "pomo_shown", v)
+
+    fun focusMin(c: Context) = int(c, "pomo_focus", 25)
+    fun setFocusMin(c: Context, v: Int) = setInt(c, "pomo_focus", v)
+    fun shortMin(c: Context) = int(c, "pomo_short", 5)
+    fun setShortMin(c: Context, v: Int) = setInt(c, "pomo_short", v)
+    fun longMin(c: Context) = int(c, "pomo_long", 15)
+    fun setLongMin(c: Context, v: Int) = setInt(c, "pomo_long", v)
+    fun rounds(c: Context) = int(c, "pomo_rounds", 4)
+    fun setRounds(c: Context, v: Int) = setInt(c, "pomo_rounds", v)
+
+    fun pomodoroAutoStart(c: Context) = bool(c, "pomo_auto", true)
+    fun setPomodoroAutoStart(c: Context, v: Boolean) = setBool(c, "pomo_auto", v)
+    fun pomodoroChime(c: Context) = bool(c, "pomo_chime", true)
+    fun setPomodoroChime(c: Context, v: Boolean) = setBool(c, "pomo_chime", v)
+    fun pomodoroVibrate(c: Context) = bool(c, "pomo_vibrate", true)
+    fun setPomodoroVibrate(c: Context, v: Boolean) = setBool(c, "pomo_vibrate", v)
+
+    fun autoLock(c: Context) = bool(c, "auto_lock", false)
+    fun setAutoLock(c: Context, v: Boolean) = setBool(c, "auto_lock", v)
 
     fun attentionApps(c: Context): Set<String> =
-        HashSet(sp(c).getStringSet(KEY_APPS, emptySet()) ?: emptySet())
+        HashSet(sp(c).getStringSet("attention_apps", emptySet()) ?: emptySet())
 
     fun setAttentionApps(c: Context, v: Set<String>) =
-        sp(c).edit().putStringSet(KEY_APPS, HashSet(v)).apply()
+        sp(c).edit().putStringSet("attention_apps", HashSet(v)).apply()
 }

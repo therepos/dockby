@@ -1,0 +1,169 @@
+#!/usr/bin/env bash
+# Runs the debug build in an emulator, walks through every screen mode and saves
+# screenshots, UI text dumps and the crash log to out/emulator.
+set -u
+PKG=com.ry4nyeo.dockby
+OUT=out/emulator
+mkdir -p "$OUT"
+
+log() { echo "[$(date +%H:%M:%S)] $*" | tee -a "$OUT/steps.txt"; }
+shot() { adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null; python3 ci/ui.py dump "$1" >> "$OUT/steps.txt" 2>&1; log "captured $1"; }
+open() { log "open: $1"; adb shell am start -W -n $PKG/.MainActivity --es dockby_test "$1" >> "$OUT/steps.txt" 2>&1; sleep "${2:-6}"; }
+focus() { adb shell dumpsys window | grep -E "mCurrentFocus" | head -1 | tee -a "$OUT/steps.txt"; }
+tap_on() {
+  local xy
+  if xy=$(python3 ci/ui.py center "$1"); then log "tap '$1' at $xy"; adb shell input tap $xy; return 0; fi
+  log "could not find '$1' on screen"; return 1
+}
+hold_on() {
+  local xy
+  if xy=$(python3 ci/ui.py center "$1"); then log "hold '$1' at $xy"; adb shell input swipe $xy $xy 1300; return 0; fi
+  log "could not find '$1' on screen"; return 1
+}
+count_notifs() { adb shell dumpsys notification --noredact 2>/dev/null | grep -c "NotificationRecord(" || true; }
+result() { echo "$1" | tee -a "$OUT/results.txt"; }
+
+adb logcat -c
+adb install -r app/build/outputs/apk/debug/app-debug.apk 2>&1 | tee -a "$OUT/steps.txt"
+adb shell pm grant $PKG android.permission.READ_CALENDAR
+adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
+adb shell cmd notification allow_listener $PKG/$PKG.DockListenerService
+adb shell settings put system screen_off_timeout 1800000
+adb shell input keyevent KEYCODE_WAKEUP
+adb shell wm dismiss-keyguard
+sleep 2
+
+log "posting sample notifications"
+adb shell cmd notification post -S bigtext -t "Jia Hui" n1 "Can you call me back before 5?" >> "$OUT/steps.txt" 2>&1
+adb shell cmd notification post -S bigtext -t "Client finance team" n2 "Re: Draft report. Comments attached." >> "$OUT/steps.txt" 2>&1
+adb shell cmd notification post -S bigtext -t "Building management" n3 "Lift maintenance notice for Monday" >> "$OUT/steps.txt" 2>&1
+adb shell cmd notification post -S bigtext -t "Marcus" n4 "Are we still on for badminton?" >> "$OUT/steps.txt" 2>&1
+adb shell cmd notification post -S bigtext -t "Parcel" n5 "Out for delivery today" >> "$OUT/steps.txt" 2>&1
+sleep 2
+
+# 1. Setup screen
+open "digital,nopomo,nocity,autoapps,focus25"
+shot 01_setup
+
+# 2-5. Landscape, sample content
+open "digital,nopomo,nocity,landscape,demo,standby"
+shot 02_land_digital
+open "digital,pomo,city,pomoreset,landscape,demo,standby"
+shot 03_land_digital_pomodoro
+open "analog,nopomo,city,landscape,demo,standby"
+shot 04_land_analog
+open "analog,pomo,city,pomostart,landscape,demo,standby"
+shot 05_land_analog_pomodoro_running
+
+# 6. Pomodoro gestures on the ring: tap pauses, pill switches session
+tap_on "Pomodoro timer" && sleep 2
+shot 06_pomodoro_after_tap
+tap_on "Short break" && sleep 2
+shot 07_pomodoro_short_break_selected
+
+# 8. Touch lock: lock, then a tap on a card must do nothing; hold unlocks
+tap_on "Lock touches" && sleep 1
+shot 08_locked
+tap_on "Jia Hui" ; sleep 2
+focus
+shot 09_locked_after_tap
+hold_on "Touches locked" && sleep 1
+shot 10_unlocked
+
+# 11. Swipe a sample card away
+if xy=$(python3 ci/ui.py center "Jia Hui"); then
+  set -- $xy
+  log "swipe card from $1,$2"
+  adb shell input swipe "$1" "$2" "$(( $1 + 900 ))" "$2" 200
+  sleep 2
+fi
+shot 11_after_swipe_demo
+
+# 12-14. Portrait
+open "digital,nopomo,city,portrait,demo,standby"
+shot 12_port_digital
+open "digital,pomo,city,pomoreset,portrait,demo,standby"
+shot 13_port_digital_pomodoro
+open "analog,pomo,city,portrait,demo,standby"
+shot 14_port_analog_pomodoro
+open "analog,nopomo,nocity,portrait,demo,standby"
+shot 15_port_analog
+
+# 16. Real notifications through the listener, then swipe one to clear it from the phone
+before=$(count_notifs)
+open "digital,nopomo,nocity,shellapps,landscape,standby"
+shot 16_real_notifications
+if xy=$(python3 ci/ui.py center "Jia Hui"); then
+  set -- $xy
+  adb shell input swipe "$1" "$2" "$(( $1 + 900 ))" "$2" 200
+  sleep 3
+  after=$(count_notifs)
+  result "swipe_clear: notifications before=$before after=$after"
+else
+  result "swipe_clear: card not found (listener did not deliver?)"
+fi
+shot 17_real_after_swipe
+
+# 18. Pomodoro time-up while the screen is showing (1 minute focus)
+open "digital,pomo,nocity,short1,pomostart,landscape,demo,standby" 4
+shot 18_pomodoro_one_minute_running
+sleep 62
+shot 19_pomodoro_after_time_up
+
+# 20. Pomodoro time-up while Dockby is closed: expect a notification
+open "short1,pomostart" 2
+adb shell input keyevent KEYCODE_HOME
+sleep 66
+n=$(adb shell dumpsys notification --noredact 2>/dev/null | grep -c "pkg=$PKG" || true)
+result "pomodoro_background_notification: records mentioning the app=$n"
+open "focus25,nopomo" 2
+adb shell input keyevent KEYCODE_HOME
+
+# 21. Opens by itself: plugged in, sideways, screen off
+adb shell dumpsys battery unplug
+sleep 2
+adb emu sensor set acceleration 9.8:0:0 >> "$OUT/steps.txt" 2>&1
+sleep 2
+adb shell dumpsys battery set ac 1
+adb shell dumpsys battery set status 2
+sleep 4
+adb shell input keyevent KEYCODE_SLEEP
+sleep 8
+result "auto_open_landscape: $(focus)"
+adb shell dumpsys power | grep -E "mWakefulness=" | head -1 | tee -a "$OUT/steps.txt"
+shot 21_auto_open_landscape
+
+# 22. Unplugging closes it
+adb shell dumpsys battery unplug
+sleep 4
+result "auto_close_on_unplug: $(focus)"
+
+# 23. Opens upright too
+adb shell input keyevent KEYCODE_WAKEUP
+adb shell wm dismiss-keyguard
+adb shell input keyevent KEYCODE_HOME
+adb emu sensor set acceleration 0:9.8:0 >> "$OUT/steps.txt" 2>&1
+sleep 4
+adb shell dumpsys battery set ac 1
+sleep 4
+adb shell input keyevent KEYCODE_SLEEP
+sleep 8
+result "auto_open_upright: $(focus)"
+shot 23_auto_open_upright
+
+# 24. Lying flat closes it
+adb emu sensor set acceleration 0:0:9.8 >> "$OUT/steps.txt" 2>&1
+sleep 6
+result "auto_close_when_flat: $(focus)"
+adb shell dumpsys battery reset
+
+adb logcat -d > "$OUT/logcat.txt" 2>/dev/null
+crashes=$(grep -c "FATAL EXCEPTION" "$OUT/logcat.txt" || true)
+result "fatal_exceptions_in_log: $crashes"
+grep -n -A 25 "FATAL EXCEPTION" "$OUT/logcat.txt" > "$OUT/crashes.txt" || true
+grep -n "$PKG" "$OUT/logcat.txt" | grep -E " E | W " | tail -80 > "$OUT/app_warnings.txt" || true
+# Keep the log small enough to publish.
+tail -c 400000 "$OUT/logcat.txt" > "$OUT/logcat_tail.txt"; rm -f "$OUT/logcat.txt"
+log "done"
+exit 0

@@ -22,7 +22,6 @@ import android.service.notification.NotificationListenerService
 import android.service.notification.NotificationListenerService.Ranking
 import android.service.notification.NotificationListenerService.RankingMap
 import android.service.notification.StatusBarNotification
-import kotlin.math.abs
 
 /**
  * Reads active notifications and decides when the charging screen should open:
@@ -35,7 +34,7 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
     private val refreshRunnable = Runnable { refresh() }
     private var receiverRegistered = false
     private var sensorRegistered = false
-    private var candidate = false
+    private var candidate = OrientationClassifier.NONE
     private var candidateSince = 0L
 
     private val receiver = object : BroadcastReceiver() {
@@ -52,8 +51,8 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
                 }
                 Intent.ACTION_POWER_DISCONNECTED -> {
                     DockState.charging = false
-                    DockState.landscape = false
-                    candidate = false
+                    DockState.orientation = OrientationClassifier.NONE
+                    candidate = OrientationClassifier.NONE
                     stopSensor()
                     handler.removeCallbacks(evaluateRunnable)
                     DockState.notifyChanged()
@@ -75,6 +74,12 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
     override fun onListenerConnected() {
         DockState.listenerConnected = true
         DockState.requestRefresh = Runnable { scheduleRefresh() }
+        DockState.cancelNotification = { key ->
+            try {
+                cancelNotification(key)
+            } catch (_: Exception) {
+            }
+        }
         registerReceivers()
         val sticky = registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
         val plugged = sticky?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0
@@ -95,6 +100,9 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
     private fun shutdown() {
         DockState.listenerConnected = false
         DockState.requestRefresh = null
+        DockState.cancelNotification = null
+        DockState.orientation = OrientationClassifier.NONE
+        candidate = OrientationClassifier.NONE
         DockState.items = emptyList()
         handler.removeCallbacks(evaluateRunnable)
         handler.removeCallbacks(refreshRunnable)
@@ -186,7 +194,8 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
                     postTime = sbn.postTime,
                     priority = priority,
                     kind = kind,
-                    contentIntent = n.contentIntent
+                    contentIntent = n.contentIntent,
+                    clearable = sbn.isClearable
                 )
             )
         }
@@ -241,24 +250,24 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
     }
 
     override fun onSensorChanged(event: SensorEvent) {
-        val x = abs(event.values[0])
-        val y = abs(event.values[1])
-        val current = DockState.landscape
-        // Hysteresis: easier to stay in a state than to enter it.
-        val raw = if (current) !(x < 3.5f || y > x) else (x > 5.0f && x > y * 1.5f)
+        val current = DockState.orientation
+        val raw = OrientationClassifier.classify(current, event.values[0], event.values[1])
         val now = SystemClock.elapsedRealtime()
         if (raw != candidate) {
             candidate = raw
             candidateSince = now
         }
-        if (candidate != current && now - candidateSince >= 800) {
-            DockState.landscape = candidate
-            if (candidate) {
-                scheduleEvaluate(700)
-            } else {
+        // Wait longer before deciding the phone is no longer standing, so turning it
+        // between sideways and upright does not close the screen on the way.
+        val needed = if (candidate == OrientationClassifier.NONE) 2500L else 800L
+        if (candidate != current && now - candidateSince >= needed) {
+            DockState.orientation = candidate
+            if (candidate == OrientationClassifier.NONE) {
                 DockState.dismissed = false
                 DockState.suppressed = false
                 handler.removeCallbacks(evaluateRunnable)
+            } else {
+                scheduleEvaluate(700)
             }
             DockState.notifyChanged()
         }
@@ -282,7 +291,7 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
 
     private fun evaluate() {
         if (!Prefs.autoLaunch(this)) return
-        if (!DockState.charging || !DockState.landscape) return
+        if (!DockState.charging || !DockState.standing(this)) return
         if (DockState.dismissed || DockState.suppressed || DockState.standbyAlive) return
         val km = getSystemService(KeyguardManager::class.java)
         val pm = getSystemService(PowerManager::class.java)

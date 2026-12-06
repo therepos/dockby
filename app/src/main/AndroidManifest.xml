@@ -5,6 +5,12 @@
     <uses-permission android:name="android.permission.READ_CALENDAR" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission
+        android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        android:maxSdkVersion="32" />
 
     <queries>
         <intent>
@@ -34,7 +40,7 @@
             android:excludeFromRecents="true"
             android:exported="false"
             android:launchMode="singleTask"
-            android:screenOrientation="sensorLandscape"
+            android:screenOrientation="fullSensor"
             android:showWhenLocked="true"
             android:taskAffinity="com.ry4nyeo.dockby.standby"
             android:theme="@style/Theme.Dockby.Standby"
@@ -44,6 +50,16 @@
             android:name=".AppPickerActivity"
             android:exported="false"
             android:label="Apps that need attention" />
+
+        <activity
+            android:name=".CityPickerActivity"
+            android:exported="false"
+            android:label="Second clock"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+
+        <receiver
+            android:name=".PomodoroAlarmReceiver"
+            android:exported="false" />
 
         <service
             android:name=".DockListenerService"
