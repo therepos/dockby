@@ -1,0 +1,97 @@
+# Agent instructions
+
+Dockby is an Android app (`com.ry4nyeo.dockby`) that shows a clock, the next calendar events and the
+notifications that need attention while the phone rests on a charger or stand, like iPhone StandBy.
+The owner is non-technical and uses a Samsung S25 Ultra on Android 16. Releases are APKs on GitHub;
+Google Play is planned (see Status).
+
+## Working with the owner
+
+- Discuss first and show a mock; change the app only when he says "build".
+- Answer with the conclusion in plain words, one to three sentences. Explain only when asked.
+- Say what was verified and what was not. Nothing here can be tested on his phone: name what he should try.
+- Interface text is for non-technical users: short labels, no jargon, errors that say what to do.
+
+## Layout
+
+- `app/src/main/java/com/ry4nyeo/dockby/`
+  - `DockListenerService.kt`: notification listener; decides when the screen opens by itself (`evaluate()`).
+  - `StandbyActivity.kt`: the charging screen (clock, events, cards, pomodoro, touch lock, rotate button).
+  - `MainActivity.kt`: setup steps and options; `TestHook` (debug builds only) for the emulator tests.
+  - `DockState.kt`: shared state, `DockLog` (logcat tag `Dockby`), `Prefs`.
+  - `PomodoroEngine.kt` (pure state machine, unit-tested), `Pomodoro.kt` (storage, alarm, alert).
+  - `TimeUtil.kt`: `OrientationClassifier`, `StillnessTracker`, formatting.
+  - `AnalogClockView.kt`, `PomodoroRingView.kt`, `SwipeDismissTouchListener.kt`, pickers, `DemoData.kt`.
+- `app/src/main/res/layout/` and `layout-land/`: `activity_standby.xml` includes `panel_time` and `panel_attention`.
+- `ci/`: `emulator-test.sh` (walkthrough), `ui.py` (screen dump helper), `check-results.py` (pass/fail gate).
+- `PRIVACY.md`: the privacy policy, linked from the setup screen.
+
+## Build and release
+
+- Kotlin, plain Views, no androidx or other libraries. minSdk 31, target and compile SDK 36.
+- Cloud sessions cannot compile (Google's SDK hosts are unreachable): GitHub Actions builds and tests.
+- Every push to `main` runs `build.yml`: build, unit tests, lint, then the emulator walkthrough on Android 14
+  and Android 16. It publishes release `v1.0.<run number>` only when both walkthroughs print `PASS`.
+  So a push to `main` is a release: put `[skip ci]` in the commit message when the app itself does not change.
+- Risky changes: push a branch and run `gh workflow run build.yml --ref <branch>`; a branch never publishes.
+  Fast-forward `main` once both walkthroughs pass.
+- Results land on the `build-output` branch: `emulator/` (Android 14) and `emulator36/` (Android 16), each with
+  `verdict.txt`, `results.txt`, screenshots, screen dumps and `dockby_log.txt` (why the screen opened or not).
+  Look at the screenshots, not only the verdict.
+- `ci-cleanup.yml` deletes branches already merged into `main`; `build-output` is kept.
+- Signing key: repo secrets `KEYSTORE_BASE64` and `KEYSTORE_PASSWORD` only. Never commit it, never print it.
+  The workflow refuses to publish an APK signed with any other key.
+- Cloud sessions cannot create releases, set secrets, change repo settings, delete branches or merge pull
+  requests, and GraphQL `gh` commands are blocked: use `gh api repos/...` (REST) and leave the rest to CI or the owner.
+- Release `v1.0.11` is broken; never point anyone to it.
+
+## Rules
+
+- No internet permission, no ads, no analytics, no third-party code: `PRIVACY.md` promises this. A change to
+  permissions or to what the app reads updates `PRIVACY.md` in the same commit.
+- Google Play rules already applied, keep them: exact alarms only through the user-granted
+  `SCHEDULE_EXACT_ALARM` (setup step 5), never `USE_EXACT_ALARM`; no `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`
+  (step 4 opens the app's settings page); the notification-access button explains what is read before opening
+  the Android setting.
+- Opening by itself relies on the appear-on-top permission. Every reason it does not open is logged once as
+  `open: not now, <reason>`; add a reason for each new condition.
+- Never use `onUserLeaveHint`: it fires right after a launch from sleep and closes the screen.
+- The screen-off broadcast can arrive after the screen has reopened. "Power button" versus "left for another
+  app" is decided in `StandbyActivity.onStop` from `PowerManager.isInteractive`, not from the broadcast.
+- Guard launches with `DockState.standbyVisible`, not `standbyAlive`: a screen left alive in the background
+  once blocked every later launch.
+- From Android 15 the system no longer keeps the window clear of the camera cut-out: the root view pads itself
+  from the cut-out insets. Sizes come from `usableSizeDp()`, not `resources.displayMetrics`.
+- Back gesture: `OnBackInvokedCallback` on Android 13 and later, `onBackPressed` on Android 12. Keep both.
+- The pomodoro end is timed twice: the system alarm (late without step 5) and an in-app timer that is on time
+  while the phone is awake. `Pomodoro.sync` alerts once however many of them fire.
+- The layout shifts by up to 3 dp every minute against burn-in, so position checks need that tolerance.
+- The display font is the variable Space Grotesk in `assets/fonts/`, loaded with `Typeface.Builder(assets, ...)`.
+
+## Tests
+
+- Every behaviour change gets a line in `ci/emulator-test.sh` (`result "<name>: ..."`) and a check in
+  `ci/check-results.py`; pure logic gets a unit test.
+- Drive the app with `am start ... --es dockby_test "<tokens>"` (tokens are listed in `TestHook`).
+- Count only Dockby's own crashes: the Android 16 emulator's system UI crashes on its low-battery warning.
+- The emulated phone has a 128 px camera cut-out at the top; the emulator's cut-out overlays do not change it.
+- Tap dialog buttons with `tap_exact`: `tap_on` matches the first text that contains the words.
+
+## Installing outside Google Play (Singapore)
+
+- The phone must be authorised in the owner's Android Developer Console account (free tier, 20 devices).
+- Play Protect blocks the install because the app reads notifications: pause "Scan apps with Play Protect",
+  install, switch it back on. Samsung Auto Blocker must be off while installing.
+
+## Status
+
+- Latest release: `v1.0.18` (first one targeting Android 16).
+- Checked only in the emulator, not yet on the owner's phone: opening without a charger, lying flat with the
+  rotate button, the pomodoro chime and vibration, work-profile notifications, and Samsung's pages for setup
+  steps 4 and 5.
+- Open question for the owner: the analog hands pass over the date and second-city windows; drawing the windows
+  above the hands is an option.
+- Google Play, discussed but not started: a US$25 organisation account needs a D-U-N-S number and avoids the
+  12-tester rule. Before submitting: store listing, data safety form, permission declarations, a contact in
+  `PRIVACY.md` (now the GitHub issues page), and moving the package registration out of the limited-distribution
+  account. Tips or donations inside the app must go through Play billing; a link outside the app is allowed.
