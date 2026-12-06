@@ -45,5 +45,6 @@ class AppPickerActivity : Activity() {
             if (checked.get(index)) chosen.add(entries[index].pkg)
         }
         Prefs.setAttentionApps(this, chosen)
+        DockState.requestRefresh?.run()
     }
 }

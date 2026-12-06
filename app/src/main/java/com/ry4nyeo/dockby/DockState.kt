@@ -39,6 +39,9 @@ object DockState {
 
     @Volatile var standbyAlive = false
 
+    /** Set by the listener service; asks it to rebuild the list (for example after options change). */
+    @Volatile var requestRefresh: Runnable? = null
+
     private val main = Handler(Looper.getMainLooper())
     private val listeners = CopyOnWriteArraySet<Runnable>()
 

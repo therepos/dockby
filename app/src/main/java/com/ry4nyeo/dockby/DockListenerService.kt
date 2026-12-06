@@ -74,6 +74,7 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
 
     override fun onListenerConnected() {
         DockState.listenerConnected = true
+        DockState.requestRefresh = Runnable { scheduleRefresh() }
         registerReceivers()
         val sticky = registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
         val plugged = sticky?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0
@@ -93,6 +94,7 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
 
     private fun shutdown() {
         DockState.listenerConnected = false
+        DockState.requestRefresh = null
         DockState.items = emptyList()
         handler.removeCallbacks(evaluateRunnable)
         handler.removeCallbacks(refreshRunnable)
@@ -130,11 +132,12 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
     }
 
     private fun buildItems(): List<DockItem> {
-        val sbns = try {
+        val active: Array<StatusBarNotification>? = try {
             activeNotifications
         } catch (_: Exception) {
             null
-        } ?: return emptyList()
+        }
+        val sbns = active ?: return emptyList()
         val rankingMap = try {
             currentRanking
         } catch (_: Exception) {
