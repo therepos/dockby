@@ -239,15 +239,23 @@ class StandbyActivity : Activity() {
         DockState.standbyVisible = false
         val screenOn = getSystemService(PowerManager::class.java)?.isInteractive == true
         DockState.standbyStoppedAt = if (screenOn) 0L else SystemClock.uptimeMillis()
-        // Left for another app or the home screen while the phone is in use: close rather than
-        // linger in the background, so the next lock starts cleanly. A stop because the screen
-        // went off is handled by the screen-off receiver instead, and a stop while the unlock
-        // prompt is up for a tapped notification must not close this screen.
         val settled = SystemClock.uptimeMillis() - shownAt > 2000
-        if (screenOn && settled && !waitingForUnlock && !isFinishing && !isChangingConfigurations) {
-            DockLog.say("screen: left while the phone is in use, closing")
-            DockState.dismissed = true
-            finish()
+        if (settled && !isFinishing && !isChangingConfigurations) {
+            if (!screenOn) {
+                // This screen keeps the display on, so the display going off means the user
+                // pressed the power button: stay off until they unlock, replug or move the phone.
+                // Decided here rather than on the screen-off broadcast, which can arrive late.
+                if (auto) DockState.suppressed = true
+                DockLog.say("screen: switched off with the power button, closing")
+                finish()
+            } else if (!waitingForUnlock) {
+                // Left for another app or the home screen while the phone is in use: close rather
+                // than linger in the background, so the next lock starts cleanly. Not while the
+                // unlock prompt for a tapped notification is up.
+                DockLog.say("screen: left while the phone is in use, closing")
+                DockState.dismissed = true
+                finish()
+            }
         }
         handler.removeCallbacks(tick)
         handler.removeCallbacks(autoLockRunnable)
