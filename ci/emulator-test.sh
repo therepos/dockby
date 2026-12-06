@@ -39,7 +39,7 @@ hold_on() {
   log "could not find '$1' on screen"; return 1
 }
 count_notifs() { adb shell dumpsys notification --noredact 2>/dev/null | grep -c "NotificationRecord(" || true; }
-result() { echo "$1" | tee -a "$OUT/results.txt"; }
+result() { echo "$1" | tee -a "$OUT/results.txt"; adb shell log -t Dockby "TEST ${1%%:*}" 2>/dev/null; }
 
 # Let the freshly booted system calm down before testing.
 sleep 45
@@ -298,6 +298,7 @@ result "fatal_exceptions_in_log: $crashes"
 grep -n -A 25 "FATAL EXCEPTION" "$OUT/logcat.txt" > "$OUT/crashes.txt" || true
 grep -E "ActivityTaskManager: (START|Displayed)|Background activity|ANR in" "$OUT/logcat.txt" | grep -E "dockby|ANR in" > "$OUT/activity_starts.txt" || true
 grep -n "$PKG" "$OUT/logcat.txt" | grep -E " E | W " | tail -120 > "$OUT/app_warnings.txt" || true
+grep -E " Dockby  *: " "$OUT/logcat.txt" | cut -c1-18,32- > "$OUT/dockby_log.txt" || true
 gzip -9 "$OUT/logcat.txt"
 python3 ci/check-results.py "$OUT/results.txt" | tee "$OUT/verdict.txt"
 log "done"

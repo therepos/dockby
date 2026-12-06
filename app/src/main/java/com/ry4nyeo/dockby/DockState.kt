@@ -43,12 +43,20 @@ object DockState {
     @Volatile var standbyAlive = false
     @Volatile var standbyVisible = false
 
-    /** Uptime at which the charging screen last left the display. */
+    /**
+     * Uptime at which the charging screen left the display because the phone's screen
+     * went off, or 0 if it left for any other reason.
+     */
     @Volatile var standbyStoppedAt = 0L
 
-    /** True while the charging screen is on the display, or left it a moment ago. */
+    /**
+     * True while the charging screen is on the display, or was until the phone's screen
+     * went off a moment ago. Used to tell "the user switched Dockby off with the power
+     * button" from an ordinary lock.
+     */
     fun showingNow(): Boolean =
-        standbyVisible || android.os.SystemClock.uptimeMillis() - standbyStoppedAt < 1500
+        standbyVisible ||
+            (standbyStoppedAt != 0L && android.os.SystemClock.uptimeMillis() - standbyStoppedAt < 3000)
 
     /** Set by the listener service; asks it to rebuild the list (for example after options change). */
     @Volatile var requestRefresh: Runnable? = null
@@ -87,6 +95,22 @@ object DockState {
 
     /** True when the charging screen may be showing by itself right now. */
     fun mayShow(c: Context): Boolean = (charging || Prefs.openOnBattery(c)) && standing(c)
+}
+
+/** One place for diagnostic log lines, so a test run can show why the screen did or did not open. */
+object DockLog {
+    @Volatile private var last = ""
+
+    fun say(message: String) {
+        android.util.Log.i("Dockby", message)
+    }
+
+    /** Logs only when the message differs from the previous one, for checks that repeat every second. */
+    fun sayOnce(message: String) {
+        if (message == last) return
+        last = message
+        android.util.Log.i("Dockby", message)
+    }
 }
 
 object Prefs {

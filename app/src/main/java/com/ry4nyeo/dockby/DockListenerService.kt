@@ -54,6 +54,7 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
 
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
+            DockLog.say("event: ${intent.action?.substringAfterLast('.')}")
             when (intent.action) {
                 Intent.ACTION_POWER_CONNECTED -> {
                     DockState.charging = true
@@ -435,31 +436,44 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
     }
 
     private fun evaluate() {
-        if (!Prefs.autoLaunch(this)) return
-        if (DockState.dismissed || DockState.suppressed || DockState.standbyVisible) return
-        // Just launched: give the screen a moment to appear before trying again.
-        if (SystemClock.elapsedRealtime() - lastLaunchAt < 3000) return
-        if (!DockState.mayShow(this)) return
-        val onBattery = !DockState.charging
-        if (onBattery) {
-            if (stillMs < STILL_MS || proximityNear) return
-            if (batteryPercent() in 0 until MIN_BATTERY_PERCENT) return
-        } else if (stillMs < STILL_CHARGING_MS) {
-            // Still being put down, or held in the hand: the sensor check tries again shortly.
-            return
-        }
         val km = getSystemService(KeyguardManager::class.java)
         val pm = getSystemService(PowerManager::class.java)
-        val idle = (km?.isKeyguardLocked == true) || (pm?.isInteractive == false)
-        if (!idle) return
-        if (!Settings.canDrawOverlays(this)) return
+        val locked = km?.isKeyguardLocked == true
+        val screenOn = pm?.isInteractive == true
+
+        // Seen unlocked and in use: a screen switched off earlier with the power button may open
+        // again at the next lock. (The unlock broadcast normally does this; this is a safety net.)
+        if (screenOn && !locked && DockState.suppressed) DockState.suppressed = false
+
+        val blocked = when {
+            !Prefs.autoLaunch(this) -> "opening by itself is switched off"
+            DockState.standbyVisible -> "already showing"
+            DockState.dismissed -> "closed by the user until the next lock"
+            DockState.suppressed -> "switched off with the power button until the next unlock"
+            SystemClock.elapsedRealtime() - lastLaunchAt < 3000 -> "just launched"
+            !DockState.mayShow(this) ->
+                "not resting on a charger or stand (charging=${DockState.charging}, orientation=${DockState.orientation})"
+            !DockState.charging && stillMs < STILL_MS -> "not still for long enough"
+            !DockState.charging && proximityNear -> "covered, as in a pocket"
+            !DockState.charging && batteryPercent() in 0 until MIN_BATTERY_PERCENT -> "battery below the limit"
+            DockState.charging && stillMs < STILL_CHARGING_MS -> "still being put down"
+            screenOn && !locked -> "phone is unlocked and in use"
+            !Settings.canDrawOverlays(this) -> "the appear-on-top permission is missing"
+            else -> null
+        }
+        if (blocked != null) {
+            DockLog.sayOnce("open: not now, $blocked")
+            return
+        }
         try {
+            val onBattery = !DockState.charging
             DockState.pickedUp = false
             lastLaunchAt = SystemClock.elapsedRealtime()
             if (onBattery) {
                 sessionRef = last.clone()
                 movedSince = 0L
             }
+            DockLog.sayOnce("open: launching (charging=${DockState.charging}, orientation=${DockState.orientation})")
             startActivity(
                 Intent(this, StandbyActivity::class.java)
                     .addFlags(
@@ -469,7 +483,8 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
                     .putExtra(StandbyActivity.EXTRA_AUTO, true)
             )
             releaseAwake()
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            DockLog.say("open: launch failed, $e")
         }
     }
 

@@ -100,6 +100,7 @@ class StandbyActivity : Activity() {
     private val hideHint = Runnable { lockHint.visibility = View.GONE }
     private val batteryTimeout = Runnable {
         // Off the charger the screen only stays open for the time chosen in the options.
+        DockLog.say("screen: battery time limit reached, closing")
         DockState.suppressed = true
         finish()
     }
@@ -153,9 +154,13 @@ class StandbyActivity : Activity() {
                     if (!screenOn) {
                         // The user switched the screen off on purpose while this was showing:
                         // stay off until they unlock, replug or move the phone.
-                        if (auto && DockState.showingNow()) DockState.suppressed = true
+                        val wasShowing = DockState.showingNow()
+                        if (auto && wasShowing) DockState.suppressed = true
+                        DockLog.say("screen: phone screen went off, wasShowing=$wasShowing, closing")
                         DockState.standbyAlive = false
                         finish()
+                    } else {
+                        DockLog.say("screen: ignored a late screen-off notice")
                     }
                 }
             }
@@ -232,14 +237,15 @@ class StandbyActivity : Activity() {
 
     override fun onStop() {
         DockState.standbyVisible = false
-        DockState.standbyStoppedAt = SystemClock.uptimeMillis()
+        val screenOn = getSystemService(PowerManager::class.java)?.isInteractive == true
+        DockState.standbyStoppedAt = if (screenOn) 0L else SystemClock.uptimeMillis()
         // Left for another app or the home screen while the phone is in use: close rather than
         // linger in the background, so the next lock starts cleanly. A stop because the screen
         // went off is handled by the screen-off receiver instead, and a stop while the unlock
         // prompt is up for a tapped notification must not close this screen.
-        val interactive = getSystemService(PowerManager::class.java)?.isInteractive == true
         val settled = SystemClock.uptimeMillis() - shownAt > 2000
-        if (interactive && settled && !waitingForUnlock && !isFinishing && !isChangingConfigurations) {
+        if (screenOn && settled && !waitingForUnlock && !isFinishing && !isChangingConfigurations) {
+            DockLog.say("screen: left while the phone is in use, closing")
             DockState.dismissed = true
             finish()
         }
@@ -459,10 +465,12 @@ class StandbyActivity : Activity() {
         if (isFinishing || isDestroyed) return
         if (auto && DockState.pickedUp) {
             DockState.pickedUp = false
+            DockLog.say("screen: phone picked up, closing")
             finish()
             return
         }
         if (auto && !DockState.mayShow(this)) {
+            DockLog.say("screen: no longer resting on a charger or stand (charging=${DockState.charging}, orientation=${DockState.orientation}), closing")
             finish()
             return
         }
@@ -511,6 +519,7 @@ class StandbyActivity : Activity() {
         val status = intent.getIntExtra(BatteryManager.EXTRA_STATUS, -1)
         if (auto && !plugged && pct in 0 until DockListenerService.MIN_BATTERY_PERCENT) {
             // Too little battery left to keep the screen on.
+            DockLog.say("screen: battery below the limit, closing")
             DockState.suppressed = true
             finish()
             return
