@@ -63,6 +63,25 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: bash ci/emulator-test.sh
 
+      # Publishes a GitHub release when the APK was signed in this run (the signing key
+      # is stored in the repo secrets), the build and tests passed, and the emulator
+      # walkthrough saw no crashes.
+      - name: Publish release
+        if: success() && env.KEYSTORE_FILE != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="1.0.${{ github.run_number }}"
+          if ! grep -q "fatal_exceptions_in_log: 0" out/emulator/results.txt; then
+            echo "The emulator walkthrough did not finish cleanly; not publishing."
+            exit 0
+          fi
+          cp app/build/outputs/apk/release/app-release.apk Dockby.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
+          "${BT}apksigner" verify --print-certs Dockby.apk | tee signature.txt
+          grep -qi "43c27067fa71c92a0ba2df438e6a0f122a1de93f99e55a1d007811afcfe12a2f" signature.txt
+          gh release create "v$VERSION" Dockby.apk --title "Dockby $VERSION" --generate-notes --target "${{ github.sha }}" --latest
+
       - name: Collect output
         if: always()
         run: |
