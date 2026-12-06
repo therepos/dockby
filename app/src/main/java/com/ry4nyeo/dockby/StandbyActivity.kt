@@ -146,11 +146,17 @@ class StandbyActivity : Activity() {
                     updateBattery(intent)
                 }
                 Intent.ACTION_SCREEN_OFF -> {
-                    // If this screen was showing, the user switched it off on purpose:
-                    // stay off until they unlock, replug or move the phone.
-                    if (auto && DockState.showingNow()) DockState.suppressed = true
-                    DockState.standbyAlive = false
-                    finish()
+                    // This screen wakes the phone as it opens, and the system can deliver the
+                    // "screen went off" notice from just before that only afterwards. If the
+                    // screen is on right now, the notice is stale: ignore it.
+                    val screenOn = getSystemService(PowerManager::class.java)?.isInteractive == true
+                    if (!screenOn) {
+                        // The user switched the screen off on purpose while this was showing:
+                        // stay off until they unlock, replug or move the phone.
+                        if (auto && DockState.showingNow()) DockState.suppressed = true
+                        DockState.standbyAlive = false
+                        finish()
+                    }
                 }
             }
         }
