@@ -335,6 +335,34 @@ wake
 open "noflat,nobattery" 2
 adb shell dumpsys battery reset
 
+# 31. With a camera cut-out the layout must move clear of it (from Android 15 the system no
+# longer does this for the app). Uses the emulator's built-in cut-out shapes.
+left_of() { grep -m1 "$2" "$OUT/$1.txt" 2>/dev/null | sed -E 's/^\[([0-9]+),.*/\1/'; }
+cutout=""
+for shape in tall double hole corner; do
+  if adb shell cmd overlay list 2>/dev/null | grep -q "com.android.internal.display.cutout.emulation.$shape"; then
+    cutout="com.android.internal.display.cutout.emulation.$shape"
+    break
+  fi
+done
+if [ -n "$cutout" ]; then
+  log "camera cut-out: $cutout"
+  adb shell cmd overlay enable-exclusive --category "$cutout" >> "$OUT/steps.txt" 2>&1
+  sleep 5
+  open "digital,nopomo,nocity,landscape,demo,standby"
+  shot 31_cutout_landscape
+  open "digital,nopomo,nocity,portrait,demo,standby"
+  shot 32_cutout_portrait
+  plain=$(left_of 02_land_digital "UP NEXT")
+  moved=$(left_of 31_cutout_landscape "UP NEXT")
+  result "cutout_kept_clear: plain=${plain:-none} with_cutout=${moved:-none}"
+  adb shell cmd overlay disable "$cutout" >> "$OUT/steps.txt" 2>&1
+  sleep 3
+  wake
+else
+  result "cutout_kept_clear: skipped, this emulator has no cut-out shapes"
+fi
+
 # Every sample-content screen must have rendered its heading and at least one card.
 missing=""
 for f in 02_land_digital 03_land_digital_pomodoro 04_land_analog 05_land_analog_pomodoro_running 12_port_digital 13_port_digital_pomodoro 14_port_analog_pomodoro 15_port_analog; do
@@ -345,8 +373,13 @@ done
 if [ -z "$missing" ]; then result "screens_rendered: ok"; else result "screens_rendered: missing$missing"; fi
 
 adb logcat -d > "$OUT/logcat.txt" 2>/dev/null
-crashes=$(grep -c "FATAL EXCEPTION" "$OUT/logcat.txt" || true)
+# Only crashes of Dockby itself count; the emulator's own system apps sometimes crash too
+# (for example its low-battery warning), which says nothing about Dockby.
+crashes=$(grep -A 1 "FATAL EXCEPTION" "$OUT/logcat.txt" | grep -c "Process: $PKG" || true)
+others=$(grep -A 1 "FATAL EXCEPTION" "$OUT/logcat.txt" | grep "Process: " | grep -v "Process: $PKG" | sed -E 's/.*Process: ([^,]+),.*/\1/' | sort | uniq -c | tr '\n' ' ')
+log "crashes in other apps: ${others:-none}"
 result "fatal_exceptions_in_log: $crashes"
+result "app_not_responding: $(grep -c "ANR in $PKG" "$OUT/logcat.txt" || true)"
 grep -n -A 25 "FATAL EXCEPTION" "$OUT/logcat.txt" > "$OUT/crashes.txt" || true
 grep -E "ActivityTaskManager: (START|Displayed)|Background activity|ANR in" "$OUT/logcat.txt" | grep -E "dockby|ANR in" > "$OUT/activity_starts.txt" || true
 grep -n "$PKG" "$OUT/logcat.txt" | grep -E " E | W " | tail -120 > "$OUT/app_warnings.txt" || true

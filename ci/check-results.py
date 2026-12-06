@@ -66,6 +66,14 @@ def main():
     check("alarm_button_opens_settings", lambda d: "com.android.settings" in d,
           "the timer step should open the alarms and reminders setting")
     check("privacy_link_present", lambda d: d == "yes", "the privacy policy button should be on the setup screen")
+    def clear_of_cutout(d):
+        if d.startswith("skipped"):
+            return True
+        m = re.search(r"plain=(\d+) with_cutout=(\d+)", d)
+        return m is not None and int(m.group(2)) > int(m.group(1))
+
+    check("cutout_kept_clear", clear_of_cutout, "the layout should move clear of the camera cut-out")
+    check("app_not_responding", lambda d: d == "0", "Dockby should never stop responding")
     check("fatal_exceptions_in_log", lambda d: d == "0", "there should be no crashes")
     check("screens_rendered", lambda d: d == "ok", "every screen should show its clock and cards")
 
@@ -74,7 +82,7 @@ def main():
         for f in failures:
             print("  " + f)
         return 1
-    print(f"PASS {len(OPEN) + len(SHUT) + 10} checks")
+    print(f"PASS {len(OPEN) + len(SHUT) + 12} checks")
     return 0
 
 
