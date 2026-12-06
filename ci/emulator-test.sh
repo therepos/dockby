@@ -182,6 +182,69 @@ shot 23_auto_open_upright
 adb emu sensor set acceleration 0:0:9.8 >> "$OUT/steps.txt" 2>&1
 sleep 6
 result "auto_close_when_flat: $(focus)"
+
+wake() {
+  adb shell input keyevent KEYCODE_WAKEUP
+  adb shell wm dismiss-keyguard
+  sleep 1
+  adb shell input keyevent KEYCODE_HOME
+  sleep 1
+}
+
+# 25. Option on: opens without a charger once the phone has stood still, screen off
+wake
+open "onbattery,noflat,digital,nopomo" 2
+adb shell input keyevent KEYCODE_HOME
+adb shell dumpsys battery unplug
+adb shell dumpsys battery set level 80
+adb emu sensor set proximity 10 >> "$OUT/steps.txt" 2>&1
+adb emu sensor set acceleration 9.8:0:0 >> "$OUT/steps.txt" 2>&1
+sleep 3
+adb shell input keyevent KEYCODE_SLEEP
+sleep 10
+result "battery_open_when_still: $(focus)"
+shot 25_on_battery
+
+# 26. Picking the phone up closes it
+adb emu sensor set acceleration 2:6:6 >> "$OUT/steps.txt" 2>&1
+sleep 4
+result "battery_close_when_picked_up: $(focus)"
+
+# 27. Below 20% battery it stays shut
+wake
+adb shell dumpsys battery set level 15
+adb emu sensor set acceleration 9.8:0:0 >> "$OUT/steps.txt" 2>&1
+sleep 3
+adb shell input keyevent KEYCODE_SLEEP
+sleep 10
+result "battery_stays_shut_below_20: $(focus)"
+
+# 28. Option off: stays shut without a charger
+wake
+open "nobattery" 2
+adb shell input keyevent KEYCODE_HOME
+adb shell dumpsys battery set level 80
+sleep 2
+adb shell input keyevent KEYCODE_SLEEP
+sleep 10
+result "battery_option_off_stays_shut: $(focus)"
+
+# 29. Flat option on: opens lying flat on a charger, and the rotate button turns the layout
+wake
+open "flat" 2
+adb shell input keyevent KEYCODE_HOME
+adb emu sensor set acceleration 0:0:9.8 >> "$OUT/steps.txt" 2>&1
+adb shell dumpsys battery set ac 1
+adb shell dumpsys battery set status 2
+sleep 4
+adb shell input keyevent KEYCODE_SLEEP
+sleep 8
+result "flat_open_on_charger: $(focus)"
+shot 29_flat_on_charger
+tap_on "Rotate layout" && sleep 4
+shot 30_flat_after_rotate
+wake
+open "noflat,nobattery" 2
 adb shell dumpsys battery reset
 
 adb logcat -d > "$OUT/logcat.txt" 2>/dev/null

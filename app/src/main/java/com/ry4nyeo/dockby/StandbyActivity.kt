@@ -13,6 +13,7 @@ import android.content.IntentFilter
 import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.graphics.Typeface
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Bundle
@@ -83,6 +84,7 @@ class StandbyActivity : Activity() {
     private lateinit var touchShield: View
     private lateinit var lockHint: TextView
     private lateinit var lockButton: ImageView
+    private lateinit var rotateButton: ImageView
 
     private val handler = Handler(Looper.getMainLooper())
     private var io: ExecutorService = Executors.newSingleThreadExecutor()
@@ -95,6 +97,21 @@ class StandbyActivity : Activity() {
     }
     private val autoLockRunnable = Runnable { if (Prefs.autoLock(this) && !locked) setLocked(true) }
     private val hideHint = Runnable { lockHint.visibility = View.GONE }
+    private val batteryTimeout = Runnable {
+        // Off the charger the screen only stays open for the time chosen in the options.
+        DockState.suppressed = true
+        finish()
+    }
+
+    /** The mock's display face, used for the clock and the countdown. */
+    private val displayFace: Typeface by lazy {
+        try {
+            Typeface.Builder(resources, R.font.space_grotesk).setFontVariationSettings("'wght' 500").build()
+                ?: Typeface.create("sans-serif-medium", Typeface.NORMAL)
+        } catch (_: Exception) {
+            Typeface.create("sans-serif-medium", Typeface.NORMAL)
+        }
+    }
 
     private var auto = false
     private var demo = false
@@ -106,6 +123,9 @@ class StandbyActivity : Activity() {
     private var events: List<Event> = emptyList()
     private var lastBattery: Intent? = null
     private var lastPulse = 0L
+    private var forcedOrient: String? = null
+    private var manualRotation = false
+    private var onBatteryTimer = false
 
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -161,7 +181,9 @@ class StandbyActivity : Activity() {
     private fun readIntent(intent: Intent) {
         auto = intent.getBooleanExtra(EXTRA_AUTO, false)
         demo = intent.getBooleanExtra(EXTRA_DEMO, false)
-        requestedOrientation = when (intent.getStringExtra(EXTRA_ORIENT)) {
+        forcedOrient = intent.getStringExtra(EXTRA_ORIENT)
+        manualRotation = false
+        requestedOrientation = when (forcedOrient) {
             "landscape" -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
             "portrait" -> ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
             else -> ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR
@@ -229,6 +251,8 @@ class StandbyActivity : Activity() {
         DockState.standbyVisible = false
         DockState.removeListener(stateListener)
         handler.removeCallbacksAndMessages(null)
+        // Lets the listener service stop the tilt sensor if it was only running for this screen.
+        DockState.notifyChanged()
         if (receiverRegistered) {
             try {
                 unregisterReceiver(receiver)
@@ -288,6 +312,20 @@ class StandbyActivity : Activity() {
         touchShield = findViewById(R.id.touch_shield)
         lockHint = findViewById(R.id.lock_hint)
         lockButton = findViewById(R.id.lock_button)
+        rotateButton = findViewById(R.id.rotate_button)
+        clockView.typeface = displayFace
+        pomoReadout.typeface = displayFace
+        pomoRing.timeTypeface = displayFace
+
+        rotateButton.setOnClickListener {
+            // Lying flat the phone cannot tell which way is up, so the layout is turned by hand.
+            manualRotation = true
+            requestedOrientation = if (landscape) {
+                ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+            } else {
+                ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+            }
+        }
 
         moreRow.setOnClickListener {
             expanded = !expanded
@@ -366,7 +404,32 @@ class StandbyActivity : Activity() {
         buildPills(pillsCard, false)
     }
 
+    /** The rotate button only shows when the tilt sensor cannot tell how the phone is turned. */
+    private fun updateRotateButton() {
+        val o = DockState.orientation
+        val known = o == OrientationClassifier.LANDSCAPE || o == OrientationClassifier.UPRIGHT
+        if (known && manualRotation && forcedOrient == null) {
+            // Standing again: go back to following the phone.
+            manualRotation = false
+            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR
+        }
+        rotateButton.visibility = if (known || forcedOrient != null) View.GONE else View.VISIBLE
+    }
+
+    /** Off the charger, an automatic session ends after the time set in the options. */
+    private fun updateBatteryTimer() {
+        val wanted = auto && !DockState.charging
+        if (wanted == onBatteryTimer) return
+        onBatteryTimer = wanted
+        handler.removeCallbacks(batteryTimeout)
+        if (wanted) {
+            handler.postDelayed(batteryTimeout, Prefs.batteryMinutes(this).coerceIn(1, 600) * 60_000L)
+        }
+    }
+
     private fun renderAll() {
+        updateRotateButton()
+        updateBatteryTimer()
         updateClock()
         lastBattery?.let { updateBattery(it) }
         loadEvents()
@@ -376,10 +439,17 @@ class StandbyActivity : Activity() {
 
     private fun onStateChanged() {
         if (isFinishing || isDestroyed) return
-        if (auto && (!DockState.charging || !DockState.standing(this))) {
+        if (auto && DockState.pickedUp) {
+            DockState.pickedUp = false
             finish()
             return
         }
+        if (auto && !DockState.mayShow(this)) {
+            finish()
+            return
+        }
+        updateRotateButton()
+        updateBatteryTimer()
         renderCards()
         renderPomodoro()
     }
@@ -421,6 +491,12 @@ class StandbyActivity : Activity() {
         val pct = if (level >= 0 && scale > 0) level * 100 / scale else -1
         val plugged = intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0
         val status = intent.getIntExtra(BatteryManager.EXTRA_STATUS, -1)
+        if (auto && !plugged && pct in 0 until DockListenerService.MIN_BATTERY_PERCENT) {
+            // Too little battery left to keep the screen on.
+            DockState.suppressed = true
+            finish()
+            return
+        }
         batteryView.text = when {
             pct < 0 -> ""
             !plugged -> "On battery $pct%"

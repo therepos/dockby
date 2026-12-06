@@ -22,6 +22,14 @@ class PomodoroRingView @JvmOverloads constructor(
     private var completed = 0
     private var rounds = 4
 
+    /** Typeface for the countdown digits; the label keeps the system face. */
+    var timeTypeface: Typeface? = null
+        set(value) {
+            field = value
+            invalidate()
+        }
+    private val systemFace = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+
     private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
@@ -62,11 +70,13 @@ class PomodoroRingView @JvmOverloads constructor(
             canvas.drawArc(arc, -90f, 360f * fraction, false, stroke)
         }
 
+        text.typeface = systemFace
         text.textSize = 12f
         text.letterSpacing = 0.12f
         text.color = 0xFFB8B8B8.toInt()
         canvas.drawText(label, 100f, 72f, text)
 
+        text.typeface = timeTypeface ?: systemFace
         text.textSize = 44f
         text.letterSpacing = 0f
         text.color = if (running) 0xFFFFFFFF.toInt() else 0xFFB8B8B8.toInt()

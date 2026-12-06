@@ -32,10 +32,23 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
     private val handler = Handler(Looper.getMainLooper())
     private val evaluateRunnable = Runnable { evaluate() }
     private val refreshRunnable = Runnable { refresh() }
+    private val windowEndRunnable = Runnable { updateSensor() }
+    private val stateListener = Runnable { updateSensor() }
     private var receiverRegistered = false
     private var sensorRegistered = false
     private var candidate = OrientationClassifier.NONE
     private var candidateSince = 0L
+
+    // Used when the phone is not charging: it must stand still before the screen opens,
+    // and the screen closes again when the phone is picked up.
+    private val still = StillnessTracker()
+    private var stillMs = 0L
+    private var windowUntil = 0L
+    private var lastBatteryEvaluate = 0L
+    private var proximityNear = false
+    private val last = FloatArray(3)
+    private var sessionRef: FloatArray? = null
+    private var movedSince = 0L
 
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -44,24 +57,41 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
                     DockState.charging = true
                     DockState.dismissed = false
                     DockState.suppressed = false
-                    holdAwake()
-                    startSensor()
+                    sessionRef = null
+                    holdAwake(5000)
+                    updateSensor()
                     scheduleEvaluate(1500)
                     DockState.notifyChanged()
                 }
                 Intent.ACTION_POWER_DISCONNECTED -> {
                     DockState.charging = false
-                    DockState.orientation = OrientationClassifier.NONE
-                    candidate = OrientationClassifier.NONE
-                    stopSensor()
                     handler.removeCallbacks(evaluateRunnable)
+                    if (Prefs.openOnBattery(this@DockListenerService) && DockState.standbyAlive) {
+                        // The screen stays open on battery; watch for the phone being picked up.
+                        sessionRef = last.clone()
+                        movedSince = 0L
+                    } else {
+                        DockState.orientation = OrientationClassifier.NONE
+                        candidate = OrientationClassifier.NONE
+                    }
+                    updateSensor()
                     DockState.notifyChanged()
                 }
                 Intent.ACTION_SCREEN_OFF -> {
                     if (!DockState.standbyAlive) DockState.dismissed = false
                     if (DockState.charging) {
-                        holdAwake()
+                        holdAwake(5000)
                         scheduleEvaluate(1500)
+                    } else if (Prefs.openOnBattery(this@DockListenerService)) {
+                        openWindow()
+                    }
+                }
+                Intent.ACTION_SCREEN_ON -> {
+                    if (!DockState.charging && !DockState.standbyAlive &&
+                        Prefs.openOnBattery(this@DockListenerService) &&
+                        getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true
+                    ) {
+                        openWindow()
                     }
                 }
                 Intent.ACTION_USER_PRESENT -> {
@@ -84,7 +114,8 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
         val sticky = registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
         val plugged = sticky?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0
         DockState.charging = plugged != 0
-        if (DockState.charging) startSensor()
+        DockState.addListener(stateListener)
+        updateSensor()
         refresh()
     }
 
@@ -106,6 +137,8 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
         DockState.items = emptyList()
         handler.removeCallbacks(evaluateRunnable)
         handler.removeCallbacks(refreshRunnable)
+        handler.removeCallbacks(windowEndRunnable)
+        DockState.removeListener(stateListener)
         stopSensor()
         if (receiverRegistered) {
             try {
@@ -225,6 +258,7 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
             addAction(Intent.ACTION_POWER_CONNECTED)
             addAction(Intent.ACTION_POWER_DISCONNECTED)
             addAction(Intent.ACTION_SCREEN_OFF)
+            addAction(Intent.ACTION_SCREEN_ON)
             addAction(Intent.ACTION_USER_PRESENT)
         }
         if (Build.VERSION.SDK_INT >= 33) {
@@ -235,11 +269,47 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
         receiverRegistered = true
     }
 
+    /**
+     * Off the charger there is no event when the phone is put on a stand, so the tilt sensor
+     * is watched for a short while after the screen goes off or wakes on the lock screen.
+     */
+    private fun openWindow() {
+        windowUntil = SystemClock.elapsedRealtime() + WINDOW_MS
+        holdAwake(WINDOW_MS)
+        still.reset()
+        stillMs = 0L
+        DockState.orientation = OrientationClassifier.NONE
+        candidate = OrientationClassifier.NONE
+        updateSensor()
+        handler.removeCallbacks(windowEndRunnable)
+        handler.postDelayed(windowEndRunnable, WINDOW_MS + 500)
+    }
+
+    /** Runs the tilt sensor only while it is needed. */
+    private fun updateSensor() {
+        val onBattery = Prefs.openOnBattery(this) &&
+            (SystemClock.elapsedRealtime() < windowUntil || DockState.standbyAlive)
+        if (DockState.charging || onBattery) {
+            startSensor()
+        } else {
+            stopSensor()
+            sessionRef = null
+            if (DockState.orientation != OrientationClassifier.NONE) {
+                DockState.orientation = OrientationClassifier.NONE
+                candidate = OrientationClassifier.NONE
+            }
+        }
+    }
+
     private fun startSensor() {
         if (sensorRegistered) return
         val sm = getSystemService(SensorManager::class.java) ?: return
         val accel = sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER) ?: return
         sm.registerListener(this, accel, SensorManager.SENSOR_DELAY_NORMAL)
+        proximityNear = false
+        sm.getDefaultSensor(Sensor.TYPE_PROXIMITY)?.let {
+            sm.registerListener(this, it, SensorManager.SENSOR_DELAY_NORMAL)
+        }
         sensorRegistered = true
     }
 
@@ -250,36 +320,77 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
     }
 
     override fun onSensorChanged(event: SensorEvent) {
-        val current = DockState.orientation
-        val raw = OrientationClassifier.classify(current, event.values[0], event.values[1])
+        if (event.sensor.type == Sensor.TYPE_PROXIMITY) {
+            // Covered, as in a pocket or a bag.
+            proximityNear = event.values[0] < event.sensor.maximumRange
+            return
+        }
+        val x = event.values[0]
+        val y = event.values[1]
+        val z = event.values[2]
+        last[0] = x
+        last[1] = y
+        last[2] = z
         val now = SystemClock.elapsedRealtime()
+        stillMs = still.update(x, y, z, now)
+
+        val current = DockState.orientation
+        val raw = OrientationClassifier.classify(current, x, y, z)
         if (raw != candidate) {
             candidate = raw
             candidateSince = now
         }
-        // Wait longer before deciding the phone is no longer standing, so turning it
+        // Wait longer before deciding the phone is no longer resting, so turning it
         // between sideways and upright does not close the screen on the way.
         val needed = if (candidate == OrientationClassifier.NONE) 2500L else 800L
         if (candidate != current && now - candidateSince >= needed) {
             DockState.orientation = candidate
-            if (candidate == OrientationClassifier.NONE) {
+            if (DockState.mayShow(this)) {
+                scheduleEvaluate(700)
+            } else {
                 DockState.dismissed = false
                 DockState.suppressed = false
                 handler.removeCallbacks(evaluateRunnable)
-            } else {
-                scheduleEvaluate(700)
             }
             DockState.notifyChanged()
+        }
+
+        if (DockState.charging) return
+
+        // Not charging: open once the phone has stood still long enough.
+        if (!DockState.standbyAlive && now < windowUntil && stillMs >= STILL_MS &&
+            now - lastBatteryEvaluate > 1000
+        ) {
+            lastBatteryEvaluate = now
+            evaluate()
+        }
+
+        // Not charging and showing: close when the phone is picked up.
+        val ref = sessionRef
+        if (DockState.standbyAlive && ref != null) {
+            if (StillnessTracker.distance(x, y, z, ref[0], ref[1], ref[2]) > PICKED_UP_DISTANCE) {
+                if (movedSince == 0L) {
+                    movedSince = now
+                } else if (now - movedSince > 400) {
+                    movedSince = 0L
+                    sessionRef = null
+                    DockState.dismissed = true
+                    DockState.pickedUp = true
+                    DockState.notifyChanged()
+                }
+            } else {
+                movedSince = 0L
+            }
         }
     }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {
     }
 
-    private fun holdAwake() {
+    private fun holdAwake(ms: Long) {
         try {
             val pm = getSystemService(PowerManager::class.java) ?: return
-            pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "dockby:evaluate").acquire(5000)
+            pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "dockby:evaluate").acquire(ms)
         } catch (_: Exception) {
         }
     }
@@ -289,16 +400,33 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
         handler.postDelayed(evaluateRunnable, delayMs)
     }
 
+    private fun batteryPercent(): Int {
+        val sticky = registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED)) ?: return -1
+        val level = sticky.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
+        val scale = sticky.getIntExtra(BatteryManager.EXTRA_SCALE, 100)
+        return if (level >= 0 && scale > 0) level * 100 / scale else -1
+    }
+
     private fun evaluate() {
         if (!Prefs.autoLaunch(this)) return
-        if (!DockState.charging || !DockState.standing(this)) return
         if (DockState.dismissed || DockState.suppressed || DockState.standbyAlive) return
+        if (!DockState.mayShow(this)) return
+        val onBattery = !DockState.charging
+        if (onBattery) {
+            if (stillMs < STILL_MS || proximityNear) return
+            if (batteryPercent() in 0 until MIN_BATTERY_PERCENT) return
+        }
         val km = getSystemService(KeyguardManager::class.java)
         val pm = getSystemService(PowerManager::class.java)
         val idle = (km?.isKeyguardLocked == true) || (pm?.isInteractive == false)
         if (!idle) return
         if (!Settings.canDrawOverlays(this)) return
         try {
+            DockState.pickedUp = false
+            if (onBattery) {
+                sessionRef = last.clone()
+                movedSince = 0L
+            }
             startActivity(
                 Intent(this, StandbyActivity::class.java)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
@@ -309,6 +437,17 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
     }
 
     companion object {
+        /** How long the phone must stand still before opening on battery. */
+        private const val STILL_MS = 3000L
+
+        /** How long the tilt sensor is watched after the screen goes off, on battery. */
+        private const val WINDOW_MS = 20_000L
+
+        /** Change in the tilt reading that counts as the phone being picked up. */
+        private const val PICKED_UP_DISTANCE = 3.5f
+
+        const val MIN_BATTERY_PERCENT = 20
+
         private val CHAT_PACKAGES = setOf(
             "com.whatsapp",
             "com.whatsapp.w4b",

@@ -49,6 +49,9 @@ object DockState {
     /** Set by the listener service; clears a notification from the phone by its key. */
     @Volatile var cancelNotification: ((String) -> Unit)? = null
 
+    /** The phone was picked up during a session that is running on battery. */
+    @Volatile var pickedUp = false
+
     /** Uptime of the last pomodoro session change, so the screen can pulse. */
     @Volatile var pomodoroPulseAt = 0L
 
@@ -67,12 +70,16 @@ object DockState {
         main.post { for (l in listeners) l.run() }
     }
 
-    /** True when the phone is propped up in a way Dockby should show for. */
+    /** True when the phone is resting in a way Dockby should show for. */
     fun standing(c: Context): Boolean = when (orientation) {
         OrientationClassifier.LANDSCAPE -> true
         OrientationClassifier.UPRIGHT -> Prefs.openUpright(c)
+        OrientationClassifier.FLAT -> charging && Prefs.openFlat(c)
         else -> false
     }
+
+    /** True when the charging screen may be showing by itself right now. */
+    fun mayShow(c: Context): Boolean = (charging || Prefs.openOnBattery(c)) && standing(c)
 }
 
 object Prefs {
@@ -95,6 +102,16 @@ object Prefs {
 
     fun openUpright(c: Context) = bool(c, "open_upright", true)
     fun setOpenUpright(c: Context, v: Boolean) = setBool(c, "open_upright", v)
+
+    fun openFlat(c: Context) = bool(c, "open_flat", false)
+    fun setOpenFlat(c: Context, v: Boolean) = setBool(c, "open_flat", v)
+
+    fun openOnBattery(c: Context) = bool(c, "open_on_battery", false)
+    fun setOpenOnBattery(c: Context, v: Boolean) = setBool(c, "open_on_battery", v)
+
+    /** How long the screen stays open when it is not charging. */
+    fun batteryMinutes(c: Context) = int(c, "battery_minutes", 30)
+    fun setBatteryMinutes(c: Context, v: Int) = setInt(c, "battery_minutes", v)
 
     fun analogClock(c: Context) = sp(c).getString("clock_style", CLOCK_DIGITAL) == CLOCK_ANALOG
     fun setAnalogClock(c: Context, v: Boolean) =

@@ -49,6 +49,16 @@ class MainActivity : Activity() {
 
         bindSwitch(R.id.switch_auto, Prefs.autoLaunch(this)) { Prefs.setAutoLaunch(this, it) }
         bindSwitch(R.id.switch_upright, Prefs.openUpright(this)) { Prefs.setOpenUpright(this, it) }
+        bindSwitch(R.id.switch_flat, Prefs.openFlat(this)) { Prefs.setOpenFlat(this, it) }
+        bindSwitch(R.id.switch_battery, Prefs.openOnBattery(this)) {
+            Prefs.setOpenOnBattery(this, it)
+            DockState.notifyChanged()
+        }
+        findViewById<Button>(R.id.button_battery_minutes).setOnClickListener {
+            pickNumber("Close after (minutes) when not charging", 1, 240, Prefs.batteryMinutes(this), false) {
+                Prefs.setBatteryMinutes(this, it)
+            }
+        }
         bindSwitch(R.id.switch_analog, Prefs.analogClock(this)) { Prefs.setAnalogClock(this, it) }
         bindSwitch(R.id.switch_previews, Prefs.showPreviews(this)) { Prefs.setShowPreviews(this, it) }
         bindSwitch(R.id.switch_pomo, Prefs.pomodoroShown(this)) { on ->
@@ -141,7 +151,14 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun pickNumber(title: String, min: Int, max: Int, current: Int, onPicked: (Int) -> Unit) {
+    private fun pickNumber(
+        title: String,
+        min: Int,
+        max: Int,
+        current: Int,
+        resetsTimer: Boolean = true,
+        onPicked: (Int) -> Unit
+    ) {
         val picker = NumberPicker(this)
         picker.minValue = min
         picker.maxValue = max
@@ -153,8 +170,8 @@ class MainActivity : Activity() {
             .setPositiveButton("OK") { _, _ ->
                 picker.clearFocus()
                 onPicked(picker.value)
-                // New lengths start from a fresh, paused focus session.
-                Pomodoro.resetAll(this)
+                // New timer lengths start from a fresh, paused focus session.
+                if (resetsTimer) Pomodoro.resetAll(this)
                 refreshStatus()
             }
             .setNegativeButton("Cancel", null)
@@ -197,6 +214,8 @@ class MainActivity : Activity() {
         val zone = Prefs.secondZone(this)
         findViewById<Button>(R.id.button_city).text =
             "Second clock: ${if (zone == null) "Off" else TimeUtil.cityLabel(zone)}"
+        findViewById<Button>(R.id.button_battery_minutes).text =
+            "Close after ${Prefs.batteryMinutes(this)} min when not charging"
         findViewById<Button>(R.id.button_focus).text = "Focus: ${Prefs.focusMin(this)} min"
         findViewById<Button>(R.id.button_short).text = "Short break: ${Prefs.shortMin(this)} min"
         findViewById<Button>(R.id.button_long).text = "Long break: ${Prefs.longMin(this)} min"
@@ -232,6 +251,10 @@ object TestHook {
                 "nopreviews" -> Prefs.setShowPreviews(activity, false)
                 "shellapps" -> Prefs.setAttentionApps(activity, setOf("com.android.shell"))
                 "autoapps" -> Prefs.setAttentionApps(activity, emptySet())
+                "onbattery" -> Prefs.setOpenOnBattery(activity, true)
+                "nobattery" -> Prefs.setOpenOnBattery(activity, false)
+                "flat" -> Prefs.setOpenFlat(activity, true)
+                "noflat" -> Prefs.setOpenFlat(activity, false)
                 "landscape", "portrait" -> orient = t
                 "demo" -> demo = true
                 "standby" -> standby = true
@@ -251,6 +274,7 @@ object TestHook {
             }
         }
         DockState.requestRefresh?.run()
+        DockState.notifyChanged()
         if (standby) {
             if (demo) DemoData.reset()
             activity.startActivity(

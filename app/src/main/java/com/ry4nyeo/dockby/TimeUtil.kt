@@ -58,20 +58,53 @@ object TimeUtil {
     }
 }
 
-/** Decides how the phone is standing from the accelerometer, with hysteresis. */
+/** Decides how the phone is resting from the accelerometer, with hysteresis. */
 object OrientationClassifier {
     const val NONE = 0
     const val LANDSCAPE = 1
     const val UPRIGHT = 2
 
-    fun classify(current: Int, x: Float, y: Float): Int {
+    /** Lying face up, for example on a flat wireless charger. */
+    const val FLAT = 3
+
+    fun classify(current: Int, x: Float, y: Float, z: Float): Int {
         val ax = abs(x)
         val ay = abs(y)
         // Easier to stay in a state than to enter it.
         if (current == LANDSCAPE && ax >= 3.5f && ax >= ay) return LANDSCAPE
         if (current == UPRIGHT && y >= 3.5f && y >= ax) return UPRIGHT
+        if (current == FLAT && z > 7.0f && ax < 3.5f && ay < 3.5f) return FLAT
         if (ax > 5.0f && ax > ay * 1.5f) return LANDSCAPE
         if (y > 5.0f && y > ax * 1.5f) return UPRIGHT
+        if (z > 8.0f && ax < 3.0f && ay < 3.0f) return FLAT
         return NONE
+    }
+}
+
+/** Measures how long the phone has been resting without moving. */
+class StillnessTracker(private val threshold: Float = 1.0f) {
+    private var rx = 0f
+    private var ry = 0f
+    private var rz = 0f
+    private var since = -1L
+
+    /** Feeds one accelerometer sample; returns how many milliseconds the phone has been still. */
+    fun update(x: Float, y: Float, z: Float, nowMs: Long): Long {
+        if (since < 0 || distance(x, y, z, rx, ry, rz) > threshold) {
+            rx = x
+            ry = y
+            rz = z
+            since = nowMs
+        }
+        return nowMs - since
+    }
+
+    fun reset() {
+        since = -1L
+    }
+
+    companion object {
+        fun distance(ax: Float, ay: Float, az: Float, bx: Float, by: Float, bz: Float): Float =
+            abs(ax - bx) + abs(ay - by) + abs(az - bz)
     }
 }
