@@ -9,12 +9,12 @@ val keystoreFile: String? = System.getenv("KEYSTORE_FILE")
 
 android {
     namespace = "com.ry4nyeo.dockby"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.ry4nyeo.dockby"
         minSdk = 31
-        targetSdk = 34
+        targetSdk = 36
         versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
         versionName = "1.0." + (System.getenv("VERSION_CODE") ?: "0")
     }

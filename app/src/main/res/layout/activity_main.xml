@@ -56,7 +56,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Lets Dockby read your notifications so it can show them. If the switch is greyed out, go to Settings, Apps, Dockby, tap the three dots at the top right and choose Allow restricted settings, then come back."
+                android:text="Lets Dockby read your notifications so it can show them on the charging screen. They stay on your phone. If the switch is greyed out, go to Settings, Apps, Dockby, tap the three dots at the top right and choose Allow restricted settings, then come back."
                 android:textColor="@color/text_2"
                 android:textSize="14sp" />
 
@@ -182,7 +182,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Stops Samsung from putting Dockby to sleep in the background."
+                android:text="Stops the phone from putting Dockby to sleep in the background. On the page that opens, tap Battery and choose Unrestricted."
                 android:textColor="@color/text_2"
                 android:textSize="14sp" />
 
@@ -201,7 +201,49 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:minHeight="48dp"
-                android:text="Allow background use" />
+                android:text="Open Dockby in settings" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/setup_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="5. Timer on time (optional)"
+                android:textColor="@color/text"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Lets the pomodoro timer ring exactly on time even when Dockby is closed and the phone is asleep. Without it that alert can come a few minutes late."
+                android:textColor="@color/text_2"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/alarm_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/accent"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/alarm_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:minHeight="48dp"
+                android:text="Allow alarms and reminders" />
         </LinearLayout>
 
         <TextView
@@ -475,6 +517,32 @@
             android:layout_marginTop="8dp"
             android:minHeight="52dp"
             android:text="Preview with sample content" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.06"
+            android:text="PRIVACY"
+            android:textColor="@color/text_3"
+            android:textSize="13sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Dockby works entirely on this phone. It has no internet access, shows no ads and collects nothing about you."
+            android:textColor="@color/text_2"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/button_privacy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="52dp"
+            android:text="Read the privacy policy" />
 
         <TextView
             android:id="@+id/version"

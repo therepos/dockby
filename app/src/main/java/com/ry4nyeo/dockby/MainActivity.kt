@@ -26,7 +26,11 @@ class MainActivity : Activity() {
         setContentView(R.layout.activity_main)
 
         findViewById<Button>(R.id.notif_button).setOnClickListener {
-            open(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+            if (listenerAllowed()) {
+                open(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+            } else {
+                explainNotificationAccess()
+            }
         }
         findViewById<Button>(R.id.overlay_button).setOnClickListener {
             open(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
@@ -39,12 +43,22 @@ class MainActivity : Activity() {
             }
         }
         findViewById<Button>(R.id.batt_button).setOnClickListener {
-            open(
-                Intent(
-                    Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
-                    Uri.parse("package:$packageName")
-                )
-            )
+            // Dockby's own page in the phone's settings; the user picks Battery, Unrestricted there.
+            open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+        }
+        findViewById<Button>(R.id.alarm_button).setOnClickListener {
+            if (Pomodoro.exactAlarmsAllowed(this)) {
+                Toast.makeText(this, "Alarms and reminders are already allowed", Toast.LENGTH_SHORT).show()
+            } else {
+                open(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName")))
+            }
+        }
+        findViewById<Button>(R.id.button_privacy).setOnClickListener {
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL)))
+            } catch (_: Exception) {
+                Toast.makeText(this, PRIVACY_URL, Toast.LENGTH_LONG).show()
+            }
         }
 
         bindSwitch(R.id.switch_auto, Prefs.autoLaunch(this)) { Prefs.setAutoLaunch(this, it) }
@@ -143,6 +157,34 @@ class MainActivity : Activity() {
         )
     }
 
+    private fun listenerAllowed(): Boolean {
+        val nm = getSystemService(NotificationManager::class.java)
+        return nm?.isNotificationListenerAccessGranted(ComponentName(this, DockListenerService::class.java)) == true
+    }
+
+    /**
+     * Says plainly what notification access is used for, before sending the user to the
+     * Android setting that grants it.
+     */
+    private fun explainNotificationAccess() {
+        AlertDialog.Builder(this)
+            .setTitle("Dockby and your notifications")
+            .setMessage(
+                "Dockby reads the notifications on this phone: which app sent each one, the sender " +
+                    "or title, and the message text. It uses them only to show the ones that need " +
+                    "you on the charging screen, and to open or clear one when you tap or swipe it." +
+                    "\n\nThis stays on your phone. Dockby has no internet access, and it does not " +
+                    "store, share or send your notifications anywhere." +
+                    "\n\nTap Agree to open the Android setting where you switch notification " +
+                    "access on for Dockby."
+            )
+            .setPositiveButton("Agree") { _, _ ->
+                open(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+            }
+            .setNegativeButton("No thanks", null)
+            .show()
+    }
+
     private fun askForNotifications() {
         if (Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
@@ -193,9 +235,7 @@ class MainActivity : Activity() {
     }
 
     private fun refreshStatus() {
-        val nm = getSystemService(NotificationManager::class.java)
-        val listener = ComponentName(this, DockListenerService::class.java)
-        setStatus(R.id.notif_status, nm?.isNotificationListenerAccessGranted(listener) == true)
+        setStatus(R.id.notif_status, listenerAllowed())
         setStatus(R.id.overlay_status, Settings.canDrawOverlays(this))
         setStatus(
             R.id.cal_status,
@@ -203,6 +243,7 @@ class MainActivity : Activity() {
         )
         val pm = getSystemService(PowerManager::class.java)
         setStatus(R.id.batt_status, pm?.isIgnoringBatteryOptimizations(packageName) == true)
+        setStatus(R.id.alarm_status, Pomodoro.exactAlarmsAllowed(this))
 
         val chosen = Prefs.attentionApps(this).size
         findViewById<TextView>(R.id.apps_summary).text = if (chosen == 0) {
@@ -226,6 +267,10 @@ class MainActivity : Activity() {
         val view = findViewById<TextView>(id)
         view.text = if (on) "Done" else "Not done yet"
         view.setTextColor(getColor(if (on) R.color.text_3 else R.color.accent))
+    }
+
+    companion object {
+        const val PRIVACY_URL = "https://github.com/therepos/dockby/blob/main/PRIVACY.md"
     }
 }
 

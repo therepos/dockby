@@ -12,6 +12,8 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.RingtoneManager
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import android.os.VibrationAttributes
 import android.os.VibrationEffect
@@ -21,6 +23,13 @@ import android.os.VibratorManager
 object Pomodoro {
     private const val CHANNEL = "pomodoro"
     private const val NOTIFICATION_ID = 41
+
+    // A second, in-app timer for the end of the session. The system alarm is only exact when
+    // the user has switched on "Alarms & reminders" for Dockby; without it the alarm can come
+    // late. While the app is alive and the phone is awake (as it is on a charger) this timer
+    // rings on time, and the alarm stays as the fallback for a sleeping phone.
+    private val handler = Handler(Looper.getMainLooper())
+    private var backup: Runnable? = null
 
     fun config(c: Context) = PomodoroConfig(
         focusMin = Prefs.focusMin(c),
@@ -99,7 +108,27 @@ object Pomodoro {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
+    /** Sets the end-of-session alarm again, for example after the exact-alarm setting changes. */
+    @Synchronized
+    fun reschedule(c: Context) {
+        val app = c.applicationContext
+        schedule(app, sync(app))
+    }
+
+    fun exactAlarmsAllowed(c: Context): Boolean = try {
+        c.getSystemService(AlarmManager::class.java)?.canScheduleExactAlarms() == true
+    } catch (_: Exception) {
+        false
+    }
+
     private fun schedule(c: Context, s: PomodoroState) {
+        backup?.let { handler.removeCallbacks(it) }
+        backup = null
+        if (s.running) {
+            val r = Runnable { sync(c) }
+            backup = r
+            handler.postDelayed(r, (s.endAt - System.currentTimeMillis()).coerceAtLeast(0L) + 250L)
+        }
         try {
             val am = c.getSystemService(AlarmManager::class.java) ?: return
             val pi = alarmIntent(c)
@@ -172,9 +201,16 @@ object Pomodoro {
     }
 }
 
-/** Fires when a running session reaches its end, even if the charging screen is closed. */
+/**
+ * Fires when a running session reaches its end, even if the charging screen is closed, and when
+ * the user switches "Alarms & reminders" on for Dockby, so a running session gets an exact alarm.
+ */
 class PomodoroAlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
-        Pomodoro.sync(context)
+        if (intent?.action == AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED) {
+            Pomodoro.reschedule(context)
+        } else {
+            Pomodoro.sync(context)
+        }
     }
 }

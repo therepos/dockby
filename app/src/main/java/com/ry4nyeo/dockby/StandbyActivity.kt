@@ -35,6 +35,7 @@ import android.view.View
 import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.view.WindowManager
+import android.window.OnBackInvokedDispatcher
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
@@ -191,6 +192,18 @@ class StandbyActivity : Activity() {
         }
         receiverRegistered = true
         DockState.addListener(stateListener)
+
+        // Android 13 and later deliver the back gesture here; older versions use onBackPressed.
+        if (Build.VERSION.SDK_INT >= 33) {
+            onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT) {
+                closeByUser()
+            }
+        }
+    }
+
+    private fun closeByUser() {
+        DockState.dismissed = true
+        finish()
     }
 
     private fun readIntent(intent: Intent) {
@@ -269,8 +282,7 @@ class StandbyActivity : Activity() {
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        DockState.dismissed = true
-        finish()
+        closeByUser()
     }
 
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
@@ -304,6 +316,34 @@ class StandbyActivity : Activity() {
         }
     }
 
+    /**
+     * From Android 15 the screen is drawn right across the camera cut-out, where older versions
+     * kept the window clear of it. Pads the whole layout by the cut-out so nothing sits under it.
+     */
+    private fun keepClearOfCameraCutout(root: View) {
+        root.setOnApplyWindowInsetsListener { view, insets ->
+            val cut = insets.getInsets(WindowInsets.Type.displayCutout())
+            view.setPadding(cut.left, cut.top, cut.right, cut.bottom)
+            insets
+        }
+        root.requestApplyInsets()
+    }
+
+    /**
+     * Width and height of the screen in dp without the navigation bar and the camera cut-out,
+     * the same area on every Android version, so the clock and dial keep their size.
+     */
+    private fun usableSizeDp(): Pair<Float, Float> {
+        val metrics = windowManager.currentWindowMetrics
+        val insets = metrics.windowInsets.getInsetsIgnoringVisibility(
+            WindowInsets.Type.navigationBars() or WindowInsets.Type.displayCutout()
+        )
+        val density = resources.displayMetrics.density
+        val width = (metrics.bounds.width() - insets.left - insets.right) / density
+        val height = (metrics.bounds.height() - insets.top - insets.bottom) / density
+        return width to height
+    }
+
     private fun dp(v: Float): Int = (v * resources.displayMetrics.density + 0.5f).toInt()
 
     // ---- Layout ----
@@ -313,6 +353,7 @@ class StandbyActivity : Activity() {
         landscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         setContentView(R.layout.activity_standby)
         hideSystemBars()
+        keepClearOfCameraCutout(findViewById(R.id.root))
 
         content = findViewById(R.id.content)
         dateRow = findViewById(R.id.date_row)
@@ -388,9 +429,7 @@ class StandbyActivity : Activity() {
         val analog = Prefs.analogClock(this)
         val pomodoro = Prefs.pomodoroShown(this)
         val zone = Prefs.secondZone(this)
-        val metrics = resources.displayMetrics
-        val heightDp = metrics.heightPixels / metrics.density
-        val widthDp = metrics.widthPixels / metrics.density
+        val (widthDp, heightDp) = usableSizeDp()
 
         dateRow.visibility = if (analog) View.GONE else View.VISIBLE
         clockView.visibility = if (analog) View.GONE else View.VISIBLE

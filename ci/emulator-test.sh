@@ -3,7 +3,8 @@
 # screenshots, UI text dumps and the crash log to out/emulator.
 set -u
 PKG=com.ry4nyeo.dockby
-OUT=out/emulator
+OUT=${OUT_DIR:-out/emulator}
+export OUT_DIR="$OUT"
 mkdir -p "$OUT"
 
 log() { echo "[$(date +%H:%M:%S)] $*" | tee -a "$OUT/steps.txt"; }
@@ -33,11 +34,28 @@ tap_on() {
   if xy=$(python3 ci/ui.py center "$1"); then log "tap '$1' at $xy"; adb shell input tap $xy; return 0; fi
   log "could not find '$1' on screen"; return 1
 }
+tap_exact() {
+  local xy
+  if xy=$(python3 ci/ui.py exact "$1"); then log "tap '$1' at $xy"; adb shell input tap $xy; return 0; fi
+  log "could not find '$1' on screen"; return 1
+}
 hold_on() {
   local xy
   if xy=$(python3 ci/ui.py center "$1"); then log "hold '$1' at $xy"; adb shell input swipe $xy $xy 1300; return 0; fi
   log "could not find '$1' on screen"; return 1
 }
+# Scrolls the setup screen down until the text is on screen.
+find_scroll() {
+  local i
+  for i in 1 2 3 4 5 6 7 8 9 10; do
+    if python3 ci/ui.py center "$1" > /dev/null; then return 0; fi
+    adb shell input swipe 540 1700 540 1000 300
+    sleep 1
+  done
+  log "could not scroll to '$1'"
+  return 1
+}
+on_screen() { if python3 ci/ui.py center "$1" > /dev/null; then echo yes; else echo no; fi; }
 count_notifs() { adb shell dumpsys notification --noredact 2>/dev/null | grep -c "NotificationRecord(" || true; }
 result() { echo "$1" | tee -a "$OUT/results.txt"; adb shell log -t Dockby "TEST ${1%%:*}" 2>/dev/null; }
 
@@ -48,7 +66,6 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk 2>&1 | tee -a "$OUT/ste
 adb shell pm grant $PKG android.permission.READ_CALENDAR
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
-adb shell cmd notification allow_listener $PKG/$PKG.DockListenerService
 adb shell settings put system screen_off_timeout 1800000
 adb shell settings put secure immersive_mode_confirmations confirmed
 # Do not let "<system app> isn't responding" dialogs from the slow CI emulator cover the screen.
@@ -58,6 +75,24 @@ adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
 sleep 2
 settle
+log "android $(adb shell getprop ro.build.version.release) api $(adb shell getprop ro.build.version.sdk)"
+
+# 0. Before notification access is given, the setup button must first explain what Dockby
+# reads and why; declining stays in Dockby and agreeing opens the Android setting.
+open "digital,nopomo,nocity,autoapps,focus25"
+tap_on "Open notification access" && sleep 2
+result "notice_shown: $(on_screen "Dockby and your notifications")"
+shot 00_notification_notice
+tap_exact "No thanks" && sleep 2
+result "notice_decline_stays_in_app: $(focus)"
+tap_on "Open notification access" && sleep 2
+tap_exact "Agree" && sleep 4
+result "notice_agree_opens_setting: $(focus)"
+shot 00b_notification_access_setting
+adb shell input keyevent KEYCODE_HOME
+sleep 1
+adb shell cmd notification allow_listener $PKG/$PKG.DockListenerService
+sleep 2
 
 log "posting sample notifications"
 post() { adb shell "cmd notification post -S bigtext -t '$1' $2 '$3'" >> "$OUT/steps.txt" 2>&1; }
@@ -71,6 +106,23 @@ sleep 2
 # 1. Setup screen
 open "digital,nopomo,nocity,autoapps,focus25"
 shot 01_setup
+
+# 1b. The optional setup steps open the phone's own settings pages rather than a pop-up.
+find_scroll "Open Dockby in settings" && tap_on "Open Dockby in settings" && sleep 4
+result "battery_button_opens_settings: $(focus)"
+shot 01b_battery_app_settings
+adb shell input keyevent KEYCODE_BACK
+sleep 2
+find_scroll "Allow alarms and reminders"
+shot 01c_setup_timer_step
+tap_on "Allow alarms and reminders" && sleep 4
+result "alarm_button_opens_settings: $(focus)"
+shot 01d_alarms_and_reminders_setting
+adb shell input keyevent KEYCODE_BACK
+sleep 2
+find_scroll "Read the privacy policy"
+result "privacy_link_present: $(on_screen "Read the privacy policy")"
+shot 01e_setup_privacy
 
 # 2-5. Landscape, sample content
 open "digital,nopomo,nocity,landscape,demo,standby"

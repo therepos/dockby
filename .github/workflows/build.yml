@@ -11,7 +11,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -49,11 +49,13 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Run the app in an emulator
+      - name: Run the app in an emulator (Android 14)
         if: always()
         continue-on-error: true
-        timeout-minutes: 25
+        timeout-minutes: 30
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          OUT_DIR: out/emulator
         with:
           api-level: 34
           target: google_apis
@@ -63,20 +65,40 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: bash ci/emulator-test.sh
 
-      # Publishes a GitHub release when the APK was signed in this run (the signing key
-      # is stored in the repo secrets), the build and tests passed, and every check in
-      # the emulator walkthrough passed (ci/check-results.py).
+      # The app targets Android 16, where several rules differ from Android 14, so the same
+      # walkthrough runs there too.
+      - name: Run the app in an emulator (Android 16)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 30
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          OUT_DIR: out/emulator36
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash ci/emulator-test.sh
+
+      # Publishes a GitHub release when this is the main branch, the APK was signed in this
+      # run (the signing key is stored in the repo secrets), the build and tests passed, and
+      # every check in both emulator walkthroughs passed (ci/check-results.py).
       - name: Publish release
-        if: success() && env.KEYSTORE_FILE != ''
+        if: success() && env.KEYSTORE_FILE != '' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION="1.0.${{ github.run_number }}"
-          if ! grep -q "^PASS" out/emulator/verdict.txt; then
-            echo "The emulator walkthrough found a problem; not publishing."
-            cat out/emulator/verdict.txt || true
-            exit 0
-          fi
+          for v in out/emulator/verdict.txt out/emulator36/verdict.txt; do
+            if ! grep -q "^PASS" "$v"; then
+              echo "The emulator walkthrough found a problem ($v); not publishing."
+              cat "$v" || true
+              exit 0
+            fi
+          done
           cp app/build/outputs/apk/release/app-release.apk Dockby.apk
           BT=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
           "${BT}apksigner" verify --print-certs Dockby.apk | tee signature.txt
@@ -112,7 +134,7 @@ jobs:
           for f in out/*.apk; do
             if [ -f "$f" ]; then "${BT}aapt2" dump badging "$f" | head -5 > out/badging.txt || true; fi
           done
-          echo "run ${{ github.run_number }} sha ${{ github.sha }} status ${{ job.status }}" > out/run.txt
+          echo "run ${{ github.run_number }} sha ${{ github.sha }} ref ${{ github.ref_name }} status ${{ job.status }}" > out/run.txt
           rm -f "$RUNNER_TEMP/dockby.jks"
 
       - name: Publish to build-output branch

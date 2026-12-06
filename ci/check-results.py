@@ -55,6 +55,17 @@ def main():
           and int(m.group(2)) == int(m.group(1)) - 1, "one notification should have been cleared")
     check("pomodoro_background_notification", lambda d: (m := re.search(r"=(\d+)$", d)) is not None
           and int(m.group(1)) >= 1, "a time-up notification should have been posted")
+    check("notice_shown", lambda d: d == "yes",
+          "the notification notice should appear before the Android setting")
+    check("notice_decline_stays_in_app", lambda d: "MainActivity" in d,
+          "declining the notice should stay on the setup screen")
+    check("notice_agree_opens_setting", lambda d: "com.android.settings" in d,
+          "agreeing to the notice should open the notification access setting")
+    check("battery_button_opens_settings", lambda d: "com.android.settings" in d,
+          "the battery step should open Dockby's page in the phone's settings")
+    check("alarm_button_opens_settings", lambda d: "com.android.settings" in d,
+          "the timer step should open the alarms and reminders setting")
+    check("privacy_link_present", lambda d: d == "yes", "the privacy policy button should be on the setup screen")
     check("fatal_exceptions_in_log", lambda d: d == "0", "there should be no crashes")
     check("screens_rendered", lambda d: d == "ok", "every screen should show its clock and cards")
 
@@ -63,7 +74,7 @@ def main():
         for f in failures:
             print("  " + f)
         return 1
-    print(f"PASS {len(OPEN) + len(SHUT) + 4} checks")
+    print(f"PASS {len(OPEN) + len(SHUT) + 10} checks")
     return 0
 
 

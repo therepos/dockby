@@ -3,13 +3,15 @@
 
   ui.py dump <name>            save the current UI tree to out/emulator/<name>.xml and list its texts
   ui.py center <needle>        print "x y" for the first node whose text or description contains <needle>
+  ui.py exact <needle>         the same, but the whole text or description must equal <needle>
 """
+import os
 import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
-OUT = "out/emulator"
+OUT = os.environ.get("OUT_DIR", "out/emulator")
 
 
 def dump():
@@ -48,10 +50,15 @@ def main():
             f.write("\n".join(lines) + "\n")
         print(f"{arg}: {len(lines)} labelled nodes")
         return 0
-    if cmd == "center":
+    if cmd in ("center", "exact"):
         for n in nodes(data):
-            label = (n.get("text") or "") + "|" + (n.get("content-desc") or "")
-            if arg.lower() in label.lower():
+            texts = [(n.get("text") or ""), (n.get("content-desc") or "")]
+            label = "|".join(texts)
+            if cmd == "exact":
+                hit = arg.lower() in [t.strip().lower() for t in texts]
+            else:
+                hit = arg.lower() in label.lower()
+            if hit:
                 m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds", ""))
                 if m:
                     x1, y1, x2, y2 = map(int, m.groups())
