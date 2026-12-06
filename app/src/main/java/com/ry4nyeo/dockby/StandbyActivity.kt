@@ -697,7 +697,9 @@ class StandbyActivity : Activity() {
             countView.visibility = View.VISIBLE
         }
 
-        val maxCards = if (landscape) 3 else 4
+        // Portrait fits four cards under the plain digital clock; the dial and the timer leave room for three.
+        val roomy = !landscape && !Prefs.analogClock(this) && !Prefs.pomodoroShown(this)
+        val maxCards = if (roomy) 4 else 3
         val shown = if (expanded) priority + rest else priority.take(maxCards)
         cards.removeAllViews()
         val inflater = LayoutInflater.from(this)

@@ -60,11 +60,12 @@ sleep 2
 settle
 
 log "posting sample notifications"
-adb shell cmd notification post -S bigtext -t "Jia Hui" n1 "Can you call me back before 5?" >> "$OUT/steps.txt" 2>&1
-adb shell cmd notification post -S bigtext -t "Client finance team" n2 "Re: Draft report. Comments attached." >> "$OUT/steps.txt" 2>&1
-adb shell cmd notification post -S bigtext -t "Building management" n3 "Lift maintenance notice for Monday" >> "$OUT/steps.txt" 2>&1
-adb shell cmd notification post -S bigtext -t "Marcus" n4 "Are we still on for badminton?" >> "$OUT/steps.txt" 2>&1
-adb shell cmd notification post -S bigtext -t "Parcel" n5 "Out for delivery today" >> "$OUT/steps.txt" 2>&1
+post() { adb shell "cmd notification post -S bigtext -t '$1' $2 '$3'" >> "$OUT/steps.txt" 2>&1; }
+post "Jia Hui" n1 "Can you call me back before 5?"
+post "Client finance team" n2 "Re: Draft report. Comments attached."
+post "Building management" n3 "Lift maintenance notice for Monday"
+post "Marcus" n4 "Are we still on for badminton?"
+post "Parcel" n5 "Out for delivery today"
 sleep 2
 
 # 1. Setup screen
@@ -119,7 +120,7 @@ shot 15_port_analog
 before=$(count_notifs)
 open "digital,nopomo,nocity,shellapps,landscape,standby"
 shot 16_real_notifications
-if xy=$(python3 ci/ui.py center "Jia Hui"); then
+if xy=$(python3 ci/ui.py center "Out for delivery today"); then
   set -- $xy
   adb shell input swipe "$1" "$2" "$(( $1 + 900 ))" "$2" 200
   sleep 3
