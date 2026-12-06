@@ -143,8 +143,9 @@ class StandbyActivity : Activity() {
                     updateBattery(intent)
                 }
                 Intent.ACTION_SCREEN_OFF -> {
-                    // The user switched the screen off: stay off until they unlock, replug or rotate.
-                    if (auto) DockState.suppressed = true
+                    // If this screen was showing, the user switched it off on purpose:
+                    // stay off until they unlock, replug or move the phone.
+                    if (auto && DockState.showingNow()) DockState.suppressed = true
                     DockState.standbyAlive = false
                     finish()
                 }
@@ -220,6 +221,7 @@ class StandbyActivity : Activity() {
 
     override fun onStop() {
         DockState.standbyVisible = false
+        DockState.standbyStoppedAt = SystemClock.uptimeMillis()
         handler.removeCallbacks(tick)
         handler.removeCallbacks(autoLockRunnable)
         super.onStop()
@@ -232,7 +234,10 @@ class StandbyActivity : Activity() {
 
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
+        // The user went somewhere else (home, recents). Close rather than linger in the
+        // background, so the next lock starts cleanly.
         DockState.dismissed = true
+        finish()
     }
 
     @Deprecated("Deprecated in Java")

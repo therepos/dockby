@@ -160,6 +160,42 @@ result "auto_open_landscape: $(focus)"
 adb shell dumpsys power | grep -E "mWakefulness=" | head -1 | tee -a "$OUT/steps.txt"
 shot 21_auto_open_landscape
 
+# 21b. Reported on a real phone: after unlocking, changing options and locking again,
+# the screen must open again without unplugging or moving the phone.
+adb shell wm dismiss-keyguard
+sleep 1
+adb shell input keyevent KEYCODE_HOME
+sleep 2
+result "after_home_screen_closed: $(focus)"
+open "analog,pomo" 3
+adb shell input keyevent KEYCODE_SLEEP
+sleep 8
+result "reopen_after_settings_change: $(focus)"
+shot 21b_reopen_after_settings_change
+adb shell wm dismiss-keyguard
+sleep 1
+adb shell input keyevent KEYCODE_HOME
+sleep 2
+open "digital,nopomo" 3
+adb shell input keyevent KEYCODE_BACK
+sleep 1
+adb shell input keyevent KEYCODE_SLEEP
+sleep 8
+result "reopen_second_time: $(focus)"
+
+# 21c. Pressing the power button while it shows keeps the screen off, and unlocking re-arms it
+adb shell input keyevent KEYCODE_SLEEP
+sleep 6
+result "stays_off_after_power_button: $(focus) $(adb shell dumpsys power | grep -o 'mWakefulness=[A-Za-z]*' | head -1)"
+adb shell input keyevent KEYCODE_WAKEUP
+adb shell wm dismiss-keyguard
+sleep 2
+adb shell input keyevent KEYCODE_HOME
+sleep 1
+adb shell input keyevent KEYCODE_SLEEP
+sleep 8
+result "reopen_after_unlock: $(focus)"
+
 # 22. Unplugging closes it
 adb shell dumpsys battery unplug
 sleep 4

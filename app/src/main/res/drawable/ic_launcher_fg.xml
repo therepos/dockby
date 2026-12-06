@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:pathData="M32,38h44a6,6 0,0 1,6 6v20a6,6 0,0 1,-6 6H32a6,6 0,0 1,-6 -6V44a6,6 0,0 1,6 -6z" android:strokeColor="#F2B544" android:strokeWidth="4" android:fillColor="#00000000" android:strokeLineJoin="round" />
-    <path android:pathData="M35,54h13" android:strokeColor="#FFFFFF" android:strokeWidth="6" android:strokeLineCap="round" />
-    <path android:pathData="M57,48h17M57,60h17" android:strokeColor="#B8B8B8" android:strokeWidth="3.5" android:strokeLineCap="round" />
+    <!-- Only the middle two thirds of an adaptive icon are shown, so the artwork is scaled into it. -->
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.667" android:scaleY="0.667">
+        <path android:pathData="M30,34h48a8,8 0,0 1,8 8v24a8,8 0,0 1,-8 8H30a8,8 0,0 1,-8 -8V42a8,8 0,0 1,8 -8z" android:strokeColor="#F2B544" android:strokeWidth="5" android:fillColor="#00000000" android:strokeLineJoin="round" />
+        <path android:pathData="M31,54h15" android:strokeColor="#FFFFFF" android:strokeWidth="7" android:strokeLineCap="round" />
+        <path android:pathData="M57,47h19M57,61h19" android:strokeColor="#B8B8B8" android:strokeWidth="4" android:strokeLineCap="round" />
+    </group>
 </vector>
