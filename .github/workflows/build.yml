@@ -64,16 +64,17 @@ jobs:
           script: bash ci/emulator-test.sh
 
       # Publishes a GitHub release when the APK was signed in this run (the signing key
-      # is stored in the repo secrets), the build and tests passed, and the emulator
-      # walkthrough saw no crashes.
+      # is stored in the repo secrets), the build and tests passed, and every check in
+      # the emulator walkthrough passed (ci/check-results.py).
       - name: Publish release
         if: success() && env.KEYSTORE_FILE != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION="1.0.${{ github.run_number }}"
-          if ! grep -q "fatal_exceptions_in_log: 0" out/emulator/results.txt; then
-            echo "The emulator walkthrough did not finish cleanly; not publishing."
+          if ! grep -q "^PASS" out/emulator/verdict.txt; then
+            echo "The emulator walkthrough found a problem; not publishing."
+            cat out/emulator/verdict.txt || true
             exit 0
           fi
           cp app/build/outputs/apk/release/app-release.apk Dockby.apk

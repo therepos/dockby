@@ -283,6 +283,15 @@ wake
 open "noflat,nobattery" 2
 adb shell dumpsys battery reset
 
+# Every sample-content screen must have rendered its heading and at least one card.
+missing=""
+for f in 02_land_digital 03_land_digital_pomodoro 04_land_analog 05_land_analog_pomodoro_running 12_port_digital 13_port_digital_pomodoro 14_port_analog_pomodoro 15_port_analog; do
+  if ! grep -q "NEEDS ATTENTION" "$OUT/$f.txt" 2>/dev/null || ! grep -q "Client finance team" "$OUT/$f.txt" 2>/dev/null; then
+    missing="$missing $f"
+  fi
+done
+if [ -z "$missing" ]; then result "screens_rendered: ok"; else result "screens_rendered: missing$missing"; fi
+
 adb logcat -d > "$OUT/logcat.txt" 2>/dev/null
 crashes=$(grep -c "FATAL EXCEPTION" "$OUT/logcat.txt" || true)
 result "fatal_exceptions_in_log: $crashes"
@@ -290,5 +299,6 @@ grep -n -A 25 "FATAL EXCEPTION" "$OUT/logcat.txt" > "$OUT/crashes.txt" || true
 grep -E "ActivityTaskManager: (START|Displayed)|Background activity|ANR in" "$OUT/logcat.txt" | grep -E "dockby|ANR in" > "$OUT/activity_starts.txt" || true
 grep -n "$PKG" "$OUT/logcat.txt" | grep -E " E | W " | tail -120 > "$OUT/app_warnings.txt" || true
 gzip -9 "$OUT/logcat.txt"
+python3 ci/check-results.py "$OUT/results.txt" | tee "$OUT/verdict.txt"
 log "done"
 exit 0

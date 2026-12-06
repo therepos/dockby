@@ -19,6 +19,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.os.SystemClock
 import android.provider.CalendarContract
 import android.text.SpannableStringBuilder
@@ -126,6 +127,8 @@ class StandbyActivity : Activity() {
     private var forcedOrient: String? = null
     private var manualRotation = false
     private var onBatteryTimer = false
+    private var shownAt = 0L
+    private var waitingForUnlock = false
 
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -195,6 +198,7 @@ class StandbyActivity : Activity() {
         super.onNewIntent(intent)
         setIntent(intent)
         readIntent(intent)
+        shownAt = SystemClock.uptimeMillis()
         applyOptions()
         renderAll()
     }
@@ -207,6 +211,7 @@ class StandbyActivity : Activity() {
     override fun onStart() {
         super.onStart()
         DockState.standbyVisible = true
+        if (shownAt == 0L) shownAt = SystemClock.uptimeMillis()
         handler.removeCallbacks(tick)
         handler.post(tick)
     }
@@ -222,6 +227,16 @@ class StandbyActivity : Activity() {
     override fun onStop() {
         DockState.standbyVisible = false
         DockState.standbyStoppedAt = SystemClock.uptimeMillis()
+        // Left for another app or the home screen while the phone is in use: close rather than
+        // linger in the background, so the next lock starts cleanly. A stop because the screen
+        // went off is handled by the screen-off receiver instead, and a stop while the unlock
+        // prompt is up for a tapped notification must not close this screen.
+        val interactive = getSystemService(PowerManager::class.java)?.isInteractive == true
+        val settled = SystemClock.uptimeMillis() - shownAt > 2000
+        if (interactive && settled && !waitingForUnlock && !isFinishing && !isChangingConfigurations) {
+            DockState.dismissed = true
+            finish()
+        }
         handler.removeCallbacks(tick)
         handler.removeCallbacks(autoLockRunnable)
         super.onStop()
@@ -230,14 +245,6 @@ class StandbyActivity : Activity() {
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) hideSystemBars()
-    }
-
-    override fun onUserLeaveHint() {
-        super.onUserLeaveHint()
-        // The user went somewhere else (home, recents). Close rather than linger in the
-        // background, so the next lock starts cleanly.
-        DockState.dismissed = true
-        finish()
     }
 
     @Deprecated("Deprecated in Java")
@@ -862,9 +869,21 @@ class StandbyActivity : Activity() {
         DockState.dismissed = true
         val km = getSystemService(KeyguardManager::class.java)
         if (km != null && km.isKeyguardLocked) {
+            waitingForUnlock = true
             km.requestDismissKeyguard(this, object : KeyguardManager.KeyguardDismissCallback() {
                 override fun onDismissSucceeded() {
+                    waitingForUnlock = false
                     send(pending)
+                }
+
+                override fun onDismissCancelled() {
+                    waitingForUnlock = false
+                    DockState.dismissed = false
+                }
+
+                override fun onDismissError() {
+                    waitingForUnlock = false
+                    DockState.dismissed = false
                 }
             })
         } else {

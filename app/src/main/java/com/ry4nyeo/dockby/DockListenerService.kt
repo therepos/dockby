@@ -462,7 +462,10 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
             }
             startActivity(
                 Intent(this, StandbyActivity::class.java)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
+                    .addFlags(
+                        Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION or
+                            Intent.FLAG_ACTIVITY_NO_USER_ACTION
+                    )
                     .putExtra(StandbyActivity.EXTRA_AUTO, true)
             )
             releaseAwake()
