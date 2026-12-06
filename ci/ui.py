@@ -4,6 +4,7 @@
   ui.py dump <name>            save the current UI tree to out/emulator/<name>.xml and list its texts
   ui.py center <needle>        print "x y" for the first node whose text or description contains <needle>
   ui.py exact <needle>         the same, but the whole text or description must equal <needle>
+  ui.py edges <name>           print the smallest left and top coordinate in the saved dump <name>
 """
 import os
 import re
@@ -37,7 +38,7 @@ def main():
         print(__doc__)
         return 2
     cmd, arg = sys.argv[1], sys.argv[2]
-    data = dump()
+    data = b"" if cmd == "edges" else dump()
     if cmd == "dump":
         with open(f"{OUT}/{arg}.xml", "wb") as f:
             f.write(data)
@@ -49,6 +50,17 @@ def main():
         with open(f"{OUT}/{arg}.txt", "w") as f:
             f.write("\n".join(lines) + "\n")
         print(f"{arg}: {len(lines)} labelled nodes")
+        return 0
+    if cmd == "edges":
+        try:
+            boxes = []
+            for line in open(f"{OUT}/{arg}.txt"):
+                m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", line)
+                if m:
+                    boxes.append(list(map(int, m.groups())))
+            print(min(b[0] for b in boxes), min(b[1] for b in boxes))
+        except (OSError, ValueError):
+            print("none none")
         return 0
     if cmd in ("center", "exact"):
         for n in nodes(data):

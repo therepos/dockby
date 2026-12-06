@@ -69,10 +69,10 @@ def main():
     def clear_of_cutout(d):
         if d.startswith("skipped"):
             return True
-        m = re.search(r"plain=(\d+) with_cutout=(\d+)", d)
-        return m is not None and int(m.group(2)) > int(m.group(1))
+        m = re.search(r"cutout=(\d+) sideways_left=(\d+) upright_top=(\d+)", d)
+        return m is not None and int(m.group(2)) >= int(m.group(1)) and int(m.group(3)) >= int(m.group(1))
 
-    check("cutout_kept_clear", clear_of_cutout, "the layout should move clear of the camera cut-out")
+    check("cutout_kept_clear", clear_of_cutout, "nothing should be drawn under the camera cut-out")
     check("app_not_responding", lambda d: d == "0", "Dockby should never stop responding")
     check("fatal_exceptions_in_log", lambda d: d == "0", "there should be no crashes")
     check("screens_rendered", lambda d: d == "ok", "every screen should show its clock and cards")

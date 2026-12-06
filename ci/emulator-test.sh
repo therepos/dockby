@@ -335,32 +335,17 @@ wake
 open "noflat,nobattery" 2
 adb shell dumpsys battery reset
 
-# 31. With a camera cut-out the layout must move clear of it (from Android 15 the system no
-# longer does this for the app). Uses the emulator's built-in cut-out shapes.
-left_of() { grep -m1 "$2" "$OUT/$1.txt" 2>/dev/null | sed -E 's/^\[([0-9]+),.*/\1/'; }
-cutout=""
-for shape in tall double hole corner; do
-  if adb shell cmd overlay list 2>/dev/null | grep -q "com.android.internal.display.cutout.emulation.$shape"; then
-    cutout="com.android.internal.display.cutout.emulation.$shape"
-    break
-  fi
-done
-if [ -n "$cutout" ]; then
-  log "camera cut-out: $cutout"
-  adb shell cmd overlay enable-exclusive --category "$cutout" >> "$OUT/steps.txt" 2>&1
-  sleep 5
-  open "digital,nopomo,nocity,landscape,demo,standby"
-  shot 31_cutout_landscape
-  open "digital,nopomo,nocity,portrait,demo,standby"
-  shot 32_cutout_portrait
-  plain=$(left_of 02_land_digital "UP NEXT")
-  moved=$(left_of 31_cutout_landscape "UP NEXT")
-  result "cutout_kept_clear: plain=${plain:-none} with_cutout=${moved:-none}"
-  adb shell cmd overlay disable "$cutout" >> "$OUT/steps.txt" 2>&1
-  sleep 3
-  wake
+# 31. Nothing may sit under the camera cut-out. Up to Android 14 the system keeps the window
+# clear of it; from Android 15 the app has to. The emulated phone has a cut-out at the top,
+# which is on the left when the phone lies sideways.
+inset=$(adb shell dumpsys display 2>/dev/null | grep -o -m1 'DisplayCutout{insets=Rect([0-9]*, [0-9]* - [0-9]*, [0-9]*)' | grep -o '[0-9]*' | sort -n | tail -1)
+log "camera cut-out depth: ${inset:-unknown} px"
+if [ -n "${inset:-}" ] && [ "$inset" -gt 0 ]; then
+  set -- $(python3 ci/ui.py edges 02_land_digital); land_left=$1
+  set -- $(python3 ci/ui.py edges 12_port_digital); port_top=$2
+  result "cutout_kept_clear: cutout=$inset sideways_left=$land_left upright_top=$port_top"
 else
-  result "cutout_kept_clear: skipped, this emulator has no cut-out shapes"
+  result "cutout_kept_clear: skipped, this emulator has no camera cut-out"
 fi
 
 # Every sample-content screen must have rendered its heading and at least one card.
