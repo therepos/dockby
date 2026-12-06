@@ -7,9 +7,27 @@ OUT=out/emulator
 mkdir -p "$OUT"
 
 log() { echo "[$(date +%H:%M:%S)] $*" | tee -a "$OUT/steps.txt"; }
-shot() { adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null; python3 ci/ui.py dump "$1" >> "$OUT/steps.txt" 2>&1; log "captured $1"; }
-open() { log "open: $1"; adb shell am start -W -n $PKG/.MainActivity --es dockby_test "$1" >> "$OUT/steps.txt" 2>&1; sleep "${2:-6}"; }
-focus() { adb shell dumpsys window | grep -E "mCurrentFocus" | head -1 | tee -a "$OUT/steps.txt"; }
+# The emulator on a shared CI machine sometimes shows "<app> isn't responding" for system apps.
+# Press "Wait" so the dialog does not cover what is being tested.
+settle() {
+  local i xy
+  for i in 1 2 3 4; do
+    if xy=$(python3 ci/ui.py center "isn't responding"); then
+      log "dismissing a 'not responding' dialog"
+      if xy=$(python3 ci/ui.py center "Wait"); then adb shell input tap $xy; fi
+      sleep 3
+    else
+      return 0
+    fi
+  done
+}
+shot() { settle; adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null; python3 ci/ui.py dump "$1" >> "$OUT/steps.txt" 2>&1; log "captured $1"; }
+open() {
+  log "open: $1"
+  adb shell am start -W --activity-clear-task -n $PKG/.MainActivity --es dockby_test "$1" >> "$OUT/steps.txt" 2>&1
+  sleep "${2:-6}"
+}
+focus() { adb shell dumpsys activity activities | grep -E "topResumedActivity" | head -1 | sed 's/^ *//' | tee -a "$OUT/steps.txt"; }
 tap_on() {
   local xy
   if xy=$(python3 ci/ui.py center "$1"); then log "tap '$1' at $xy"; adb shell input tap $xy; return 0; fi
@@ -23,6 +41,8 @@ hold_on() {
 count_notifs() { adb shell dumpsys notification --noredact 2>/dev/null | grep -c "NotificationRecord(" || true; }
 result() { echo "$1" | tee -a "$OUT/results.txt"; }
 
+# Let the freshly booted system calm down before testing.
+sleep 45
 adb logcat -c
 adb install -r app/build/outputs/apk/debug/app-debug.apk 2>&1 | tee -a "$OUT/steps.txt"
 adb shell pm grant $PKG android.permission.READ_CALENDAR
@@ -30,9 +50,11 @@ adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
 adb shell cmd notification allow_listener $PKG/$PKG.DockListenerService
 adb shell settings put system screen_off_timeout 1800000
+adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
 sleep 2
+settle
 
 log "posting sample notifications"
 adb shell cmd notification post -S bigtext -t "Jia Hui" n1 "Can you call me back before 5?" >> "$OUT/steps.txt" 2>&1
@@ -162,8 +184,8 @@ adb logcat -d > "$OUT/logcat.txt" 2>/dev/null
 crashes=$(grep -c "FATAL EXCEPTION" "$OUT/logcat.txt" || true)
 result "fatal_exceptions_in_log: $crashes"
 grep -n -A 25 "FATAL EXCEPTION" "$OUT/logcat.txt" > "$OUT/crashes.txt" || true
-grep -n "$PKG" "$OUT/logcat.txt" | grep -E " E | W " | tail -80 > "$OUT/app_warnings.txt" || true
-# Keep the log small enough to publish.
-tail -c 400000 "$OUT/logcat.txt" > "$OUT/logcat_tail.txt"; rm -f "$OUT/logcat.txt"
+grep -E "ActivityTaskManager: (START|Displayed)|Background activity|ANR in" "$OUT/logcat.txt" | grep -E "dockby|ANR in" > "$OUT/activity_starts.txt" || true
+grep -n "$PKG" "$OUT/logcat.txt" | grep -E " E | W " | tail -120 > "$OUT/app_warnings.txt" || true
+gzip -9 "$OUT/logcat.txt"
 log "done"
 exit 0
