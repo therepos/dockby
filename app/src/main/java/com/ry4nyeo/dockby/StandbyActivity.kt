@@ -106,7 +106,7 @@ class StandbyActivity : Activity() {
     /** The mock's display face, used for the clock and the countdown. */
     private val displayFace: Typeface by lazy {
         try {
-            Typeface.Builder(resources, R.font.space_grotesk).setFontVariationSettings("'wght' 500").build()
+            Typeface.Builder(assets, "fonts/space_grotesk.ttf").setFontVariationSettings("'wght' 500").build()
                 ?: Typeface.create("sans-serif-medium", Typeface.NORMAL)
         } catch (_: Exception) {
             Typeface.create("sans-serif-medium", Typeface.NORMAL)
