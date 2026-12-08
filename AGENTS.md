@@ -91,7 +91,7 @@ Google Play is planned (see Status).
 
 ## Status
 
-- Latest release: `v1.0.18` (first one targeting Android 16).
+- Latest release: `v1.0.20` (first with `Google-Play-Dockby.aab`; `v1.0.18` was the first targeting Android 16).
 - Checked only in the emulator, not yet on the owner's phone: opening without a charger, lying flat with the
   rotate button, the pomodoro chime and vibration, work-profile notifications, and Samsung's pages for setup
   steps 4 and 5.
