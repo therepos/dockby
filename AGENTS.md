@@ -25,19 +25,23 @@ Google Play is planned (see Status).
 - `app/src/main/res/layout/` and `layout-land/`: `activity_standby.xml` includes `panel_time` and `panel_attention`.
 - `ci/`: `emulator-test.sh` (walkthrough), `ui.py` (screen dump helper), `check-results.py` (pass/fail gate).
 - `PRIVACY.md`: the privacy policy, linked from the setup screen.
+- `store/`: Google Play. `GOOGLE-PLAY.md` (the owner's steps, listing text, form answers), `images/`
+  (icon, feature graphic, screenshots) and `make-images.py`, which remakes them from the emulator screenshots.
 
 ## Build and release
 
 - Kotlin, plain Views, no androidx or other libraries. minSdk 31, target and compile SDK 36.
 - Cloud sessions cannot compile (Google's SDK hosts are unreachable): GitHub Actions builds and tests.
 - Every push to `main` runs `build.yml`: build, unit tests, lint, then the emulator walkthrough on Android 14
-  and Android 16. It publishes release `v1.0.<run number>` only when both walkthroughs print `PASS`.
+  and Android 16. It publishes release `v1.0.<run number>` only when both walkthroughs print `PASS`, with
+  `Dockby.apk` and `Google-Play-Dockby.aab` (the bundle Google Play takes), both signed with the Dockby key.
   So a push to `main` is a release: put `[skip ci]` in the commit message when the app itself does not change.
 - Risky changes: push a branch and run `gh workflow run build.yml --ref <branch>`; a branch never publishes.
   Fast-forward `main` once both walkthroughs pass.
 - Results land on the `build-output` branch: `emulator/` (Android 14) and `emulator36/` (Android 16), each with
   `verdict.txt`, `results.txt`, screenshots, screen dumps and `dockby_log.txt` (why the screen opened or not).
-  Look at the screenshots, not only the verdict.
+  Look at the screenshots, not only the verdict. The top level has the APK, `Google-Play-Dockby.aab`,
+  `aab_signature.txt` and `aab_check.txt` (Google's bundletool check and the bundle's manifest).
 - `ci-cleanup.yml` deletes branches already merged into `main`; `build-output` is kept.
 - Signing key: repo secrets `KEYSTORE_BASE64` and `KEYSTORE_PASSWORD` only. Never commit it, never print it.
   The workflow refuses to publish an APK signed with any other key.
@@ -67,6 +71,8 @@ Google Play is planned (see Status).
   while the phone is awake. `Pomodoro.sync` alerts once however many of them fire.
 - The layout shifts by up to 3 dp every minute against burn-in, so position checks need that tolerance.
 - The display font is the variable Space Grotesk in `assets/fonts/`, loaded with `Typeface.Builder(assets, ...)`.
+- The sample content (`DemoData.kt`) uses generic app names (Messages, Mail): it becomes the Google Play
+  screenshots, where other companies' app names are not allowed.
 
 ## Tests
 
@@ -91,7 +97,11 @@ Google Play is planned (see Status).
   steps 4 and 5.
 - Open question for the owner: the analog hands pass over the date and second-city windows; drawing the windows
   above the hands is an option.
-- Google Play, discussed but not started: a US$25 organisation account needs a D-U-N-S number and avoids the
-  12-tester rule. Before submitting: store listing, data safety form, permission declarations, a contact in
-  `PRIVACY.md` (now the GitHub issues page), and moving the package registration out of the limited-distribution
-  account. Tips or donations inside the app must go through Play billing; a link outside the app is allowed.
+- Google Play: publishing free as threeminuteslab (registered with ACRA) through a US$25 organisation account,
+  which needs a D-U-N-S number and avoids the 12-tester rule. The app side is ready (`store/`). Waiting on the
+  owner: the D-U-N-S number, the Play Console account, and moving `com.ry4nyeo.dockby` out of the
+  limited-distribution account. Still to do when he reaches them: Play App Signing with the existing Dockby key
+  (a one-off workflow runs Google's PEPK tool on the keystore with the encryption key file Play Console gives, so
+  the Play copy and the GitHub APK update each other; never let Google generate the key), and a contact email in
+  `PRIVACY.md` before review. Tips or donations inside the app must go through Play billing; a link outside the
+  app is allowed.
