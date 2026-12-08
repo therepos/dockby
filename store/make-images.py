@@ -13,7 +13,7 @@ Google Play's rules for these pictures:
   feature graphic 1024 x 500, no transparency
   screenshots     no transparency, each side 320-3840 px, long side at most twice the short
                   side. The emulator's 2400 x 1080 screen is longer than that, so each one is
-                  centred on black at 16:9 (2400 x 1350); the app's background is black too.
+                  centred at 16:9 (2400 x 1350) on the colour of the screen's own edge.
 Needs Pillow.
 """
 import os
@@ -125,7 +125,9 @@ def make_screenshots(shots):
         long_side, short_side = max(shot.size), min(shot.size)
         short_side = max(short_side, round(long_side * 9 / 16))
         size = (long_side, short_side) if shot.width > shot.height else (short_side, long_side)
-        canvas = Image.new("RGB", size, (0, 0, 0))
+        # Fill with the screen's own edge colour so the added strips do not show.
+        edge = shot.getpixel((2, shot.height // 2)) if shot.width < shot.height else shot.getpixel((shot.width // 2, 2))
+        canvas = Image.new("RGB", size, edge)
         canvas.paste(shot, ((size[0] - shot.width) // 2, (size[1] - shot.height) // 2))
         canvas.save(os.path.join(folder, f"{i}-{name.split('_', 1)[1]}.png"))
 
