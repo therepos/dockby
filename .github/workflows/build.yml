@@ -40,7 +40,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p out
-          ./gradlew --no-daemon --stacktrace --continue testDebugUnitTest assembleDebug assembleRelease lintDebug 2>&1 | tee out/build.log
+          ./gradlew --no-daemon --stacktrace --continue testDebugUnitTest assembleDebug assembleRelease bundleRelease lintDebug 2>&1 | tee out/build.log
 
       - name: Enable KVM
         if: always()
@@ -86,6 +86,8 @@ jobs:
       # Publishes a GitHub release when this is the main branch, the APK was signed in this
       # run (the signing key is stored in the repo secrets), the build and tests passed, and
       # every check in both emulator walkthroughs passed (ci/check-results.py).
+      # The release carries Dockby.apk for installing, and Google-Play-Dockby.aab, the app
+      # bundle Google Play takes, signed with the same key so both copies can update each other.
       - name: Publish release
         if: success() && env.KEYSTORE_FILE != '' && github.ref == 'refs/heads/main'
         env:
@@ -103,13 +105,32 @@ jobs:
           BT=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
           "${BT}apksigner" verify --print-certs Dockby.apk | tee signature.txt
           grep -qi "43c27067fa71c92a0ba2df438e6a0f122a1de93f99e55a1d007811afcfe12a2f" signature.txt
-          gh release create "v$VERSION" Dockby.apk --title "Dockby $VERSION" --generate-notes --target "${{ github.sha }}" --latest
+          cp app/build/outputs/bundle/release/app-release.aab Google-Play-Dockby.aab
+          keytool -printcert -jarfile Google-Play-Dockby.aab | tr -d ':' | tee aab_signature.txt
+          grep -qi "43c27067fa71c92a0ba2df438e6a0f122a1de93f99e55a1d007811afcfe12a2f" aab_signature.txt
+          gh release create "v$VERSION" Dockby.apk Google-Play-Dockby.aab --title "Dockby $VERSION" --generate-notes --target "${{ github.sha }}" --latest
 
       - name: Collect output
         if: always()
         run: |
           mkdir -p out/tests out/lint
           cp app/build/outputs/apk/release/*.apk out/ 2>/dev/null || true
+          # The Google Play app bundle: who signed it, and Google's own bundletool check of it.
+          if [ -f app/build/outputs/bundle/release/app-release.aab ]; then
+            cp app/build/outputs/bundle/release/app-release.aab out/Google-Play-Dockby.aab
+            keytool -printcert -jarfile out/Google-Play-Dockby.aab 2>&1 | tr -d ':' > out/aab_signature.txt || true
+            if curl -fsSL -o "$RUNNER_TEMP/bundletool.jar" \
+                https://github.com/google/bundletool/releases/download/1.17.2/bundletool-all-1.17.2.jar; then
+              {
+                echo "== validate"
+                java -jar "$RUNNER_TEMP/bundletool.jar" validate --bundle=out/Google-Play-Dockby.aab && echo "validate: ok"
+                echo "== manifest"
+                java -jar "$RUNNER_TEMP/bundletool.jar" dump manifest --bundle=out/Google-Play-Dockby.aab
+              } > out/aab_check.txt 2>&1 || true
+            else
+              echo "bundletool could not be downloaded" > out/aab_check.txt
+            fi
+          fi
           cp app/build/test-results/testDebugUnitTest/*.xml out/tests/ 2>/dev/null || true
           cp app/build/reports/lint-results-debug.* out/lint/ 2>/dev/null || true
           rm -f out/lint/*.html out/lint/*.sarif
