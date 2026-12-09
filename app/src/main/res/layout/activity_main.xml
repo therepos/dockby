@@ -296,7 +296,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Without a charger, stand the phone up and lock it. Dockby opens once the phone has been still for 3 seconds, closes when you pick it up, and stays shut below 20% battery."
+            android:text="Without a charger, stand the phone up (or lay it flat, if that is switched on) and lock it. Dockby opens once the phone has been still for 3 seconds, closes when you pick it up, and stays shut below 20% battery."
             android:textColor="@color/text_2"
             android:textSize="14sp" />
 
