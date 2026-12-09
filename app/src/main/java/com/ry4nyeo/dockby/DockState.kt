@@ -89,7 +89,8 @@ object DockState {
     fun standing(c: Context): Boolean = when (orientation) {
         OrientationClassifier.LANDSCAPE -> true
         OrientationClassifier.UPRIGHT -> Prefs.openUpright(c)
-        OrientationClassifier.FLAT -> charging && Prefs.openFlat(c)
+        // Without a charger this also needs the open-without-a-charger option (see mayShow).
+        OrientationClassifier.FLAT -> Prefs.openFlat(c)
         else -> false
     }
 

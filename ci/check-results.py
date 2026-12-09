@@ -15,6 +15,7 @@ OPEN = [
     "auto_open_upright",
     "battery_open_when_still",
     "flat_open_on_charger",
+    "flat_battery_open_when_still",
 ]
 SHUT = [
     "after_home_screen_closed",
@@ -24,6 +25,7 @@ SHUT = [
     "battery_close_when_picked_up",
     "battery_stays_shut_below_20",
     "battery_option_off_stays_shut",
+    "flat_battery_needs_flat_option",
 ]
 
 

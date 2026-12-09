@@ -331,6 +331,27 @@ result "flat_open_on_charger: $(focus)"
 shot 29_flat_on_charger
 tap_on "Rotate layout" && sleep 4
 shot 30_flat_after_rotate
+
+# 30b. Both options on: opens lying flat without a charger; with the flat option off it stays shut
+wake
+open "flat,onbattery" 2
+adb shell input keyevent KEYCODE_HOME
+adb shell dumpsys battery unplug
+adb shell dumpsys battery set level 80
+adb emu sensor set proximity 10 >> "$OUT/steps.txt" 2>&1
+adb emu sensor set acceleration 0:0:9.8 >> "$OUT/steps.txt" 2>&1
+sleep 3
+adb shell input keyevent KEYCODE_SLEEP
+sleep 10
+result "flat_battery_open_when_still: $(focus)"
+shot 30b_flat_on_battery
+wake
+open "noflat,onbattery" 2
+adb shell input keyevent KEYCODE_HOME
+sleep 2
+adb shell input keyevent KEYCODE_SLEEP
+sleep 10
+result "flat_battery_needs_flat_option: $(focus)"
 wake
 open "noflat,nobattery" 2
 adb shell dumpsys battery reset

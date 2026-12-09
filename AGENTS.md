@@ -92,7 +92,8 @@ Google Play is planned (see Status).
 ## Status
 
 - Latest release: `v1.0.20` (first with `Google-Play-Dockby.aab`; `v1.0.18` was the first targeting Android 16).
-- Checked only in the emulator, not yet on the owner's phone: opening without a charger, lying flat with the
+- Lying flat opens without a charger too when both options are on (the owner asked for it).
+- Checked only in the emulator, not yet on the owner's phone: lying flat with the
   rotate button, the pomodoro chime and vibration, work-profile notifications, and Samsung's pages for setup
   steps 4 and 5.
 - Open question for the owner: the analog hands pass over the date and second-city windows; drawing the windows
