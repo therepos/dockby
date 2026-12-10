@@ -92,7 +92,7 @@ Google Play is planned (see Status).
 
 ## Status
 
-- Latest release: `v1.0.23` (lying flat without a charger; `v1.0.20` was the first with `Google-Play-Dockby.aab`; `v1.0.18` was the first targeting Android 16).
+- Latest release: `v1.0.25` (clock in the phone's own font; `v1.0.23` added lying flat without a charger; `v1.0.20` was the first with `Google-Play-Dockby.aab`; `v1.0.18` was the first targeting Android 16).
 - Lying flat opens without a charger too when both options are on (the owner asked for it).
 - Checked only in the emulator, not yet on the owner's phone: lying flat with the
   rotate button, the pomodoro chime and vibration, work-profile notifications, and Samsung's pages for setup
