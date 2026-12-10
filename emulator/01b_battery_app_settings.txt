@@ -1,0 +1,18 @@
+[452,790][628,861] Dockby
+[164,1062][251,1111] Open
+[467,1062][613,1111] Uninstall
+[786,1062][961,1111] Force stop
+[63,1238][374,1309] Notifications
+[63,1309][563,1358] About 0 notifications per week
+[63,1442][367,1513] Permissions
+[63,1513][502,1562] Calendar and Notifications
+[63,1646][457,1717] Storage & cache
+[63,1717][594,1766] 2.67 MB used in internal storage
+[63,1850][530,1921] Mobile data & Wi‑Fi
+[63,1921][284,1970] No data used
+[63,2054][353,2125] Screen time
+[63,2125][309,2174] 1 minute today
+[63,2258][504,2329] App battery usage
+[63,2329][656,2378] No battery use since last full charge
+[43,170][106,233] Navigate up
+[64,406][416,532] App info

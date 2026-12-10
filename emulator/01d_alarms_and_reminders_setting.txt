@@ -1,0 +1,8 @@
+[452,790][628,861] Dockby
+[488,872][592,921] 1.0.25
+[63,1005][859,1139] Allow setting alarms and reminders
+[63,1328][1038,1644] Allow this app to set alarms and schedule time-sensitive actions. This lets the app run in the background, which may use more battery.
+
+If this permission is off, existing alarms and time-based events scheduled by this app won’t work.
+[43,170][106,233] Navigate up
+[64,406][889,532] Alarms & reminders

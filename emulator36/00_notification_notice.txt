@@ -1,0 +1,8 @@
+[133,785][947,848] Dockby and your notifications
+[70,869][1010,1563] Dockby reads the notifications on this phone: which app sent each one, the sender or title, and the message text. It uses them only to show the ones that need you on the charging screen, and to open or clear one when you tap or swipe it.
+
+This stays on your phone. Dockby has no internet access, and it does not store, share or send your notifications anywhere.
+
+Tap Agree to open the Android setting where you switch notification access on for Dockby.
+[533,1574][801,1716] NO THANKS
+[801,1574][978,1716] AGREE

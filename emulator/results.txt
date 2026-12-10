@@ -1,0 +1,28 @@
+notice_shown: yes
+notice_decline_stays_in_app: topResumedActivity=ActivityRecord{bdcc9ac u0 com.ry4nyeo.dockby/.MainActivity t8}
+notice_agree_opens_setting: topResumedActivity=ActivityRecord{7e023f u0 com.android.settings/.Settings$NotificationAccessSettingsActivity t8}
+battery_button_opens_settings: topResumedActivity=ActivityRecord{535470d u0 com.android.settings/.spa.SpaActivity t8}
+alarm_button_opens_settings: topResumedActivity=ActivityRecord{cac9aad u0 com.android.settings/.spa.SpaActivity t8}
+privacy_link_present: yes
+swipe_clear: notifications before=9 after=8
+pomodoro_background_notification: records mentioning the app=2
+auto_open_landscape: topResumedActivity=ActivityRecord{52e445 u0 com.ry4nyeo.dockby/.StandbyActivity t10}
+after_home_screen_closed: topResumedActivity=ActivityRecord{6cb9502 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+reopen_after_settings_change: topResumedActivity=ActivityRecord{9da2d96 u0 com.ry4nyeo.dockby/.StandbyActivity t11}
+reopen_second_time: topResumedActivity=ActivityRecord{5da5479 u0 com.ry4nyeo.dockby/.StandbyActivity t12}
+stays_off_after_power_button:  mWakefulness=Asleep
+reopen_after_unlock: topResumedActivity=ActivityRecord{26e4b01 u0 com.ry4nyeo.dockby/.StandbyActivity t13}
+auto_close_on_unplug: topResumedActivity=ActivityRecord{6cb9502 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+auto_open_upright: topResumedActivity=ActivityRecord{d3542f9 u0 com.ry4nyeo.dockby/.StandbyActivity t14}
+auto_close_when_flat: topResumedActivity=ActivityRecord{6cb9502 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+battery_open_when_still: topResumedActivity=ActivityRecord{546fc96 u0 com.ry4nyeo.dockby/.StandbyActivity t16}
+battery_close_when_picked_up: topResumedActivity=ActivityRecord{6cb9502 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+battery_stays_shut_below_20: 
+battery_option_off_stays_shut: 
+flat_open_on_charger: topResumedActivity=ActivityRecord{a859c20 u0 com.ry4nyeo.dockby/.StandbyActivity t17}
+flat_battery_open_when_still: topResumedActivity=ActivityRecord{57bbbaf u0 com.ry4nyeo.dockby/.StandbyActivity t18}
+flat_battery_needs_flat_option: 
+cutout_kept_clear: cutout=128 sideways_left=212 upright_top=160
+screens_rendered: ok
+fatal_exceptions_in_log: 0
+app_not_responding: 0

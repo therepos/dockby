@@ -1,0 +1,35 @@
+[82,280][724,343] Thursday 10 December
+[756,285][1014,342] London 01:01
+[82,348][856,728] 01:01
+[172,781][316,824] UP NEXT
+[172,837][298,894] 02:35
+[324,837][1014,894] Dinner with family
+[172,907][298,958] 05:05
+[324,907][1014,958] Badminton with Marcus
+[172,971][298,1022] 18:01
+[324,971][1014,1022] Team stand-up
+[172,1062][1014,1113] Fully charged
+[82,1197][410,1243] NEEDS ATTENTION
+[436,1191][494,1249] 4
+[82,1281][1014,1460] Jia Hui, Messages
+[288,1313][702,1366] Jia Hui
+[723,1318][871,1361] Messages
+[897,1318][977,1361] 2 min
+[246,1377][977,1428] Can you call me back before 5? It is about tomorrow.
+[82,1481][1014,1660] Client finance team, Work mail
+[288,1513][708,1566] Client finance team
+[729,1518][871,1561] Work mail
+[897,1518][977,1561] 9 min
+[246,1577][977,1628] Re: Draft report. Comments attached, please reply today.
+[82,1681][1014,1860] Building management, Mail
+[288,1713][771,1766] Building management
+[792,1718][853,1761] Mail
+[879,1718][977,1761] 24 min
+[246,1777][977,1828] Lift maintenance notice for Monday
+[82,1881][1014,2060] Marcus, Chat
+[288,1913][766,1966] Marcus
+[787,1918][853,1961] Chat
+[879,1918][977,1961] 31 min
+[246,1977][977,2028] Are we still on for badminton on Thursday?
+[119,2124][930,2175] 3 more from other apps
+[901,160][1027,286] Lock touches

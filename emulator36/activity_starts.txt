@@ -1,0 +1,65 @@
+12-10 01:11:29.495   610  1072 I ActivityTaskManager: START u0 {flg=0x10008000 xflg=0x5 cmp=com.ry4nyeo.dockby/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 01:12:22.093   610  1111 I ActivityTaskManager: START u0 {flg=0x10008000 xflg=0x5 cmp=com.ry4nyeo.dockby/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 01:12:23.905   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.MainActivity for user 0: +1s792ms
+12-10 01:13:50.676   610  1131 I ActivityTaskManager: START u0 {flg=0x10008000 xflg=0x5 cmp=com.ry4nyeo.dockby/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 01:13:51.008   610  1063 I ActivityTaskManager: START u0 {xflg=0x4 cmp=com.ry4nyeo.dockby/.StandbyActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10216 (sr=165907934) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-10 01:13:53.273   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.StandbyActivity for user 0: +2s604ms
+12-10 01:14:04.592   610  1804 I ActivityTaskManager: START u0 {flg=0x10008000 xflg=0x5 cmp=com.ry4nyeo.dockby/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 01:14:04.944   610  1801 I ActivityTaskManager: START u0 {xflg=0x4 cmp=com.ry4nyeo.dockby/.StandbyActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10216 (sr=196856092) (BAL_ALLOW_VISIBLE_WINDOW) result code=2
+12-10 01:14:06.822   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.StandbyActivity for user 0: +2s235ms
+12-10 01:14:17.786   610  1111 I ActivityTaskManager: START u0 {flg=0x10008000 xflg=0x5 cmp=com.ry4nyeo.dockby/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 01:14:18.243   610  1084 I ActivityTaskManager: START u0 {xflg=0x4 cmp=com.ry4nyeo.dockby/.StandbyActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10216 (sr=234180410) (BAL_ALLOW_VISIBLE_WINDOW) result code=2
+12-10 01:14:20.230   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.StandbyActivity for user 0: +2s447ms
+12-10 01:14:30.990   610  1063 I ActivityTaskManager: START u0 {flg=0x10008000 xflg=0x5 cmp=com.ry4nyeo.dockby/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 01:14:31.140   610  1590 I ActivityTaskManager: START u0 {xflg=0x4 cmp=com.ry4nyeo.dockby/.StandbyActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10216 (sr=222117735) (BAL_ALLOW_VISIBLE_WINDOW) result code=2
+12-10 01:15:38.377   610  1804 I ActivityTaskManager: START u0 {flg=0x10008000 xflg=0x5 cmp=com.ry4nyeo.dockby/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 01:15:38.537   610  1072 I ActivityTaskManager: START u0 {xflg=0x4 cmp=com.ry4nyeo.dockby/.StandbyActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10216 (sr=92668956) (BAL_ALLOW_VISIBLE_WINDOW) result code=2
+12-10 01:15:49.345   610  1804 I ActivityTaskManager: START u0 {flg=0x10008000 xflg=0x5 cmp=com.ry4nyeo.dockby/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 01:15:49.429   610   644 I ActivityTaskManager: START u0 {xflg=0x4 cmp=com.ry4nyeo.dockby/.StandbyActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10216 (sr=160079137) (BAL_ALLOW_VISIBLE_WINDOW) result code=2
+12-10 01:16:00.260   610  1072 I ActivityTaskManager: START u0 {flg=0x10008000 xflg=0x5 cmp=com.ry4nyeo.dockby/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 01:16:00.384   610  1778 I ActivityTaskManager: START u0 {xflg=0x4 cmp=com.ry4nyeo.dockby/.StandbyActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10216 (sr=171707821) (BAL_ALLOW_VISIBLE_WINDOW) result code=2
+12-10 01:16:11.310   610  1131 I ActivityTaskManager: START u0 {flg=0x10008000 xflg=0x5 cmp=com.ry4nyeo.dockby/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 01:16:11.514   610   644 I ActivityTaskManager: START u0 {xflg=0x4 cmp=com.ry4nyeo.dockby/.StandbyActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10216 (sr=133099280) (BAL_ALLOW_VISIBLE_WINDOW) result code=2
+12-10 01:16:12.314   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.StandbyActivity for user 0: +1s5ms
+12-10 01:16:23.108   610  1778 I ActivityTaskManager: START u0 {flg=0x10008000 xflg=0x5 cmp=com.ry4nyeo.dockby/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 01:16:23.286   610  1084 I ActivityTaskManager: START u0 {xflg=0x4 cmp=com.ry4nyeo.dockby/.StandbyActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10216 (sr=110330488) (BAL_ALLOW_VISIBLE_WINDOW) result code=2
+12-10 01:16:23.823   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.StandbyActivity for user 0: +721ms
+12-10 01:16:44.769   610  1804 I ActivityTaskManager: START u0 {flg=0x10008000 xflg=0x5 cmp=com.ry4nyeo.dockby/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 01:16:45.083   610  1807 I ActivityTaskManager: START u0 {xflg=0x4 cmp=com.ry4nyeo.dockby/.StandbyActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10216 (sr=88164226) (BAL_ALLOW_VISIBLE_WINDOW) result code=2
+12-10 01:16:46.600   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.StandbyActivity for user 0: +1s802ms
+12-10 01:18:06.133   610  1778 I ActivityTaskManager: START u0 {flg=0x10008000 xflg=0x5 cmp=com.ry4nyeo.dockby/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 01:18:06.683   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.MainActivity for user 0: +534ms
+12-10 01:19:14.979   610  1111 I ActivityTaskManager: START u0 {flg=0x10008000 xflg=0x5 cmp=com.ry4nyeo.dockby/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 01:19:15.631   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.MainActivity for user 0: +654ms
+12-10 01:19:26.743   610  1698 I ActivityTaskManager: START u0 {flg=0x10050000 xflg=0x4 cmp=com.ry4nyeo.dockby/.StandbyActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10216 (BAL_ALLOW_SAW_PERMISSION) result code=0
+12-10 01:19:28.029   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.StandbyActivity for user 0: +1s405ms
+12-10 01:19:41.941   610  1779 I ActivityTaskManager: START u0 {flg=0x10008000 xflg=0x5 cmp=com.ry4nyeo.dockby/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 01:19:42.456   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.MainActivity for user 0: +449ms
+12-10 01:19:46.416   610  1806 I ActivityTaskManager: START u0 {flg=0x10050000 xflg=0x4 cmp=com.ry4nyeo.dockby/.StandbyActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10216 (BAL_ALLOW_SAW_PERMISSION) result code=0
+12-10 01:19:46.716   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.StandbyActivity for user 0: +240ms
+12-10 01:20:01.546   610  1450 I ActivityTaskManager: START u0 {flg=0x10008000 xflg=0x5 cmp=com.ry4nyeo.dockby/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 01:20:02.434   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.MainActivity for user 0: +816ms
+12-10 01:20:07.751   610  2108 I ActivityTaskManager: START u0 {flg=0x10050000 xflg=0x4 cmp=com.ry4nyeo.dockby/.StandbyActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10216 (BAL_ALLOW_SAW_PERMISSION) result code=0
+12-10 01:20:07.981   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.StandbyActivity for user 0: +190ms
+12-10 01:20:24.470   610  1324 I ActivityTaskManager: START u0 {flg=0x10050000 xflg=0x4 cmp=com.ry4nyeo.dockby/.StandbyActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10216 (BAL_ALLOW_SAW_PERMISSION) result code=0
+12-10 01:20:25.860   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.StandbyActivity for user 0: +1s421ms
+12-10 01:20:45.343   610  1450 I ActivityTaskManager: START u0 {flg=0x10050000 xflg=0x4 cmp=com.ry4nyeo.dockby/.StandbyActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10216 (BAL_ALLOW_SAW_PERMISSION) result code=0
+12-10 01:20:46.433   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.StandbyActivity for user 0: +982ms
+12-10 01:21:05.487   610  1131 I ActivityTaskManager: START u0 {flg=0x10008000 xflg=0x5 cmp=com.ry4nyeo.dockby/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 01:21:06.017   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.MainActivity for user 0: +537ms
+12-10 01:21:15.262   610  1111 I ActivityTaskManager: START u0 {flg=0x10050000 xflg=0x4 cmp=com.ry4nyeo.dockby/.StandbyActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10216 (BAL_ALLOW_SAW_PERMISSION) result code=0
+12-10 01:21:15.633   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.StandbyActivity for user 0: +353ms
+12-10 01:21:48.497   610  1111 I ActivityTaskManager: START u0 {flg=0x10008000 xflg=0x5 cmp=com.ry4nyeo.dockby/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 01:21:49.393   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.MainActivity for user 0: +1s131ms
+12-10 01:22:05.827   610  1807 I ActivityTaskManager: START u0 {flg=0x10008000 xflg=0x5 cmp=com.ry4nyeo.dockby/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 01:22:06.511   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.MainActivity for user 0: +694ms
+12-10 01:22:14.088   610  1807 I ActivityTaskManager: START u0 {flg=0x10050000 xflg=0x4 cmp=com.ry4nyeo.dockby/.StandbyActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10216 (BAL_ALLOW_SAW_PERMISSION) result code=0
+12-10 01:22:14.307   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.StandbyActivity for user 0: +216ms
+12-10 01:22:39.253   610  1807 I ActivityTaskManager: START u0 {flg=0x10008000 xflg=0x5 cmp=com.ry4nyeo.dockby/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 01:22:40.588   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.MainActivity for user 0: +1s131ms
+12-10 01:22:49.371   610  1807 I ActivityTaskManager: START u0 {flg=0x10050000 xflg=0x4 cmp=com.ry4nyeo.dockby/.StandbyActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10216 (BAL_ALLOW_SAW_PERMISSION) result code=0
+12-10 01:22:49.596   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.StandbyActivity for user 0: +198ms
+12-10 01:23:02.542   610  1588 I ActivityTaskManager: START u0 {flg=0x10008000 xflg=0x5 cmp=com.ry4nyeo.dockby/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 01:23:03.189   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.MainActivity for user 0: +648ms
+12-10 01:23:19.590   610  1588 I ActivityTaskManager: START u0 {flg=0x10008000 xflg=0x5 cmp=com.ry4nyeo.dockby/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 01:23:20.110   610   673 I ActivityTaskManager: Displayed com.ry4nyeo.dockby/.MainActivity for user 0: +525ms

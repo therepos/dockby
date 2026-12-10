@@ -1,0 +1,119 @@
+== validate
+App Bundle information
+------------
+Feature modules:
+	Feature module: base
+		File: dex/classes.dex
+		File: res/drawable/card_bg.xml
+		File: res/drawable/dot.xml
+		File: res/drawable/hint_bg.xml
+		File: res/drawable/ic_bell.xml
+		File: res/drawable/ic_bolt.xml
+		File: res/drawable/ic_calendar.xml
+		File: res/drawable/ic_chat.xml
+		File: res/drawable/ic_chevron.xml
+		File: res/drawable/ic_launcher_fg.xml
+		File: res/drawable/ic_lock.xml
+		File: res/drawable/ic_lock_open.xml
+		File: res/drawable/ic_mail.xml
+		File: res/drawable/ic_rotate.xml
+		File: res/drawable/ic_timer.xml
+		File: res/drawable/icon_bg.xml
+		File: res/drawable/more_bg.xml
+		File: res/drawable/pill.xml
+		File: res/drawable/pill_off.xml
+		File: res/drawable/pill_on.xml
+		File: res/drawable/pomo_progress.xml
+		File: res/drawable/setup_card.xml
+		File: res/layout-land/activity_standby.xml
+		File: res/layout/activity_main.xml
+		File: res/layout/activity_picker.xml
+		File: res/layout/activity_standby.xml
+		File: res/layout/item_card.xml
+		File: res/layout/item_event.xml
+		File: res/layout/panel_attention.xml
+		File: res/layout/panel_time.xml
+		File: res/mipmap-anydpi-v26/ic_launcher.xml
+		File: root/META-INF/com/android/build/gradle/app-metadata.properties
+		File: root/META-INF/version-control-info.textproto
+		File: root/kotlin-tooling-metadata.json
+		File: root/kotlin/annotation/annotation.kotlin_builtins
+		File: root/kotlin/collections/collections.kotlin_builtins
+		File: root/kotlin/concurrent/atomics/atomics.kotlin_builtins
+		File: root/kotlin/coroutines/coroutines.kotlin_builtins
+		File: root/kotlin/internal/internal.kotlin_builtins
+		File: root/kotlin/kotlin.kotlin_builtins
+		File: root/kotlin/ranges/ranges.kotlin_builtins
+		File: root/kotlin/reflect/reflect.kotlin_builtins
+validate: ok
+== manifest
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="36" android:compileSdkVersionCodename="16" android:versionCode="25" android:versionName="1.0.25" package="com.ry4nyeo.dockby" platformBuildVersionCode="36" platformBuildVersionName="16">
+      
+  <uses-sdk android:minSdkVersion="31" android:targetSdkVersion="36"/>
+      
+  <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+      
+  <uses-permission android:name="android.permission.READ_CALENDAR"/>
+      
+  <uses-permission android:name="android.permission.WAKE_LOCK"/>
+      
+  <uses-permission android:name="android.permission.VIBRATE"/>
+      
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+      
+    
+  <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+      
+  <queries>
+            
+    <intent>
+                  
+      <action android:name="android.intent.action.MAIN"/>
+              
+    </intent>
+        
+  </queries>
+      
+  <application android:allowBackup="false" android:enableOnBackInvokedCallback="true" android:extractNativeLibs="false" android:icon="@mipmap/ic_launcher" android:label="Dockby" android:supportsRtl="true" android:theme="@style/Theme.Dockby">
+            
+    <activity android:exported="true" android:name="com.ry4nyeo.dockby.MainActivity">
+                  
+      <intent-filter>
+                        
+        <action android:name="android.intent.action.MAIN"/>
+                        
+        <category android:name="android.intent.category.LAUNCHER"/>
+                    
+      </intent-filter>
+              
+    </activity>
+            
+    <activity android:configChanges="0x000007a0" android:excludeFromRecents="true" android:exported="false" android:launchMode="2" android:name="com.ry4nyeo.dockby.StandbyActivity" android:screenOrientation="10" android:showWhenLocked="true" android:taskAffinity="com.ry4nyeo.dockby.standby" android:theme="@style/Theme.Dockby.Standby" android:turnScreenOn="true"/>
+            
+    <activity android:exported="false" android:label="Apps that need attention" android:name="com.ry4nyeo.dockby.AppPickerActivity"/>
+            
+    <activity android:exported="false" android:label="Second clock" android:name="com.ry4nyeo.dockby.CityPickerActivity" android:windowSoftInputMode="0x00000012"/>
+            
+    <receiver android:exported="false" android:name="com.ry4nyeo.dockby.PomodoroAlarmReceiver">
+                  
+      <intent-filter>
+                        
+        <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED"/>
+                    
+      </intent-filter>
+              
+    </receiver>
+            
+    <service android:exported="true" android:label="Dockby" android:name="com.ry4nyeo.dockby.DockListenerService" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+                  
+      <intent-filter>
+                        
+        <action android:name="android.service.notification.NotificationListenerService"/>
+                    
+      </intent-filter>
+              
+    </service>
+        
+  </application>
+  
+</manifest>

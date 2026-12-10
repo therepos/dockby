@@ -1,0 +1,576 @@
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/StandbyActivity.kt:277: Error: onBackPressed is no longer called for back gestures; migrate to AndroidX's backward compatible OnBackPressedDispatcher [GestureBackNavigation]
+    override fun onBackPressed() {
+                 ~~~~~~~~~~~~~
+
+   Explanation for issues of type "GestureBackNavigation":
+   For apps targeting and running on Android 16+ (API 36+), predictive back
+   animations are enabled by default. A back gesture does not trigger
+   {Activity,Dialog}.onBackPressed, and does not dispatch
+   KeyEvent.KEYCODE_BACK.
+
+   Apps should migrate to AndroidX's backward compatible
+   OnBackPressedDispatcher.
+
+   This lint check does not consider per-activity opt-in/opt-out, so you may
+   need to suppress or baseline reported incidents if migrating per-activity.
+
+   https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture
+
+/home/runner/work/dockby/dockby/app/src/main/AndroidManifest.xml:20: Warning: Attribute enableOnBackInvokedCallback is only used in API level 33 and higher (current min is 31) [UnusedAttribute]
+        android:enableOnBackInvokedCallback="true"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedAttribute":
+   This check finds attributes set in XML files that were introduced in a
+   version newer than the oldest version targeted by your application (with
+   the minSdkVersion attribute).
+
+   This is not an error; the application will simply ignore the attribute.
+   However, if the attribute is important to the appearance or functionality
+   of your application, you should consider finding an alternative way to
+   achieve the same result with only available attributes, and then you can
+   optionally create a copy of the layout in a layout-vNN folder which will be
+   used on API NN or higher where you can take advantage of the newer
+   attribute.
+
+   Note: This check does not only apply to attributes. For example, some tags
+   can be unused too, such as the new <tag> element in layouts introduced in
+   API 21.
+
+/home/runner/work/dockby/dockby/gradle/wrapper/gradle-wrapper.properties:3: Warning: A newer version of Gradle than 8.14.3 is available: 8.14.8 [AndroidGradlePluginVersion]
+distributionUrl=https\://services.gradle.org/distributions/gradle-8.14.3-bin.zip
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "AndroidGradlePluginVersion":
+   This detector looks for usage of the Android Gradle Plugin where the
+   version you are using is not the current stable release. Using older
+   versions is fine, and there are cases where you deliberately want to stick
+   with an older version. However, you may simply not be aware that a more
+   recent version is available, and that is what this lint check helps find.
+
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_standby.xml:66: Warning: Should use "sp" instead of "dp" for text sizes [SpUsage]
+        android:textSize="13dp"
+        ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout-land/activity_standby.xml:68: Warning: Should use "sp" instead of "dp" for text sizes [SpUsage]
+        android:textSize="13dp"
+        ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/item_card.xml:58: Warning: Should use "sp" instead of "dp" for text sizes [SpUsage]
+                android:textSize="15dp" />
+                ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/item_card.xml:67: Warning: Should use "sp" instead of "dp" for text sizes [SpUsage]
+                android:textSize="12dp" />
+                ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/item_card.xml:76: Warning: Should use "sp" instead of "dp" for text sizes [SpUsage]
+                android:textSize="12dp" />
+                ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/item_card.xml:87: Warning: Should use "sp" instead of "dp" for text sizes [SpUsage]
+            android:textSize="14dp" />
+            ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/item_event.xml:18: Warning: Should use "sp" instead of "dp" for text sizes [SpUsage]
+        android:textSize="14dp" />
+        ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/item_event.xml:29: Warning: Should use "sp" instead of "dp" for text sizes [SpUsage]
+        android:textSize="14dp" />
+        ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/panel_attention.xml:21: Warning: Should use "sp" instead of "dp" for text sizes [SpUsage]
+            android:textSize="13dp" />
+            ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/panel_attention.xml:35: Warning: Should use "sp" instead of "dp" for text sizes [SpUsage]
+            android:textSize="13dp"
+            ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/panel_attention.xml:60: Warning: Should use "sp" instead of "dp" for text sizes [SpUsage]
+                android:textSize="15dp"
+                ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/panel_attention.xml:90: Warning: Should use "sp" instead of "dp" for text sizes [SpUsage]
+                    android:textSize="14dp" />
+                    ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/panel_time.xml:24: Warning: Should use "sp" instead of "dp" for text sizes [SpUsage]
+            android:textSize="18dp" />
+            ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/panel_time.xml:34: Warning: Should use "sp" instead of "dp" for text sizes [SpUsage]
+            android:textSize="16dp"
+            ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/panel_time.xml:49: Warning: Should use "sp" instead of "dp" for text sizes [SpUsage]
+        android:textSize="120dp" />
+        ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/panel_time.xml:93: Warning: Should use "sp" instead of "dp" for text sizes [SpUsage]
+            android:textSize="13dp" />
+            ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/panel_time.xml:129: Warning: Should use "sp" instead of "dp" for text sizes [SpUsage]
+            android:textSize="36dp" />
+            ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/panel_time.xml:203: Warning: Should use "sp" instead of "dp" for text sizes [SpUsage]
+                android:textSize="12dp" />
+                ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/panel_time.xml:233: Warning: Should use "sp" instead of "dp" for text sizes [SpUsage]
+            android:textSize="14dp" />
+            ~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SpUsage":
+   When setting text sizes, you should normally use sp, or "scale-independent
+   pixels". This is like the dp unit, but it is also scaled by the user's font
+   size preference. It is recommend you use this unit when specifying font
+   sizes, so they will be adjusted for both the screen density and the user's
+   preference.
+
+   There are cases where you might need to use dp; typically this happens when
+   the text is in a container with a specific dp-size. This will prevent the
+   text from spilling outside the container. Note however that this means that
+   the user's font size settings are not respected, so consider adjusting the
+   layout itself to be more flexible.
+
+   https://developer.android.com/training/multiscreen/screendensities.html
+
+/home/runner/work/dockby/dockby/app/src/main/AndroidManifest.xml:41: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
+            android:screenOrientation="fullSensor"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "DiscouragedApi":
+   Discouraged APIs are allowed and are not deprecated, but they may be unfit
+   for common use (e.g. due to slow performance or subtle behavior).
+
+/home/runner/work/dockby/dockby/app/src/main/AndroidManifest.xml:19: Warning: The attribute android:allowBackup is deprecated from Android 12 and may be removed in future versions. Consider adding the attribute android:dataExtractionRules specifying an @xml resource which configures backups and device transfers on Android 12 and higher. [DataExtractionRules]
+        android:allowBackup="false"
+                             ~~~~~
+
+   Explanation for issues of type "DataExtractionRules":
+   Before Android 12, the attributes android:allowBackup and
+   android:fullBackupContent were used to configure all forms of backup,
+   including cloud backups, device-to-device transfers and adb backup.
+
+   In Android 12 and higher, these attributes have been deprecated and will
+   only apply to cloud backups. You should instead use the attribute
+   android:dataExtractionRules, specifying an @xml resource that configures
+   which files to back up, for cloud backups and for device-to-device
+   transfers, separately. If your minSdkVersion supports older versions,
+   you'll still want to specify an android:fullBackupContent resource if the
+   default behavior is not right for your app.
+
+   https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   https://goo.gle/DataExtractionRules
+
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/AnalogClockView.kt:96: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+        val dow = SimpleDateFormat("EEE", Locale.getDefault()).format(Date(nowMs)).uppercase(Locale.getDefault())
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/AnalogClockView.kt:96: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+        val dow = SimpleDateFormat("EEE", Locale.getDefault()).format(Date(nowMs)).uppercase(Locale.getDefault())
+                                                                      ~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/AnalogClockView.kt:98: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+        val month = SimpleDateFormat("MMM", Locale.getDefault()).format(Date(nowMs)).uppercase(Locale.getDefault())
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/AnalogClockView.kt:98: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+        val month = SimpleDateFormat("MMM", Locale.getDefault()).format(Date(nowMs)).uppercase(Locale.getDefault())
+                                                                        ~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/AnalogClockView.kt:106: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+            val fmt = SimpleDateFormat(pattern, Locale.getDefault()).apply { timeZone = zone }
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/AnalogClockView.kt:107: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+            drawWindow(canvas, 50f, TimeUtil.cityAbbrev(TimeUtil.cityLabel(zoneId)), fmt.format(Date(nowMs)), "")
+                                                                                                ~~~~~~~~~~~
+
+   Explanation for issues of type "DrawAllocation":
+   You should avoid allocating objects during a drawing or layout operation.
+   These are called frequently, so a smooth UI can be interrupted by garbage
+   collection pauses caused by the object allocations.
+
+   The way this is generally handled is to allocate the needed objects up
+   front and to reuse them for each drawing operation.
+
+   Some methods allocate memory on your behalf (such as Bitmap.create), and
+   these should be handled in the same way.
+
+/home/runner/work/dockby/dockby/app/src/main/res/mipmap-anydpi-v26: Warning: This folder configuration (v26) is unnecessary; minSdkVersion is 31. Merge all the resources in this folder into mipmap-anydpi. [ObsoleteSdkInt]
+
+   Explanation for issues of type "ObsoleteSdkInt":
+   This check flags version checks that are not necessary, because the
+   minSdkVersion (or surrounding known API level) is already at least as high
+   as the version checked for.
+
+   Similarly, it also looks for resources in -vNN folders, such as values-v14
+   where the version qualifier is less than or equal to the minSdkVersion,
+   where the contents should be merged into the best folder.
+
+/home/runner/work/dockby/dockby/app/src/main/res/layout/panel_time.xml:213: Warning: This tag and its children can be replaced by one <TextView/> and a compound drawable [UseCompoundDrawables]
+    <LinearLayout
+     ~~~~~~~~~~~~
+
+   Explanation for issues of type "UseCompoundDrawables":
+   A LinearLayout which contains an ImageView and a TextView can be more
+   efficiently handled as a compound drawable (a single TextView, using the
+   drawableTop, drawableLeft, drawableRight and/or drawableBottom attributes
+   to draw one or more images adjacent to the text).
+
+   If the two widgets are offset from each other with margins, this can be
+   replaced with a drawablePadding attribute.
+
+   There's a lint quickfix to perform this conversion in the Eclipse plugin.
+
+/home/runner/work/dockby/dockby/app/src/main/res/layout/item_card.xml:2: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ ~~~~~~~~~~~~
+
+   Explanation for issues of type "DisableBaselineAlignment":
+   When a LinearLayout is used to distribute the space proportionally between
+   nested layouts, the baseline alignment property should be turned off to
+   make the layout computation faster.
+
+/home/runner/work/dockby/dockby/app/src/main/res/layout-land/activity_standby.xml:6: Warning: Possible overdraw: Root element paints background @color/black with a theme that also paints a background (inferred theme is @style/Theme_Dockby_Standby) [Overdraw]
+    android:background="@color/black">
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_standby.xml:6: Warning: Possible overdraw: Root element paints background @color/black with a theme that also paints a background (inferred theme is @style/Theme_Dockby_Standby) [Overdraw]
+    android:background="@color/black">
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "Overdraw":
+   If you set a background drawable on a root view, then you should use a
+   custom theme where the theme background is null. Otherwise, the theme
+   background will be painted first, only to have your custom background
+   completely cover it; this is called "overdraw".
+
+   NOTE: This detector relies on figuring out which layouts are associated
+   with which activities based on scanning the Java code, and it's currently
+   doing that using an inexact pattern matching algorithm. Therefore, it can
+   incorrectly conclude which activity the layout is associated with and then
+   wrongly complain that a background-theme is hidden.
+
+   If you want your custom background on multiple pages, then you should
+   consider making a custom theme with your custom background and just using
+   that theme instead of a root element background.
+
+   Of course it's possible that your custom drawable is translucent and you
+   want it to be mixed with the background. However, you will get better
+   performance if you pre-mix the background with your drawable and use that
+   resulting image or color as a custom theme background instead.
+
+/home/runner/work/dockby/dockby/app/src/main/res/values/strings.xml:3: Warning: The resource R.string.app_name appears to be unused [UnusedResources]
+    <string name="app_name">Dockby</string>
+            ~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests =true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests =true.
+   ,
+
+   Available options:
+
+   **skip-libraries** (default is true):
+   Whether the unused resource check should skip reporting unused resources in libraries.
+
+   Many libraries will declare resources that are part of the library surface; other modules depending on the library will also reference the resources. To avoid reporting all these resources as unused (in the context of a library), the unused resource check normally skips reporting unused resources in libraries. Instead, run the unused resource check on the consuming app module (along with `checkDependencies=true`).
+
+   However, there are cases where you want to check that all the resources declared in a library are used; in that case, you can disable the skip option.
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UnusedResources">
+           <option name="skip-libraries" value="true" />
+       </issue>
+   </lint>
+   ```
+
+/home/runner/work/dockby/dockby/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml:2: Warning: The application adaptive icon is missing a monochrome tag [MonochromeLauncherIcon]
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+^
+
+   Explanation for issues of type "MonochromeLauncherIcon":
+   If android:roundIcon and android:icon are both in your manifest, you must
+   either remove the reference to android:roundIcon if it is not needed; or,
+   supply the monochrome icon in the drawable defined by the android:roundIcon
+   and android:icon attribute.
+
+   For example, if android:roundIcon and android:icon are both in the
+   manifest, a launcher might choose to use android:roundIcon over
+   android:icon to display the adaptive app icon. Therefore, your themed
+   application iconwill not show if your monochrome attribute is not also
+   specified in android:roundIcon.
+
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/CityPickerActivity.kt:27: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            "Pick a city to show its time next to your own, or choose Off."
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/MainActivity.kt:121: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        findViewById<TextView>(R.id.version).text = "Dockby ${versionName ?: ""}"
+                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/MainActivity.kt:121: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        findViewById<TextView>(R.id.version).text = "Dockby ${versionName ?: ""}"
+                                                     ~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/MainActivity.kt:257: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            "Second clock: ${if (zone == null) "Off" else TimeUtil.cityLabel(zone)}"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/MainActivity.kt:257: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            "Second clock: ${if (zone == null) "Off" else TimeUtil.cityLabel(zone)}"
+             ~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/MainActivity.kt:259: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            "Close after ${Prefs.batteryMinutes(this)} min when not charging"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/MainActivity.kt:259: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            "Close after ${Prefs.batteryMinutes(this)} min when not charging"
+             ~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/MainActivity.kt:259: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            "Close after ${Prefs.batteryMinutes(this)} min when not charging"
+                                                      ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/MainActivity.kt:260: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        findViewById<Button>(R.id.button_focus).text = "Focus: ${Prefs.focusMin(this)} min"
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/MainActivity.kt:260: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        findViewById<Button>(R.id.button_focus).text = "Focus: ${Prefs.focusMin(this)} min"
+                                                        ~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/MainActivity.kt:260: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        findViewById<Button>(R.id.button_focus).text = "Focus: ${Prefs.focusMin(this)} min"
+                                                                                      ~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/MainActivity.kt:261: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        findViewById<Button>(R.id.button_short).text = "Short break: ${Prefs.shortMin(this)} min"
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/MainActivity.kt:261: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        findViewById<Button>(R.id.button_short).text = "Short break: ${Prefs.shortMin(this)} min"
+                                                        ~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/MainActivity.kt:261: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        findViewById<Button>(R.id.button_short).text = "Short break: ${Prefs.shortMin(this)} min"
+                                                                                            ~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/MainActivity.kt:262: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        findViewById<Button>(R.id.button_long).text = "Long break: ${Prefs.longMin(this)} min"
+                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/MainActivity.kt:262: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        findViewById<Button>(R.id.button_long).text = "Long break: ${Prefs.longMin(this)} min"
+                                                       ~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/MainActivity.kt:262: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        findViewById<Button>(R.id.button_long).text = "Long break: ${Prefs.longMin(this)} min"
+                                                                                         ~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/MainActivity.kt:263: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        findViewById<Button>(R.id.button_rounds).text = "Rounds before a long break: ${Prefs.rounds(this)}"
+                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/MainActivity.kt:263: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        findViewById<Button>(R.id.button_rounds).text = "Rounds before a long break: ${Prefs.rounds(this)}"
+                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/StandbyActivity.kt:721: Warning: Number formatting does not take into account locale settings. Consider using String.format instead. [SetTextI18n]
+            pill.text = pillMinutes(mode).toString()
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/StandbyActivity.kt:839: Warning: Number formatting does not take into account locale settings. Consider using String.format instead. [SetTextI18n]
+            countView.text = priority.size.toString()
+                             ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/java/com/ry4nyeo/dockby/StandbyActivity.kt:887: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                moreText.text = "Show less"
+                                 ~~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:17: Warning: Hardcoded string "Dockby", should use @string resource [HardcodedText]
+            android:text="Dockby"
+            ~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:25: Warning: Hardcoded string "A clock and the messages that need you, shown while your phone charges on a stand. Finish the steps below, then put the phone on its charger, sideways or upright, and lock it.", should use @string resource [HardcodedText]
+            android:text="A clock and the messages that need you, shown while your phone charges on a stand. Finish the steps below, then put the phone on its charger, sideways or upright, and lock it."
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:35: Warning: Hardcoded string "SETUP", should use @string resource [HardcodedText]
+            android:text="SETUP"
+            ~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:51: Warning: Hardcoded string "1. Notification access", should use @string resource [HardcodedText]
+                android:text="1. Notification access"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:59: Warning: Hardcoded string "Lets Dockby read your notifications so it can show them on the charging screen. They stay on your phone. If the switch is greyed out, go to Settings, Apps, Dockby, tap the three dots at the top right and choose Allow restricted settings, then come back.", should use @string resource [HardcodedText]
+                android:text="Lets Dockby read your notifications so it can show them on the charging screen. They stay on your phone. If the switch is greyed out, go to Settings, Apps, Dockby, tap the three dots at the top right and choose Allow restricted settings, then come back."
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:78: Warning: Hardcoded string "Open notification access", should use @string resource [HardcodedText]
+                android:text="Open notification access" />
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:93: Warning: Hardcoded string "2. Appear on top", should use @string resource [HardcodedText]
+                android:text="2. Appear on top"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:101: Warning: Hardcoded string "Lets Dockby open by itself when the phone is charging, standing and locked.", should use @string resource [HardcodedText]
+                android:text="Lets Dockby open by itself when the phone is charging, standing and locked."
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:120: Warning: Hardcoded string "Open appear on top", should use @string resource [HardcodedText]
+                android:text="Open appear on top" />
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:135: Warning: Hardcoded string "3. Calendar (optional)", should use @string resource [HardcodedText]
+                android:text="3. Calendar (optional)"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:143: Warning: Hardcoded string "Shows your next three events under the clock.", should use @string resource [HardcodedText]
+                android:text="Shows your next three events under the clock."
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:162: Warning: Hardcoded string "Allow calendar", should use @string resource [HardcodedText]
+                android:text="Allow calendar" />
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:177: Warning: Hardcoded string "4. Battery (optional)", should use @string resource [HardcodedText]
+                android:text="4. Battery (optional)"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:185: Warning: Hardcoded string "Stops the phone from putting Dockby to sleep in the background. On the page that opens, tap Battery and choose Unrestricted.", should use @string resource [HardcodedText]
+                android:text="Stops the phone from putting Dockby to sleep in the background. On the page that opens, tap Battery and choose Unrestricted."
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:204: Warning: Hardcoded string "Open Dockby in settings", should use @string resource [HardcodedText]
+                android:text="Open Dockby in settings" />
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:219: Warning: Hardcoded string "5. Timer on time (optional)", should use @string resource [HardcodedText]
+                android:text="5. Timer on time (optional)"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:227: Warning: Hardcoded string "Lets the pomodoro timer ring exactly on time even when Dockby is closed and the phone is asleep. Without it that alert can come a few minutes late.", should use @string resource [HardcodedText]
+                android:text="Lets the pomodoro timer ring exactly on time even when Dockby is closed and the phone is asleep. Without it that alert can come a few minutes late."
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:246: Warning: Hardcoded string "Allow alarms and reminders", should use @string resource [HardcodedText]
+                android:text="Allow alarms and reminders" />
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:255: Warning: Hardcoded string "WHEN IT OPENS", should use @string resource [HardcodedText]
+            android:text="WHEN IT OPENS"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:264: Warning: Hardcoded string "Open automatically when charging on a stand", should use @string resource [HardcodedText]
+            android:text="Open automatically when charging on a stand"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:273: Warning: Hardcoded string "Also open when the phone stands upright", should use @string resource [HardcodedText]
+            android:text="Also open when the phone stands upright"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:282: Warning: Hardcoded string "Also open when lying flat", should use @string resource [HardcodedText]
+            android:text="Also open when lying flat"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:291: Warning: Hardcoded string "Also open when not charging", should use @string resource [HardcodedText]
+            android:text="Also open when not charging"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:299: Warning: Hardcoded string "Without a charger, stand the phone up (or lay it flat, if that is switched on) and lock it. Dockby opens once the phone has been still for 3 seconds, closes when you pick it up, and stays shut below 20% battery.", should use @string resource [HardcodedText]
+            android:text="Without a charger, stand the phone up (or lay it flat, if that is switched on) and lock it. Dockby opens once the phone has been still for 3 seconds, closes when you pick it up, and stays shut below 20% battery."
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:309: Warning: Hardcoded string "Close after 30 min when not charging", should use @string resource [HardcodedText]
+            android:text="Close after 30 min when not charging" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:317: Warning: Hardcoded string "CLOCK", should use @string resource [HardcodedText]
+            android:text="CLOCK"
+            ~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:326: Warning: Hardcoded string "Analog clock", should use @string resource [HardcodedText]
+            android:text="Analog clock"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:336: Warning: Hardcoded string "Second clock: Off", should use @string resource [HardcodedText]
+            android:text="Second clock: Off" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:344: Warning: Hardcoded string "NOTIFICATIONS", should use @string resource [HardcodedText]
+            android:text="NOTIFICATIONS"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:353: Warning: Hardcoded string "Show message text (off shows sender only)", should use @string resource [HardcodedText]
+            android:text="Show message text (off shows sender only)"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:363: Warning: Hardcoded string "Choose apps that need attention", should use @string resource [HardcodedText]
+            android:text="Choose apps that need attention" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:380: Warning: Hardcoded string "POMODORO TIMER", should use @string resource [HardcodedText]
+            android:text="POMODORO TIMER"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:389: Warning: Hardcoded string "Show pomodoro timer", should use @string resource [HardcodedText]
+            android:text="Show pomodoro timer"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:399: Warning: Hardcoded string "Focus: 25 min", should use @string resource [HardcodedText]
+            android:text="Focus: 25 min" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:407: Warning: Hardcoded string "Short break: 5 min", should use @string resource [HardcodedText]
+            android:text="Short break: 5 min" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:415: Warning: Hardcoded string "Long break: 15 min", should use @string resource [HardcodedText]
+            android:text="Long break: 15 min" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:423: Warning: Hardcoded string "Rounds before a long break: 4", should use @string resource [HardcodedText]
+            android:text="Rounds before a long break: 4" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:430: Warning: Hardcoded string "Start the next session automatically", should use @string resource [HardcodedText]
+            android:text="Start the next session automatically"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:439: Warning: Hardcoded string "Chime when time is up", should use @string resource [HardcodedText]
+            android:text="Chime when time is up"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:448: Warning: Hardcoded string "Vibrate when time is up", should use @string resource [HardcodedText]
+            android:text="Vibrate when time is up"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:458: Warning: Hardcoded string "TOUCH LOCK", should use @string resource [HardcodedText]
+            android:text="TOUCH LOCK"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:467: Warning: Hardcoded string "Lock touches after 10 seconds", should use @string resource [HardcodedText]
+            android:text="Lock touches after 10 seconds"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:477: Warning: Hardcoded string "HOW TO USE", should use @string resource [HardcodedText]
+            android:text="HOW TO USE"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:485: Warning: Hardcoded string "Timer: tap to start or pause, hold to reset, double-tap to skip to the next session. Tap 25, 5 or 15 to switch session.", should use @string resource [HardcodedText]
+            android:text="Timer: tap to start or pause, hold to reset, double-tap to skip to the next session. Tap 25, 5 or 15 to switch session."
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:493: Warning: Hardcoded string "Notifications: tap to open, swipe sideways to clear from the phone.", should use @string resource [HardcodedText]
+            android:text="Notifications: tap to open, swipe sideways to clear from the phone."
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:501: Warning: Hardcoded string "Padlock (top corner): tap to lock touches, hold to unlock. The arrows next to it turn the layout when the phone lies flat.", should use @string resource [HardcodedText]
+            android:text="Padlock (top corner): tap to lock touches, hold to unlock. The arrows next to it turn the layout when the phone lies flat."
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:511: Warning: Hardcoded string "Preview Dockby now", should use @string resource [HardcodedText]
+            android:text="Preview Dockby now" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:519: Warning: Hardcoded string "Preview with sample content", should use @string resource [HardcodedText]
+            android:text="Preview with sample content" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:527: Warning: Hardcoded string "PRIVACY", should use @string resource [HardcodedText]
+            android:text="PRIVACY"
+            ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:535: Warning: Hardcoded string "Dockby works entirely on this phone. It has no internet access, shows no ads and collects nothing about you.", should use @string resource [HardcodedText]
+            android:text="Dockby works entirely on this phone. It has no internet access, shows no ads and collects nothing about you."
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_main.xml:545: Warning: Hardcoded string "Read the privacy policy", should use @string resource [HardcodedText]
+            android:text="Read the privacy policy" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_picker.xml:13: Warning: Hardcoded string "Tick the apps whose notifications should appear under Needs attention. With nothing ticked, Dockby picks messages, email and missed calls automatically.", should use @string resource [HardcodedText]
+        android:text="Tick the apps whose notifications should appear under Needs attention. With nothing ticked, Dockby picks messages, email and missed calls automatically."
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_picker.xml:23: Warning: Hardcoded string "Search", should use @string resource [HardcodedText]
+        android:hint="Search"
+        ~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_standby.xml:38: Warning: Hardcoded string "Rotate layout", should use @string resource [HardcodedText]
+        android:contentDescription="Rotate layout"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout-land/activity_standby.xml:40: Warning: Hardcoded string "Rotate layout", should use @string resource [HardcodedText]
+        android:contentDescription="Rotate layout"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_standby.xml:64: Warning: Hardcoded string "Hold the padlock to unlock", should use @string resource [HardcodedText]
+        android:text="Hold the padlock to unlock"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout-land/activity_standby.xml:66: Warning: Hardcoded string "Hold the padlock to unlock", should use @string resource [HardcodedText]
+        android:text="Hold the padlock to unlock"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/activity_standby.xml:76: Warning: Hardcoded string "Lock touches", should use @string resource [HardcodedText]
+        android:contentDescription="Lock touches"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout-land/activity_standby.xml:78: Warning: Hardcoded string "Lock touches", should use @string resource [HardcodedText]
+        android:contentDescription="Lock touches"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/panel_attention.xml:19: Warning: Hardcoded string "NEEDS ATTENTION", should use @string resource [HardcodedText]
+            android:text="NEEDS ATTENTION"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/dockby/dockby/app/src/main/res/layout/panel_time.xml:201: Warning: Hardcoded string "UP NEXT", should use @string resource [HardcodedText]
+                android:text="UP NEXT"
+                ~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "HardcodedText":
+   Hardcoding text attributes directly in layout files is bad for several
+   reasons:
+
+   * When creating configuration variations (for example for landscape or
+   portrait) you have to repeat the actual text (and keep it up to date when
+   making changes)
+
+   * The application cannot be translated to other languages by just adding
+   new translations for existing string resources.
+
+   There are quickfixes to automatically extract this hardcoded string into a
+   resource lookup.
+
+1 error, 119 warnings

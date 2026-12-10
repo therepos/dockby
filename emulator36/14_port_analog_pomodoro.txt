@@ -1,0 +1,32 @@
+[569,280][1014,725] Pomodoro timer, FOCUS, 25:00 left
+[82,762][527,808] UTC
+[589,746][710,825] 25
+[731,746][852,825] 5
+[873,746][994,825] 15
+[172,878][314,921] UP NEXT
+[172,934][298,991] 02:50
+[324,934][1014,991] Dinner with family
+[172,1004][298,1055] 05:20
+[324,1004][1014,1055] Badminton with Marcus
+[172,1068][298,1119] 18:16
+[324,1068][1014,1119] Team stand-up
+[172,1159][1014,1210] Fully charged
+[82,1294][408,1340] NEEDS ATTENTION
+[434,1288][492,1346] 4
+[82,1378][1014,1557] Jia Hui, Messages
+[288,1410][702,1463] Jia Hui
+[723,1415][871,1458] Messages
+[897,1415][977,1458] 2 min
+[246,1474][977,1525] Can you call me back before 5? It is about tomorrow.
+[82,1578][1014,1757] Client finance team, Work mail
+[288,1610][708,1663] Client finance team
+[729,1615][871,1658] Work mail
+[897,1615][977,1658] 9 min
+[246,1674][977,1725] Re: Draft report. Comments attached, please reply today.
+[82,1778][1014,1957] Building management, Mail
+[288,1810][771,1863] Building management
+[792,1815][853,1858] Mail
+[879,1815][977,1858] 24 min
+[246,1874][977,1925] Lift maintenance notice for Monday
+[119,2021][930,2072] 4 more
+[901,160][1027,286] Lock touches

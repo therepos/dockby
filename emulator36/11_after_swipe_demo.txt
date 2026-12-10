@@ -1,0 +1,32 @@
+[694,71][1140,557] Pomodoro timer, BREAK, 5:00 left
+[207,594][652,640] UTC
+[714,578][835,657] 25
+[856,578][977,657] 5
+[998,578][1119,657] 15
+[297,689][439,732] UP NEXT
+[297,745][423,802] 02:49
+[449,745][1140,802] Dinner with family
+[297,815][423,866] 05:19
+[449,815][1140,866] Badminton with Marcus
+[297,879][423,930] 18:15
+[449,879][1140,930] Team stand-up
+[297,970][1140,1021] Fully charged
+[1214,77][1540,123] NEEDS ATTENTION
+[1566,71][1624,129] 3
+[1214,161][2311,340] Client finance team, Work mail
+[1420,193][2005,246] Client finance team
+[2026,198][2168,241] Work mail
+[2194,198][2274,241] 9 min
+[1378,257][2274,308] Re: Draft report. Comments attached, please reply today.
+[1214,361][2311,540] Building management, Mail
+[1420,393][2068,446] Building management
+[2089,398][2150,441] Mail
+[2176,398][2274,441] 24 min
+[1378,457][2274,508] Lift maintenance notice for Monday
+[1214,561][2311,740] Marcus, Chat
+[1420,593][2063,646] Marcus
+[2084,598][2150,641] Chat
+[2176,598][2274,641] 31 min
+[1378,657][2274,708] Are we still on for badminton on Thursday?
+[1251,804][2227,855] 3 more from other apps
+[2221,32][2347,158] Lock touches

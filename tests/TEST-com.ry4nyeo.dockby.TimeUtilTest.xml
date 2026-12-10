@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ry4nyeo.dockby.TimeUtilTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-10T00:53:45.646Z" hostname="runnervm5g69j" time="0.035">
+  <properties/>
+  <testcase name="agoText" classname="com.ry4nyeo.dockby.TimeUtilTest" time="0.007"/>
+  <testcase name="cityLabels" classname="com.ry4nyeo.dockby.TimeUtilTest" time="0.009"/>
+  <testcase name="countdownText" classname="com.ry4nyeo.dockby.TimeUtilTest" time="0.001"/>
+  <testcase name="cityAbbreviations" classname="com.ry4nyeo.dockby.TimeUtilTest" time="0.013"/>
+  <testcase name="dayTags" classname="com.ry4nyeo.dockby.TimeUtilTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,34 @@
+[82,280][724,343] Thursday 10 December
+[756,285][1014,342] London 01:01
+[82,348][777,690] 01:01
+[119,742][371,853] 25:00
+[408,737][529,816] 25
+[550,737][671,816] 5
+[692,737][813,816] 15
+[172,937][316,980] UP NEXT
+[172,993][298,1050] 02:35
+[324,993][1014,1050] Dinner with family
+[172,1063][298,1114] 05:05
+[324,1063][1014,1114] Badminton with Marcus
+[172,1127][298,1178] 18:01
+[324,1127][1014,1178] Team stand-up
+[172,1218][1014,1269] Fully charged
+[82,1353][410,1399] NEEDS ATTENTION
+[436,1347][494,1405] 4
+[82,1437][1014,1616] Jia Hui, Messages
+[288,1469][702,1522] Jia Hui
+[723,1474][871,1517] Messages
+[897,1474][977,1517] 2 min
+[246,1533][977,1584] Can you call me back before 5? It is about tomorrow.
+[82,1637][1014,1816] Client finance team, Work mail
+[288,1669][708,1722] Client finance team
+[729,1674][871,1717] Work mail
+[897,1674][977,1717] 9 min
+[246,1733][977,1784] Re: Draft report. Comments attached, please reply today.
+[82,1837][1014,2016] Building management, Mail
+[288,1869][771,1922] Building management
+[792,1874][853,1917] Mail
+[879,1874][977,1917] 24 min
+[246,1933][977,1984] Lift maintenance notice for Monday
+[119,2080][930,2131] 4 more
+[901,160][1027,286] Lock touches

@@ -1,0 +1,8 @@
+[0,0][1080,709] Device & app notifications
+[0,128][147,275] Navigate up
+[63,772][1038,823] Allowed
+[189,886][844,957] Android System Intelligence
+[189,1041][534,1112] Pixel Launcher
+[63,1217][1038,1268] Not allowed
+[189,1331][497,1402] Android Auto
+[189,1486][364,1557] Dockby

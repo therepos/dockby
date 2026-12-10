@@ -1,0 +1,5 @@
+package: name='com.ry4nyeo.dockby' versionCode='25' versionName='1.0.25' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'31'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.SYSTEM_ALERT_WINDOW'
+uses-permission: name='android.permission.READ_CALENDAR'

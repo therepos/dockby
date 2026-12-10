@@ -1,0 +1,11 @@
+[0,128][1080,709] Notification read, reply & control
+[0,128][147,275] Navigate up
+[63,772][1038,823] Allowed
+[189,886][844,957] Android System Intelligence
+[189,1041][534,1112] Pixel Launcher
+[63,1217][1038,1268] Not allowed
+[189,1331][497,1402] Android Auto
+[189,1486][678,1557] Google Play services
+[189,1641][364,1712] Dockby
+[189,1796][838,1867] Google Play Protect Service
+[189,1951][401,2022] Contacts

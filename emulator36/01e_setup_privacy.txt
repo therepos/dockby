@@ -1,0 +1,16 @@
+[53,27][1027,164] LONG BREAK: 15 MIN
+[53,185][1027,322] ROUNDS BEFORE A LONG BREAK: 4
+[53,322][1027,469] Start the next session automatically
+[53,469][1027,616] Chime when time is up
+[53,616][1027,763] Vibrate when time is up
+[53,837][1027,883] TOUCH LOCK
+[53,883][1027,1030] Lock touches after 10 seconds
+[53,1104][1027,1150] HOW TO USE
+[53,1171][1027,1265] Timer: tap to start or pause, hold to reset, double-tap to skip to the next session. Tap 25, 5 or 15 to switch session.
+[53,1286][1027,1380] Notifications: tap to open, swipe sideways to clear from the phone.
+[53,1401][1027,1538] Padlock (top corner): tap to lock touches, hold to unlock. The arrows next to it turn the layout when the phone lies flat.
+[53,1601][1027,1738] PREVIEW DOCKBY NOW
+[53,1759][1027,1896] PREVIEW WITH SAMPLE CONTENT
+[53,1970][1027,2016] PRIVACY
+[53,2037][1027,2131] Dockby works entirely on this phone. It has no internet access, shows no ads and collects nothing about you.
+[53,2152][1027,2289] READ THE PRIVACY POLICY

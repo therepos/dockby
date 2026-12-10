@@ -1,0 +1,17 @@
+[53,181][1027,293] Dockby
+[53,309][1027,446] A clock and the messages that need you, shown while your phone charges on a stand. Finish the steps below, then put the phone on its charger, sideways or upright, and lock it.
+[53,509][1027,555] SETUP
+[95,629][985,686] 1. Notification access
+[95,697][985,920] Lets Dockby read your notifications so it can show them on the charging screen. They stay on your phone. If the switch is greyed out, go to Settings, Apps, Dockby, tap the three dots at the top right and choose Allow restricted settings, then come back.
+[95,941][985,992] Done
+[95,1013][653,1139] OPEN NOTIFICATION ACCESS
+[95,1255][985,1312] 2. Appear on top
+[95,1323][985,1417] Lets Dockby open by itself when the phone is charging, standing and locked.
+[95,1438][985,1489] Done
+[95,1510][545,1636] OPEN APPEAR ON TOP
+[95,1752][985,1809] 3. Calendar (optional)
+[95,1820][985,1871] Shows your next three events under the clock.
+[95,1892][985,1943] Done
+[95,1964][476,2090] ALLOW CALENDAR
+[95,2206][985,2263] 4. Battery (optional)
+[95,2274][985,2337] Stops the phone from putting Dockby to sleep in the background. On the page that opens, tap Battery and choose Unrestricted.

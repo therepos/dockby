@@ -1,0 +1,22 @@
+[212,63][1145,126] Thursday 10 December
+[212,131][914,477] 01:01
+[302,962][1145,1013] Fully charged
+[1219,69][1547,115] NEEDS ATTENTION
+[1573,63][1631,121] 5
+[1219,153][2316,332] Parcel, Shell
+[1425,185][2082,238] Parcel
+[2103,190][2173,233] Shell
+[2199,190][2279,233] 4 min
+[1383,249][2279,300] Out for delivery today
+[1219,353][2316,532] Marcus, Shell
+[1425,385][2082,438] Marcus
+[2103,390][2173,433] Shell
+[2199,390][2279,433] 4 min
+[1383,449][2279,500] Are we still on for badminton?
+[1219,553][2316,732] Building management, Shell
+[1425,585][2082,638] Building management
+[2103,590][2173,633] Shell
+[2199,590][2279,633] 4 min
+[1383,649][2279,700] Lift maintenance notice for Monday
+[1256,796][2232,847] 3 more
+[2221,32][2347,158] Lock touches

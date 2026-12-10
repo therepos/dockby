@@ -1,0 +1,27 @@
+[82,280][1014,343] Thursday 10 December
+[82,348][856,728] 01:06
+[172,784][1014,835] Fully charged
+[82,919][410,965] NEEDS ATTENTION
+[436,913][494,971] 4
+[82,1003][1014,1182] Marcus, Shell
+[288,1035][780,1088] Marcus
+[801,1040][871,1083] Shell
+[897,1040][977,1083] 8 min
+[246,1099][977,1150] Are we still on for badminton?
+[82,1203][1014,1382] Building management, Shell
+[288,1235][780,1288] Building management
+[801,1240][871,1283] Shell
+[897,1240][977,1283] 8 min
+[246,1299][977,1350] Lift maintenance notice for Monday
+[82,1403][1014,1582] Client finance team, Shell
+[288,1435][780,1488] Client finance team
+[801,1440][871,1483] Shell
+[897,1440][977,1483] 8 min
+[246,1499][977,1550] Re: Draft report. Comments attached.
+[82,1603][1014,1782] Jia Hui, Shell
+[288,1635][780,1688] Jia Hui
+[801,1640][871,1683] Shell
+[897,1640][977,1683] 8 min
+[246,1699][977,1750] Can you call me back before 5?
+[119,1846][930,1897] 1 more from other apps
+[901,160][1027,286] Lock touches

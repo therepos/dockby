@@ -1,0 +1,23 @@
+[212,63][1145,126] Thursday 10 December
+[212,131][914,477] 01:07
+[302,962][1145,1013] Charging 80%
+[1219,69][1547,115] NEEDS ATTENTION
+[1573,63][1631,121] 4
+[1219,153][2316,332] Marcus, Shell
+[1425,185][2064,238] Marcus
+[2085,190][2155,233] Shell
+[2181,190][2279,233] 10 min
+[1383,249][2279,300] Are we still on for badminton?
+[1219,353][2316,532] Building management, Shell
+[1425,385][2064,438] Building management
+[2085,390][2155,433] Shell
+[2181,390][2279,433] 10 min
+[1383,449][2279,500] Lift maintenance notice for Monday
+[1219,553][2316,732] Client finance team, Shell
+[1425,585][2064,638] Client finance team
+[2085,590][2155,633] Shell
+[2181,590][2279,633] 10 min
+[1383,649][2279,700] Re: Draft report. Comments attached.
+[1256,796][2232,847] 2 more
+[2095,32][2221,158] Rotate layout
+[2221,32][2347,158] Lock touches
