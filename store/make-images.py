@@ -23,7 +23,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "images")
-FONT = os.path.join(HERE, "..", "app", "src", "main", "assets", "fonts", "space_grotesk.ttf")
+FONT = os.path.join(HERE, "fonts", "space_grotesk.ttf")  # only for the banner's title
 
 ACCENT = (0xF2, 0xB5, 0x44)
 WHITE = (0xF2, 0xF2, 0xF2)

@@ -106,15 +106,8 @@ class StandbyActivity : Activity() {
         finish()
     }
 
-    /** The mock's display face, used for the clock and the countdown. */
-    private val displayFace: Typeface by lazy {
-        try {
-            Typeface.Builder(assets, "fonts/space_grotesk.ttf").setFontVariationSettings("'wght' 500").build()
-                ?: Typeface.create("sans-serif-medium", Typeface.NORMAL)
-        } catch (_: Exception) {
-            Typeface.create("sans-serif-medium", Typeface.NORMAL)
-        }
-    }
+    /** The clock and the countdown use the phone's own font, like the second clock and the date. */
+    private val displayFace: Typeface by lazy { Typeface.create("sans-serif-medium", Typeface.NORMAL) }
 
     private var auto = false
     private var demo = false

@@ -70,7 +70,8 @@ Google Play is planned (see Status).
 - The pomodoro end is timed twice: the system alarm (late without step 5) and an in-app timer that is on time
   while the phone is awake. `Pomodoro.sync` alerts once however many of them fire.
 - The layout shifts by up to 3 dp every minute against burn-in, so position checks need that tolerance.
-- The display font is the variable Space Grotesk in `assets/fonts/`, loaded with `Typeface.Builder(assets, ...)`.
+- Every text uses the phone's own font (`sans-serif-medium`): the owner found a separate clock font looked odd
+  next to the second clock. Space Grotesk in `store/fonts/` is only for the store banner's title.
 - The sample content (`DemoData.kt`) uses generic app names (Messages, Mail): it becomes the Google Play
   screenshots, where other companies' app names are not allowed.
 
