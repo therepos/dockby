@@ -75,6 +75,8 @@ def main():
         return m is not None and int(m.group(2)) >= int(m.group(1)) and int(m.group(3)) >= int(m.group(1))
 
     check("cutout_kept_clear", clear_of_cutout, "nothing should be drawn under the camera cut-out")
+    check("opened_while_screen_switching_off", lambda d: d == "0",
+          "the screen should wait for the phone to finish switching off before it opens")
     check("app_not_responding", lambda d: d == "0", "Dockby should never stop responding")
     check("fatal_exceptions_in_log", lambda d: d == "0", "there should be no crashes")
     check("screens_rendered", lambda d: d == "ok", "every screen should show its clock and cards")
@@ -84,7 +86,7 @@ def main():
         for f in failures:
             print("  " + f)
         return 1
-    print(f"PASS {len(OPEN) + len(SHUT) + 12} checks")
+    print(f"PASS {len(OPEN) + len(SHUT) + 13} checks")
     return 0
 
 

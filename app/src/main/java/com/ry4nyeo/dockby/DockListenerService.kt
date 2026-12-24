@@ -46,6 +46,14 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
     private var windowUntil = 0L
     private var lastSensorEvaluate = 0L
     private var lastLaunchAt = 0L
+    private var lastSampleAt = 0L
+
+    /** Attempts to open the screen since the last lock, plug-in or change of position. */
+    private var launchTries = 0
+
+    /** Until when the phone is being kept awake to watch for the right moment to open. */
+    private var awakeUntil = 0L
+    private var screenWatch = ScreenOffWatch(false)
     private var wakeLock: PowerManager.WakeLock? = null
     private var proximityNear = false
     private val last = FloatArray(3)
@@ -61,6 +69,7 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
                     DockState.dismissed = false
                     DockState.suppressed = false
                     sessionRef = null
+                    launchTries = 0
                     holdAwake(CHARGE_WINDOW_MS)
                     updateSensor()
                     scheduleEvaluate(1500)
@@ -82,10 +91,17 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
                     DockState.notifyChanged()
                 }
                 Intent.ACTION_SCREEN_OFF -> {
+                    screenWatch.onNotice(true)
+                    launchTries = 0
                     // Locking the phone starts afresh, unless the charging screen itself was just
                     // switched off (it then stays off until the phone is unlocked or moved).
                     if (!DockState.showingNow()) DockState.dismissed = false
-                    if (DockState.charging) {
+                    val screenOn = getSystemService(PowerManager::class.java)?.isInteractive == true
+                    if (screenOn && DockState.standbyVisible) {
+                        // The notice is from before the charging screen opened and woke the phone:
+                        // there is nothing to watch for.
+                        DockLog.say("event: that notice is from before the charging screen opened")
+                    } else if (DockState.charging) {
                         // Keep the tilt sensor running for a while so the phone can be locked
                         // first and stood on its charger afterwards.
                         holdAwake(CHARGE_WINDOW_MS)
@@ -95,8 +111,13 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
                     }
                 }
                 Intent.ACTION_SCREEN_ON -> {
+                    screenWatch.onNotice(false)
                     val locked = getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true
-                    if (locked && !DockState.standbyVisible) {
+                    // Not while the charging screen is opening: it is what woke the phone.
+                    val opening = lastLaunchAt != 0L &&
+                        SystemClock.elapsedRealtime() - lastLaunchAt < OpenRules.LAUNCH_GAP_MS
+                    if (!opening) launchTries = 0
+                    if (locked && !DockState.standbyVisible && !opening) {
                         if (DockState.charging) {
                             holdAwake(CHARGE_WINDOW_MS)
                             scheduleEvaluate(1500)
@@ -121,12 +142,19 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
             } catch (_: Exception) {
             }
         }
+        screenWatch = ScreenOffWatch(getSystemService(PowerManager::class.java)?.isInteractive != true)
         registerReceivers()
         val sticky = registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
         val plugged = sticky?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0
         DockState.charging = plugged != 0
         DockState.addListener(stateListener)
         updateSensor()
+        if (DockState.charging) {
+            // Started (again) while already on the charger: no plug-in or lock event will follow,
+            // so look once now.
+            holdAwake(START_WINDOW_MS)
+            scheduleEvaluate(1500)
+        }
         refresh()
     }
 
@@ -286,10 +314,12 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
      * is watched for a short while after the screen goes off or wakes on the lock screen.
      */
     private fun openWindow() {
+        if (!Prefs.autoLaunch(this)) return
         windowUntil = SystemClock.elapsedRealtime() + WINDOW_MS
         holdAwake(WINDOW_MS)
         still.reset()
         stillMs = 0L
+        lastSampleAt = 0L
         DockState.orientation = OrientationClassifier.NONE
         candidate = OrientationClassifier.NONE
         updateSensor()
@@ -318,6 +348,7 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
         val sm = getSystemService(SensorManager::class.java) ?: return
         val accel = sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER) ?: return
         sm.registerListener(this, accel, SensorManager.SENSOR_DELAY_NORMAL)
+        lastSampleAt = 0L
         proximityNear = false
         sm.getDefaultSensor(Sensor.TYPE_PROXIMITY)?.let {
             sm.registerListener(this, it, SensorManager.SENSOR_DELAY_NORMAL)
@@ -345,6 +376,7 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
         last[2] = z
         val now = SystemClock.elapsedRealtime()
         stillMs = still.update(x, y, z, now)
+        lastSampleAt = now
 
         val current = DockState.orientation
         val raw = OrientationClassifier.classify(current, x, y, z)
@@ -357,6 +389,7 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
         val needed = if (candidate == OrientationClassifier.NONE) 2500L else 800L
         if (candidate != current && now - candidateSince >= needed) {
             DockState.orientation = candidate
+            launchTries = 0
             if (DockState.mayShow(this)) {
                 scheduleEvaluate(700)
             } else {
@@ -370,7 +403,7 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
         // Open as soon as everything lines up: resting the right way, still, and locked.
         // Off the charger this is only checked for a short while after the screen goes off.
         val watching = DockState.charging || now < windowUntil
-        val needStill = if (DockState.charging) STILL_CHARGING_MS else STILL_MS
+        val needStill = if (DockState.charging) OpenRules.STILL_CHARGING_MS else OpenRules.STILL_MS
         if (watching && !DockState.standbyVisible && stillMs >= needStill &&
             now - lastSensorEvaluate > 1000 && DockState.mayShow(this)
         ) {
@@ -402,7 +435,12 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {
     }
 
+    /** How long the phone has been still, counting the time since the last tilt reading. */
+    private fun stillNow(now: Long): Long = if (lastSampleAt == 0L) 0L else stillMs + (now - lastSampleAt)
+
     private fun holdAwake(ms: Long) {
+        if (!Prefs.autoLaunch(this)) return
+        awakeUntil = SystemClock.elapsedRealtime() + ms
         try {
             var lock = wakeLock
             if (lock == null) {
@@ -417,6 +455,7 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
     }
 
     private fun releaseAwake() {
+        awakeUntil = 0L
         try {
             wakeLock?.let { if (it.isHeld) it.release() }
         } catch (_: Exception) {
@@ -440,40 +479,67 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
         val pm = getSystemService(PowerManager::class.java)
         val locked = km?.isKeyguardLocked == true
         val screenOn = pm?.isInteractive == true
+        val now = SystemClock.elapsedRealtime()
 
         // Seen unlocked and in use: a screen switched off earlier with the power button may open
         // again at the next lock. (The unlock broadcast normally does this; this is a safety net.)
         if (screenOn && !locked && DockState.suppressed) DockState.suppressed = false
+        // On the display with the screen lit. A screen that opened but left the phone dark does
+        // not count: it is tried again, which wakes the phone.
+        val showing = DockState.standbyVisible && screenOn
+        if (showing) launchTries = 0
 
-        val blocked = when {
-            !Prefs.autoLaunch(this) -> "opening by itself is switched off"
-            DockState.standbyVisible -> "already showing"
-            DockState.dismissed -> "closed by the user until the next lock"
-            DockState.suppressed -> "switched off with the power button until the next unlock"
-            SystemClock.elapsedRealtime() - lastLaunchAt < 3000 -> "just launched"
-            !DockState.mayShow(this) ->
-                "not resting on a charger or stand (charging=${DockState.charging}, orientation=${DockState.orientation})"
-            !DockState.charging && stillMs < STILL_MS -> "not still for long enough"
-            !DockState.charging && proximityNear -> "covered, as in a pocket"
-            !DockState.charging && batteryPercent() in 0 until MIN_BATTERY_PERCENT -> "battery below the limit"
-            DockState.charging && stillMs < STILL_CHARGING_MS -> "still being put down"
-            screenOn && !locked -> "phone is unlocked and in use"
-            !Settings.canDrawOverlays(this) -> "the appear-on-top permission is missing"
-            else -> null
-        }
+        val charging = DockState.charging
+        val blocked = OpenRules.blocked(
+            OpenInputs(
+                autoLaunch = Prefs.autoLaunch(this),
+                showing = showing,
+                dismissed = DockState.dismissed,
+                suppressed = DockState.suppressed,
+                sinceLaunchMs = if (lastLaunchAt == 0L) Long.MAX_VALUE else now - lastLaunchAt,
+                failedLaunches = launchTries,
+                mayShow = DockState.mayShow(this),
+                charging = charging,
+                stillMs = stillNow(now),
+                covered = proximityNear,
+                batteryPercent = if (charging) 100 else batteryPercent(),
+                screenOn = screenOn,
+                locked = locked,
+                secure = km?.isDeviceSecure == true,
+                switchingOff = screenWatch.switchingOff(screenOn, now),
+                overlayAllowed = Settings.canDrawOverlays(this)
+            )
+        )
         if (blocked != null) {
-            DockLog.sayOnce("open: not now, $blocked")
+            val detail = if (blocked.reason.startsWith("not resting")) {
+                " (charging=$charging, orientation=${DockState.orientation})"
+            } else {
+                ""
+            }
+            DockLog.sayOnce("open: not now, ${blocked.reason}$detail")
+            // Reasons that pass by themselves are looked at again, for as long as the phone is
+            // being kept awake for this; the tilt sensor alone may not report in time.
+            if (blocked.retryMs > 0 && now < awakeUntil) scheduleEvaluate(blocked.retryMs)
             return
         }
+        if (screenWatch.gaveUp) DockLog.say("open: no screen-off notice came, going ahead")
         try {
-            val onBattery = !DockState.charging
+            val onBattery = !charging
             DockState.pickedUp = false
-            lastLaunchAt = SystemClock.elapsedRealtime()
+            lastLaunchAt = now
+            launchTries++
             if (onBattery) {
                 sessionRef = last.clone()
                 movedSince = 0L
+                // Keep the tilt sensor running until the screen is up, even if the watch ends first.
+                if (windowUntil < now + LAUNCH_HOLD_MS) {
+                    windowUntil = now + LAUNCH_HOLD_MS
+                    handler.removeCallbacks(windowEndRunnable)
+                    handler.postDelayed(windowEndRunnable, LAUNCH_HOLD_MS + 500)
+                }
             }
-            DockLog.sayOnce("open: launching (charging=${DockState.charging}, orientation=${DockState.orientation})")
+            val again = if (launchTries > 1) ", try $launchTries" else ""
+            DockLog.say("open: launching (charging=$charging, orientation=${DockState.orientation})$again")
             startActivity(
                 Intent(this, StandbyActivity::class.java)
                     .addFlags(
@@ -482,29 +548,31 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
                     )
                     .putExtra(StandbyActivity.EXTRA_AUTO, true)
             )
-            releaseAwake()
         } catch (e: Exception) {
             DockLog.say("open: launch failed, $e")
         }
+        // Stay awake long enough to see that the screen came up, and try again if it did not.
+        holdAwake(LAUNCH_HOLD_MS)
+        scheduleEvaluate(OpenRules.LAUNCH_GAP_MS + 200)
     }
 
     companion object {
-        /** How long the phone must stand still before opening on battery. */
-        private const val STILL_MS = 3000L
-
-        /** On a charger a shorter rest is enough; it only rules out a phone still in the hand. */
-        private const val STILL_CHARGING_MS = 1000L
-
         /** How long the tilt sensor keeps running after the screen goes off while charging. */
         private const val CHARGE_WINDOW_MS = 10 * 60_000L
 
         /** How long the tilt sensor is watched after the screen goes off, on battery. */
         private const val WINDOW_MS = 20_000L
 
+        /** How long to look when the listener starts while the phone is already on a charger. */
+        private const val START_WINDOW_MS = 30_000L
+
+        /** How long the phone is kept awake after an attempt, to see that the screen came up. */
+        private const val LAUNCH_HOLD_MS = 6000L
+
         /** Change in the tilt reading that counts as the phone being picked up. */
         private const val PICKED_UP_DISTANCE = 3.5f
 
-        const val MIN_BATTERY_PERCENT = 20
+        const val MIN_BATTERY_PERCENT = OpenRules.MIN_BATTERY_PERCENT
 
         private val CHAT_PACKAGES = setOf(
             "com.whatsapp",

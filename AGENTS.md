@@ -15,7 +15,9 @@ Google Play is planned (see Status).
 ## Layout
 
 - `app/src/main/java/com/ry4nyeo/dockby/`
-  - `DockListenerService.kt`: notification listener; decides when the screen opens by itself (`evaluate()`).
+  - `DockListenerService.kt`: notification listener; gathers the facts and opens the screen (`evaluate()`).
+  - `OpenRules.kt`: the decision itself as a pure function (`OpenRules.blocked`, unit-tested), and
+    `ScreenOffWatch`.
   - `StandbyActivity.kt`: the charging screen (clock, events, cards, pomodoro, touch lock, rotate button).
   - `MainActivity.kt`: setup steps and options; `TestHook` (debug builds only) for the emulator tests.
   - `DockState.kt`: shared state, `DockLog` (logcat tag `Dockby`), `Prefs`.
@@ -58,7 +60,18 @@ Google Play is planned (see Status).
   (step 4 opens the app's settings page); the notification-access button explains what is read before opening
   the Android setting.
 - Opening by itself relies on the appear-on-top permission. Every reason it does not open is logged once as
-  `open: not now, <reason>`; add a reason for each new condition.
+  `open: not now, <reason>`; add a reason for each new condition in `OpenRules.blocked`, with a unit test.
+  Reasons that pass by themselves carry a retry time: `evaluate()` runs again by timer while the phone is held
+  awake, as the tilt sensor alone may not report in time.
+- Never open while the screen is still switching off. The phone counts as "screen off" the moment the power
+  button is pressed, but the screen-off broadcast comes up to a second later; opening in between made that
+  broadcast look like the user switching Dockby off, and it stayed shut until the next unlock
+  (`ScreenOffWatch`, emulator check `opened_while_screen_switching_off`).
+- "Switched off with the power button" needs a screen that had been showing for 2 seconds (`settled()`), both
+  in `onStop` and on the screen-off broadcast. A screen hidden or dark within moments of opening is closed
+  without that mark (`lingerCheck`, `darkCheck`) and tried again.
+- Never open on a phone with a PIN, pattern or password before its lock screen is up: phones that lock a few
+  seconds after the screen goes off would be woken unlocked, and this screen keeps them on.
 - Never use `onUserLeaveHint`: it fires right after a launch from sleep and closes the screen.
 - The screen-off broadcast can arrive after the screen has reopened. "Power button" versus "left for another
   app" is decided in `StandbyActivity.onStop` from `PowerManager.isInteractive`, not from the broadcast.
@@ -94,6 +107,11 @@ Google Play is planned (see Status).
 
 - Latest release: `v1.0.25` (clock in the phone's own font; `v1.0.23` added lying flat without a charger; `v1.0.20` was the first with `Google-Play-Dockby.aab`; `v1.0.18` was the first targeting Android 16).
 - Lying flat opens without a charger too when both options are on (the owner asked for it).
+- By design, not faults: after the power button switches Dockby off it stays shut until the next unlock; off
+  the charger it closes after the chosen minutes and then also waits for an unlock; off the charger it only
+  watches for 20 seconds after a lock; a stand flatter than about 30 degrees does not count as standing.
+- Known limit: on a charger the phone is kept awake to watch the tilt sensor for 10 minutes after the screen
+  goes off. After that, standing it up without touching the screen may not open Dockby until the next lock.
 - Checked only in the emulator, not yet on the owner's phone: lying flat with the
   rotate button, the pomodoro chime and vibration, work-profile notifications, and Samsung's pages for setup
   steps 4 and 5.

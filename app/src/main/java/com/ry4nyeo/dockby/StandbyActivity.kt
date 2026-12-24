@@ -106,6 +106,27 @@ class StandbyActivity : Activity() {
         finish()
     }
 
+    /**
+     * A screen that left the display within moments of opening is kept, as the system often hides
+     * and shows it again while waking the phone. If it has not come back by now, close it so it
+     * does not linger behind the lock screen.
+     */
+    private val lingerCheck = Runnable {
+        if (!started && !isFinishing && !isDestroyed && !waitingForUnlock) {
+            DockLog.say("screen: did not come back after opening, closing")
+            finish()
+        }
+    }
+
+    /** Opening wakes the phone. If the phone is still dark a while later, close and start over. */
+    private val darkCheck = Runnable {
+        val screenOn = getSystemService(PowerManager::class.java)?.isInteractive == true
+        if (started && !screenOn && !isFinishing && !isDestroyed) {
+            DockLog.say("screen: the phone stayed dark after opening, closing")
+            finish()
+        }
+    }
+
     /** The clock and the countdown use the phone's own font, like the second clock and the date. */
     private val displayFace: Typeface by lazy { Typeface.create("sans-serif-medium", Typeface.NORMAL) }
 
@@ -123,6 +144,7 @@ class StandbyActivity : Activity() {
     private var manualRotation = false
     private var onBatteryTimer = false
     private var shownAt = 0L
+    private var started = false
     private var waitingForUnlock = false
 
     private val receiver = object : BroadcastReceiver() {
@@ -145,16 +167,20 @@ class StandbyActivity : Activity() {
                     // "screen went off" notice from just before that only afterwards. If the
                     // screen is on right now, the notice is stale: ignore it.
                     val screenOn = getSystemService(PowerManager::class.java)?.isInteractive == true
-                    if (!screenOn) {
+                    if (screenOn) {
+                        DockLog.say("screen: ignored a late screen-off notice")
+                    } else if (!settled()) {
+                        // The notice is about the screen going off before this opened, or within
+                        // moments of it: not the user switching this screen off. lingerCheck and
+                        // darkCheck close a screen that then stays hidden or dark.
+                        DockLog.say("screen: ignored a screen-off notice from before this had settled")
+                    } else {
                         // The user switched the screen off on purpose while this was showing:
                         // stay off until they unlock, replug or move the phone.
-                        val wasShowing = DockState.showingNow()
-                        if (auto && wasShowing) DockState.suppressed = true
-                        DockLog.say("screen: phone screen went off, wasShowing=$wasShowing, closing")
+                        if (auto && started) DockState.suppressed = true
+                        DockLog.say("screen: phone screen went off, wasShowing=$started, closing")
                         DockState.standbyAlive = false
                         finish()
-                    } else {
-                        DockLog.say("screen: ignored a late screen-off notice")
                     }
                 }
             }
@@ -216,6 +242,8 @@ class StandbyActivity : Activity() {
         setIntent(intent)
         readIntent(intent)
         shownAt = SystemClock.uptimeMillis()
+        handler.removeCallbacks(darkCheck)
+        handler.postDelayed(darkCheck, LINGER_MS)
         applyOptions()
         renderAll()
     }
@@ -225,10 +253,17 @@ class StandbyActivity : Activity() {
         bindLayout()
     }
 
+    /** On the display long enough that leaving it is the user's doing, not part of opening. */
+    private fun settled(): Boolean = shownAt != 0L && SystemClock.uptimeMillis() - shownAt > SETTLE_MS
+
     override fun onStart() {
         super.onStart()
+        started = true
         DockState.standbyVisible = true
         if (shownAt == 0L) shownAt = SystemClock.uptimeMillis()
+        handler.removeCallbacks(lingerCheck)
+        handler.removeCallbacks(darkCheck)
+        handler.postDelayed(darkCheck, LINGER_MS)
         handler.removeCallbacks(tick)
         handler.post(tick)
     }
@@ -242,10 +277,16 @@ class StandbyActivity : Activity() {
     }
 
     override fun onStop() {
+        started = false
         DockState.standbyVisible = false
         val screenOn = getSystemService(PowerManager::class.java)?.isInteractive == true
-        DockState.standbyStoppedAt = if (screenOn) 0L else SystemClock.uptimeMillis()
-        val settled = SystemClock.uptimeMillis() - shownAt > 2000
+        val settled = settled()
+        // Only a screen that had really been showing counts as "switched off by the user".
+        DockState.standbyStoppedAt = if (screenOn || !settled) 0L else SystemClock.uptimeMillis()
+        if (!settled && !isFinishing && !isChangingConfigurations) {
+            handler.removeCallbacks(lingerCheck)
+            handler.postDelayed(lingerCheck, LINGER_MS)
+        }
         if (settled && !isFinishing && !isChangingConfigurations) {
             if (!screenOn) {
                 // This screen keeps the display on, so the display going off means the user
@@ -265,6 +306,10 @@ class StandbyActivity : Activity() {
         }
         handler.removeCallbacks(tick)
         handler.removeCallbacks(autoLockRunnable)
+        handler.removeCallbacks(darkCheck)
+        // The battery time limit only runs while this is on the display.
+        handler.removeCallbacks(batteryTimeout)
+        onBatteryTimer = false
         super.onStop()
     }
 
@@ -482,7 +527,7 @@ class StandbyActivity : Activity() {
 
     /** Off the charger, an automatic session ends after the time set in the options. */
     private fun updateBatteryTimer() {
-        val wanted = auto && !DockState.charging
+        val wanted = started && auto && !DockState.charging
         if (wanted == onBatteryTimer) return
         onBatteryTimer = wanted
         handler.removeCallbacks(batteryTimeout)
@@ -968,6 +1013,12 @@ class StandbyActivity : Activity() {
         const val EXTRA_ORIENT = "orient"
         private const val MAX_EVENTS = 3
         private const val AUTO_LOCK_MS = 10_000L
+
+        /** Leaving the display sooner than this after opening is part of the phone waking up. */
+        private const val SETTLE_MS = 2000L
+
+        /** How long a screen hidden while opening may stay hidden before it is closed. */
+        private const val LINGER_MS = 4000L
         private val SHIFTS = arrayOf(
             floatArrayOf(0f, 0f),
             floatArrayOf(3f, 2f),

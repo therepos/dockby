@@ -390,6 +390,19 @@ grep -n -A 25 "FATAL EXCEPTION" "$OUT/logcat.txt" > "$OUT/crashes.txt" || true
 grep -E "ActivityTaskManager: (START|Displayed)|Background activity|ANR in" "$OUT/logcat.txt" | grep -E "dockby|ANR in" > "$OUT/activity_starts.txt" || true
 grep -n "$PKG" "$OUT/logcat.txt" | grep -E " E | W " | tail -120 > "$OUT/app_warnings.txt" || true
 grep -E " Dockby  *: " "$OUT/logcat.txt" | cut -c1-18,32- > "$OUT/dockby_log.txt" || true
+# The screen must not open while the phone is still switching its screen off: the "screen went
+# off" notice that follows would then look like the user switching Dockby off, and it would stay
+# shut until the next unlock. Counts such notices within 3 seconds after an opening, leaving out
+# openings made after waiting in vain for the notice.
+early=$(awk '
+  function secs(s,  a) { sub(/[A-Z]$/, "", s); split(s, a, ":"); return a[1] * 3600 + a[2] * 60 + a[3] }
+  BEGIN { last = -1 }
+  /open: no screen-off notice came/ { excused = 1 }
+  /open: launching/ { last = excused ? -1 : secs($2); excused = 0 }
+  /event: SCREEN_OFF/ { t = secs($2); if (last >= 0 && t >= last && t - last < 3) n++ }
+  END { print n + 0 }
+' "$OUT/dockby_log.txt")
+result "opened_while_screen_switching_off: $early"
 gzip -9 "$OUT/logcat.txt"
 python3 ci/check-results.py "$OUT/results.txt" | tee "$OUT/verdict.txt"
 log "done"
