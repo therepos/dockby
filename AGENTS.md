@@ -105,7 +105,7 @@ Google Play is planned (see Status).
 
 ## Status
 
-- Latest release: `v1.0.25` (clock in the phone's own font; `v1.0.23` added lying flat without a charger; `v1.0.20` was the first with `Google-Play-Dockby.aab`; `v1.0.18` was the first targeting Android 16).
+- Latest release: `v1.0.27` (no opening while the screen switches off, and the other audit fixes: the owner has yet to confirm on his phone that it now opens after every lock; `v1.0.25` put the clock in the phone's own font; `v1.0.23` added lying flat without a charger; `v1.0.20` was the first with `Google-Play-Dockby.aab`; `v1.0.18` was the first targeting Android 16).
 - Lying flat opens without a charger too when both options are on (the owner asked for it).
 - By design, not faults: after the power button switches Dockby off it stays shut until the next unlock; off
   the charger it closes after the chosen minutes and then also waits for an unlock; off the charger it only
