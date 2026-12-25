@@ -199,6 +199,8 @@ open "focus25,nopomo" 2
 adb shell input keyevent KEYCODE_HOME
 
 # 21. Opens by itself: plugged in, sideways, screen off
+# Nothing in front of the proximity sensor: covered, as in a pocket, keeps Dockby shut.
+adb emu sensor set proximity 10 >> "$OUT/steps.txt" 2>&1
 adb shell dumpsys battery unplug
 sleep 2
 adb emu sensor set acceleration 9.8:0:0 >> "$OUT/steps.txt" 2>&1
@@ -250,6 +252,13 @@ result "reopen_after_locking_on_preview: $(focus)"
 adb shell input keyevent KEYCODE_SLEEP
 sleep 6
 result "stays_off_after_power_button: $(focus) $(adb shell dumpsys power | grep -o 'mWakefulness=[A-Za-z]*' | head -1)"
+# A charger that drops out and resumes within moments, as wireless pads do, is not the user
+# plugging in again: Dockby stays off.
+adb shell dumpsys battery unplug
+sleep 3
+adb shell dumpsys battery set ac 1
+sleep 8
+result "stays_off_after_charger_drop_out: $(focus)"
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
 sleep 2
@@ -258,6 +267,20 @@ sleep 1
 adb shell input keyevent KEYCODE_SLEEP
 sleep 8
 result "reopen_after_unlock: $(focus)"
+
+# 21d. Covered, as on a power bank in a pocket or bag: stays shut, and opens once uncovered
+adb shell wm dismiss-keyguard
+sleep 1
+adb shell input keyevent KEYCODE_HOME
+sleep 2
+adb emu sensor set proximity 0 >> "$OUT/steps.txt" 2>&1
+sleep 2
+adb shell input keyevent KEYCODE_SLEEP
+sleep 8
+result "charger_stays_shut_when_covered: $(focus)"
+adb emu sensor set proximity 10 >> "$OUT/steps.txt" 2>&1
+sleep 7
+result "charger_opens_when_uncovered: $(focus)"
 
 # 22. Unplugging closes it
 adb shell dumpsys battery unplug
@@ -363,6 +386,24 @@ sleep 2
 adb shell input keyevent KEYCODE_SLEEP
 sleep 10
 result "flat_battery_needs_flat_option: $(focus)"
+wake
+
+# 30c. During a call the call screen shows over the lock screen, so Dockby must not cover it.
+# For information only, not part of the verdict: how a call plays out is up to the emulator's
+# phone app. The rule itself is unit-tested.
+open "noflat,nobattery" 2
+adb shell input keyevent KEYCODE_HOME
+adb emu sensor set acceleration 9.8:0:0 >> "$OUT/steps.txt" 2>&1
+adb shell dumpsys battery set ac 1
+sleep 3
+adb emu gsm call 5551234 >> "$OUT/steps.txt" 2>&1
+sleep 4
+adb shell input keyevent KEYCODE_SLEEP
+sleep 8
+result "info_during_call: $(focus) $(adb shell dumpsys audio 2>/dev/null | grep -m1 -i 'mode (internal)' | tr -d '\r')"
+shot 30c_during_call
+adb emu gsm cancel 5551234 >> "$OUT/steps.txt" 2>&1
+sleep 3
 wake
 open "noflat,nobattery" 2
 adb shell dumpsys battery reset

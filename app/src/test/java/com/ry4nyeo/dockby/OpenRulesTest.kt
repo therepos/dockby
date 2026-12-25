@@ -35,8 +35,24 @@ class OpenRulesTest {
     fun onAChargerAShortRestIsEnough() {
         assertEquals("still being put down", reason(ready.copy(stillMs = 999)))
         assertNull(OpenRules.blocked(ready.copy(stillMs = 1000)))
-        // Being covered or low on battery does not matter on a charger.
-        assertNull(OpenRules.blocked(ready.copy(covered = true, batteryPercent = 5)))
+        // Low battery does not matter on a charger.
+        assertNull(OpenRules.blocked(ready.copy(batteryPercent = 5)))
+    }
+
+    @Test
+    fun staysShutWhileCoveredEvenOnACharger() {
+        // A phone on a power bank in a pocket or bag counts as charging.
+        val verdict = OpenRules.blocked(ready.copy(covered = true))
+        assertEquals("covered, as in a pocket", verdict?.reason)
+        assertTrue("opens by itself once uncovered", (verdict?.retryMs ?: 0L) > 0L)
+    }
+
+    @Test
+    fun staysShutDuringACall() {
+        val verdict = OpenRules.blocked(ready.copy(screenOn = true, inCall = true))
+        assertEquals("a call is ringing or in progress", verdict?.reason)
+        assertTrue((verdict?.retryMs ?: 0L) > 0L)
+        assertEquals("a call is ringing or in progress", reason(ready.copy(inCall = true)))
     }
 
     @Test

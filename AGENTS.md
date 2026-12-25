@@ -72,6 +72,13 @@ Google Play is planned (see Status).
 - "Switched off with the power button" needs a screen that had been showing for 2 seconds (`settled()`), both
   in `onStop` and on the screen-off broadcast. A screen hidden or dark within moments of opening is closed
   without that mark (`lingerCheck`, `darkCheck`) and tried again.
+- Never open during a call (`AudioManager.getMode`): the call screen shows over the lock screen and would be
+  covered. If Dockby ever stays shut for no reason, check for an app that leaves a call mode set.
+- Covered keeps it shut on a charger too: on a power bank in a pocket or bag the phone counts as charging.
+  The owner's phone reads the proximity sensor correctly off the charger; a phone that reads it wrongly would
+  not open at all, so look there first if another phone never opens.
+- A charger back within 10 seconds of dropping out (wireless pads do this) is not a new plug-in: it does not
+  clear `suppressed` or `dismissed`.
 - Never open on a phone with a PIN, pattern or password before its lock screen is up: phones that lock a few
   seconds after the screen goes off would be woken unlocked, and this screen keeps them on.
 - Never use `onUserLeaveHint`: it fires right after a launch from sleep and closes the screen.
@@ -115,14 +122,6 @@ Google Play is planned (see Status).
 - Known limit: on a charger the phone is kept awake to watch the tilt sensor for 10 minutes after the screen
   goes off. After that, standing it up without touching the screen may not open Dockby until the next lock;
   the same goes for a phone set to lock itself 10 minutes or more after its screen goes off.
-- Found in review, left as they are (none seen on the owner's phone; discuss before changing):
-  - Dockby can open over another app that shows on the lock screen, such as a call put back on the stand on
-    speaker. `AudioManager.getMode` could block it, at the risk of an app leaving that mode set.
-  - A wireless charger that drops out and resumes counts as plugging in again, which undoes "switched off with
-    the power button".
-  - On a power bank in a pocket or bag the phone counts as charging, so being covered does not keep it shut.
-    Using the proximity sensor on a charger too would fix it, but a wrong "covered" reading on the owner's
-    phone would stop the main use.
 - Checked only in the emulator, not yet on the owner's phone: lying flat with the
   rotate button, the pomodoro chime and vibration, work-profile notifications, and Samsung's pages for setup
   steps 4 and 5.

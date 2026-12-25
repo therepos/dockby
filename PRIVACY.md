@@ -17,7 +17,7 @@ Dockby only gets access to the things below after you switch each one on yoursel
 | **Your notifications** (which app sent each one, the sender or title, and the message text) | To show the ones that need you on the charging screen, and to open or clear a notification when you tap or swipe it | Shown on your screen only. Not saved, not shared, not sent anywhere |
 | **Your calendar** (title and start time of upcoming events) | To show your next three events under the clock | Shown on your screen only. Not saved, not shared, not sent anywhere |
 | **The list of apps on your phone** (names and icons) | So you can choose which apps count as "needs attention" | Only the apps you tick are remembered, on your phone |
-| **Charging state, battery level, whether the phone is locked and has a screen lock set, and the tilt and proximity sensors** | To know when the phone is resting on a charger or stand, so the screen can open and close by itself, and to wait until the phone has locked before opening | Used at that moment only. Not saved |
+| **Charging state, battery level, whether the phone is locked and has a screen lock set, whether a call is ringing or in progress (not who is calling), and the tilt and proximity sensors** | To know when the phone is resting on a charger or stand, so the screen can open and close by itself, to wait until the phone has locked before opening, and to stay out of the way of a call | Used at that moment only. Not saved |
 
 ## What Dockby stores
 

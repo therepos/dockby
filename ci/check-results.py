@@ -13,6 +13,7 @@ OPEN = [
     "reopen_second_time",
     "reopen_after_locking_on_preview",
     "reopen_after_unlock",
+    "charger_opens_when_uncovered",
     "auto_open_upright",
     "battery_open_when_still",
     "flat_open_on_charger",
@@ -21,6 +22,8 @@ OPEN = [
 SHUT = [
     "after_home_screen_closed",
     "stays_off_after_power_button",
+    "stays_off_after_charger_drop_out",
+    "charger_stays_shut_when_covered",
     "auto_close_on_unplug",
     "auto_close_when_flat",
     "battery_close_when_picked_up",

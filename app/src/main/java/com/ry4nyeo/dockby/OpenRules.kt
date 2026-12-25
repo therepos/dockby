@@ -20,6 +20,8 @@ data class OpenInputs(
     val stillMs: Long = Long.MAX_VALUE,
     /** The proximity sensor is covered, as in a pocket or a bag. */
     val covered: Boolean = false,
+    /** A call is ringing or in progress (the phone's audio is in a call mode). */
+    val inCall: Boolean = false,
     /** 0 to 100, or -1 when unknown. */
     val batteryPercent: Int = 100,
     val screenOn: Boolean = false,
@@ -61,8 +63,11 @@ object OpenRules {
         i.failedLaunches >= MAX_FAILED_LAUNCHES ->
             Blocked("the screen did not appear after ${i.failedLaunches} tries, waiting for the next lock")
         !i.mayShow -> Blocked("not resting on a charger or stand")
+        // The call screen shows over the lock screen; opening would cover it.
+        i.inCall -> Blocked("a call is ringing or in progress", 3000L)
         !i.charging && i.stillMs < STILL_MS -> Blocked("not still for long enough", 500L)
-        !i.charging && i.covered -> Blocked("covered, as in a pocket", 1000L)
+        // On a charger too: a phone on a power bank in a pocket or bag counts as charging.
+        i.covered -> Blocked("covered, as in a pocket", 1000L)
         !i.charging && i.batteryPercent in 0 until MIN_BATTERY_PERCENT -> Blocked("battery below the limit")
         i.charging && i.stillMs < STILL_CHARGING_MS -> Blocked("still being put down", 500L)
         i.screenOn && !i.locked -> Blocked("phone is unlocked and in use")

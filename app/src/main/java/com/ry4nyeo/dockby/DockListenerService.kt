@@ -11,6 +11,7 @@ import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
+import android.media.AudioManager
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Handler
@@ -54,6 +55,9 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
     /** Until when the phone is being kept awake to watch for the right moment to open. */
     private var awakeUntil = 0L
     private var screenWatch = ScreenOffWatch(false)
+
+    /** When the charger was last disconnected, or 0 if it has not been since this started. */
+    private var unpluggedAt = 0L
     private var wakeLock: PowerManager.WakeLock? = null
     private var proximityNear = false
     private val last = FloatArray(3)
@@ -66,8 +70,16 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
             when (intent.action) {
                 Intent.ACTION_POWER_CONNECTED -> {
                     DockState.charging = true
-                    DockState.dismissed = false
-                    DockState.suppressed = false
+                    // Plugging in starts afresh. A charger that drops out and resumes within
+                    // moments, as wireless pads do, is not the user plugging in again: a screen
+                    // switched off with the power button stays off.
+                    val gap = SystemClock.elapsedRealtime() - unpluggedAt
+                    if (unpluggedAt != 0L && gap < DROP_OUT_MS) {
+                        DockLog.say("event: charging resumed after a short drop-out")
+                    } else {
+                        DockState.dismissed = false
+                        DockState.suppressed = false
+                    }
                     sessionRef = null
                     launchTries = 0
                     holdAwake(CHARGE_WINDOW_MS)
@@ -77,6 +89,7 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
                 }
                 Intent.ACTION_POWER_DISCONNECTED -> {
                     DockState.charging = false
+                    unpluggedAt = SystemClock.elapsedRealtime()
                     handler.removeCallbacks(evaluateRunnable)
                     if (Prefs.openOnBattery(this@DockListenerService) && DockState.standbyVisible) {
                         // The screen stays open on battery; watch for the phone being picked up.
@@ -469,6 +482,19 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
         handler.postDelayed(evaluateRunnable, delayMs)
     }
 
+    /** A call is ringing or in progress, on the phone or in an app such as a messenger. */
+    private fun callActive(): Boolean = try {
+        when (getSystemService(AudioManager::class.java)?.mode) {
+            AudioManager.MODE_RINGTONE,
+            AudioManager.MODE_IN_CALL,
+            AudioManager.MODE_IN_COMMUNICATION,
+            AudioManager.MODE_CALL_SCREENING -> true
+            else -> false
+        }
+    } catch (_: Exception) {
+        false
+    }
+
     private fun batteryPercent(): Int {
         val sticky = registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED)) ?: return -1
         val level = sticky.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
@@ -504,6 +530,7 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
                 charging = charging,
                 stillMs = stillNow(now),
                 covered = proximityNear,
+                inCall = callActive(),
                 batteryPercent = if (charging) 100 else batteryPercent(),
                 screenOn = screenOn,
                 locked = locked,
@@ -570,6 +597,9 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
 
         /** How long the phone is kept awake after an attempt, to see that the screen came up. */
         private const val LAUNCH_HOLD_MS = 6000L
+
+        /** A charger back within this time of dropping out does not count as plugging in again. */
+        private const val DROP_OUT_MS = 10_000L
 
         /** Change in the tilt reading that counts as the phone being picked up. */
         private const val PICKED_UP_DISTANCE = 3.5f
