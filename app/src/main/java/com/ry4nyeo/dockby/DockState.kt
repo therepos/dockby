@@ -43,21 +43,6 @@ object DockState {
     @Volatile var standbyAlive = false
     @Volatile var standbyVisible = false
 
-    /**
-     * Uptime at which the charging screen left the display because the phone's screen
-     * went off, or 0 if it left for any other reason.
-     */
-    @Volatile var standbyStoppedAt = 0L
-
-    /**
-     * True while the charging screen is on the display, or was until the phone's screen
-     * went off a moment ago. Used to tell "the user switched Dockby off with the power
-     * button" from an ordinary lock.
-     */
-    fun showingNow(): Boolean =
-        standbyVisible ||
-            (standbyStoppedAt != 0L && android.os.SystemClock.uptimeMillis() - standbyStoppedAt < 3000)
-
     /** Set by the listener service; asks it to rebuild the list (for example after options change). */
     @Volatile var requestRefresh: Runnable? = null
 

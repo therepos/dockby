@@ -11,6 +11,7 @@ OPEN = [
     "auto_open_landscape",
     "reopen_after_settings_change",
     "reopen_second_time",
+    "reopen_after_locking_on_preview",
     "reopen_after_unlock",
     "auto_open_upright",
     "battery_open_when_still",

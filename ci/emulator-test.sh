@@ -235,6 +235,17 @@ adb shell input keyevent KEYCODE_SLEEP
 sleep 8
 result "reopen_second_time: $(focus)"
 
+# 21b2. Leaving Dockby, then locking the phone while the preview from the setup screen shows:
+# "closed by the user" must end at that lock, so Dockby opens.
+adb shell wm dismiss-keyguard
+sleep 1
+adb shell input keyevent KEYCODE_HOME
+sleep 2
+open "digital,nopomo,standby" 4
+adb shell input keyevent KEYCODE_SLEEP
+sleep 8
+result "reopen_after_locking_on_preview: $(focus)"
+
 # 21c. Pressing the power button while it shows keeps the screen off, and unlocking re-arms it
 adb shell input keyevent KEYCODE_SLEEP
 sleep 6

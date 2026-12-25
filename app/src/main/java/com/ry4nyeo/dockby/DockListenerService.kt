@@ -93,10 +93,12 @@ class DockListenerService : NotificationListenerService(), SensorEventListener {
                 Intent.ACTION_SCREEN_OFF -> {
                     screenWatch.onNotice(true)
                     launchTries = 0
-                    // Locking the phone starts afresh, unless the charging screen itself was just
-                    // switched off (it then stays off until the phone is unlocked or moved).
-                    if (!DockState.showingNow()) DockState.dismissed = false
                     val screenOn = getSystemService(PowerManager::class.java)?.isInteractive == true
+                    // Locking the phone starts afresh: "closed by the user" only lasts until the
+                    // next lock. (A charging screen switched off with the power button stays off
+                    // through "suppressed", which a lock does not clear.) Not for a notice that
+                    // arrives after the screen is back on.
+                    if (!screenOn) DockState.dismissed = false
                     if (screenOn && DockState.standbyVisible) {
                         // The notice is from before the charging screen opened and woke the phone:
                         // there is nothing to watch for.

@@ -242,8 +242,8 @@ class StandbyActivity : Activity() {
         setIntent(intent)
         readIntent(intent)
         shownAt = SystemClock.uptimeMillis()
-        handler.removeCallbacks(darkCheck)
-        handler.postDelayed(darkCheck, LINGER_MS)
+        // darkCheck is not started again here: a screen that stayed dark is closed on time, so
+        // that the listener's next try opens a fresh one.
         applyOptions()
         renderAll()
     }
@@ -281,8 +281,6 @@ class StandbyActivity : Activity() {
         DockState.standbyVisible = false
         val screenOn = getSystemService(PowerManager::class.java)?.isInteractive == true
         val settled = settled()
-        // Only a screen that had really been showing counts as "switched off by the user".
-        DockState.standbyStoppedAt = if (screenOn || !settled) 0L else SystemClock.uptimeMillis()
         if (!settled && !isFinishing && !isChangingConfigurations) {
             handler.removeCallbacks(lingerCheck)
             handler.postDelayed(lingerCheck, LINGER_MS)
