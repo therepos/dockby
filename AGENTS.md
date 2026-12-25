@@ -119,8 +119,12 @@ Google Play is planned (see Status).
   top the hands nearly vanish at times like 9:15.
 - Google Play: publishing free as threeminuteslab (registered with ACRA) through a US$25 organisation account,
   which needs a D-U-N-S number and avoids the 12-tester rule. The app side is ready (`store/`). Waiting on the
-  owner: the D-U-N-S number, the Play Console account, and moving `com.ry4nyeo.dockby` out of the
-  limited-distribution account. Still to do when he reaches them: Play App Signing with the existing Dockby key
+  owner: the D-U-N-S number and the Play Console account. When the account exists and he says "build", rename
+  the package to `com.threeminuteslab.dockby` (recommended and explained to him: the name is permanent on Play,
+  matches the business, and a new name needs no transfer out of the limited-distribution account; he then
+  uninstalls the old app once). Do not rename earlier: until a Google developer account holds the new name his
+  phone will not install it. The rename touches `applicationId`, `namespace` and the source folders, `PKG` in
+  `ci/emulator-test.sh`, the listener component name there, and the docs. Still to do when he reaches them: Play App Signing with the existing Dockby key
   (a one-off workflow runs Google's PEPK tool on the keystore with the encryption key file Play Console gives, so
   the Play copy and the GitHub APK update each other; never let Google generate the key), and a contact email in
   `PRIVACY.md` before review. Tips or donations inside the app must go through Play billing; a link outside the

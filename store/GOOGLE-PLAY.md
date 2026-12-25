@@ -16,11 +16,15 @@ Google's forms, and the pictures in [`images/`](images).
    *Organisation*, pay US$25 once, and enter the D-U-N-S number.
    Google shows the business's legal name, address, developer email and phone number on the store
    page, so use a business email and phone you are happy to show publicly.
-3. **Move the app's name into the new account.** `com.ry4nyeo.dockby` is registered in your
-   limited-distribution Android Developer Console account (the one your phone is authorised in).
-   Google says changing plans means a new account and transferring the package name to it; Google
-   Play will refuse the app until the name is in the new account. (I could not check the exact
-   buttons; Google's support in that console can help.)
+3. **Tell Claude the account is open and say "build".** Claude then gives the app its new name,
+   `com.threeminuteslab.dockby`, and publishes a new release. A name can never change once the app is
+   on Google Play, this one matches the business, and a new name goes straight into the new account:
+   nothing has to be moved out of your limited-distribution account, where the old name
+   `com.ry4nyeo.dockby` can stay. Your phone will see it as a different app, so uninstall the old
+   Dockby once, install the new one and redo the setup.
+   (If you would rather keep the old name: Google says changing plans means a new account and
+   transferring the package name to it, and Google Play refuses the app until that is done. I could
+   not check the exact buttons.)
 4. **Create the app** in Play Console: *Create app*, name `Dockby`, language English (United
    States), *App*, *Free*, tick the two declarations.
 5. **Stop at "App signing" and tell Claude.** The first time you upload, Google asks which key signs
@@ -29,7 +33,7 @@ Google's forms, and the pictures in [`images/`](images).
    Claude, who will set up a one-off build step that makes the file Google asks for. This keeps the
    GitHub APK and the Google Play copy able to update each other.
 6. **Try it on your phone first:** *Test and release > Internal testing*, create a release and
-   upload `Google-Play-Dockby.aab` from the latest GitHub release. Add yourself as a tester and
+   upload `Google-Play-Dockby.aab` from the latest GitHub release (the one made in step 3 or later). Add yourself as a tester and
    install it from Google Play.
 7. **Fill in the store listing and app content** with the text and answers below.
 8. **Before sending for review, give Claude the contact email** to add to the privacy policy.

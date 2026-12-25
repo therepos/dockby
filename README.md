@@ -1,6 +1,6 @@
 # Dockby
 
-A landscape charging screen for Android: a large clock on the left and the messages and emails that need attention stacked on the right. It opens by itself when the phone is charging, in landscape and locked.
+A charging screen for Android: a large clock, your next calendar events and the messages and emails that need attention. It opens by itself when the phone is locked and resting on a charger or stand, sideways or upright, and optionally lying flat or without a charger.
 
 ## Install
 
@@ -15,6 +15,10 @@ If the notification access switch is greyed out, go to Settings > Apps > Dockby,
 Every push to `main` builds the app with GitHub Actions, runs the unit tests and lint, and walks through every screen in an emulator. The results, screenshots and the APK go to the `build-output` branch.
 
 If the repo secrets `KEYSTORE_BASE64` and `KEYSTORE_PASSWORD` exist, the APK is signed in the workflow and published as a GitHub release named after the version (1.0.<run number>), together with the app bundle for Google Play, signed with the same key. Without them the APK is unsigned and must be signed with the Dockby key before installing.
+
+## Google Play
+
+The steps for publishing on Google Play, the store text, the answers to Google's forms and the store pictures are in [store/GOOGLE-PLAY.md](store/GOOGLE-PLAY.md).
 
 ## Privacy
 
