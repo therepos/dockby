@@ -1,0 +1,19 @@
+[95,10][653,136] OPEN NOTIFICATION ACCESS
+[95,252][985,309] 2. Appear on top
+[95,320][985,414] Lets Dockby open by itself when the phone is charging, standing and locked.
+[95,435][985,486] Done
+[95,507][545,633] OPEN APPEAR ON TOP
+[95,749][985,806] 3. Calendar (optional)
+[95,817][985,868] Shows your next three events under the clock.
+[95,889][985,940] Done
+[95,961][476,1087] ALLOW CALENDAR
+[95,1203][985,1260] 4. Battery (optional)
+[95,1271][985,1408] Stops the phone from putting Dockby to sleep in the background. On the page that opens, tap Battery and choose Unrestricted.
+[95,1429][985,1480] Not done yet
+[95,1501][630,1627] OPEN DOCKBY IN SETTINGS
+[95,1743][985,1800] 5. Timer on time (optional)
+[95,1811][985,1948] Lets the pomodoro timer ring exactly on time even when Dockby is closed and the phone is asleep. Without it that alert can come a few minutes late.
+[95,1969][985,2020] Not done yet
+[95,2041][731,2167] ALLOW ALARMS AND REMINDERS
+[53,2283][1027,2329] WHEN IT OPENS
+[53,2329][1027,2400] Open automatically when charging on a stand

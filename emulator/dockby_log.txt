@@ -1,0 +1,129 @@
+12-25 07:31:11.511I Dockby  : TEST notice_shown
+12-25 07:31:20.210I Dockby  : TEST notice_decline_stays_in_app
+12-25 07:31:30.775I Dockby  : TEST notice_agree_opens_setting
+12-25 07:31:38.358I Dockby  : open: not now, phone is unlocked and in use
+12-25 07:32:04.400I Dockby  : TEST battery_button_opens_settings
+12-25 07:32:23.573I Dockby  : TEST alarm_button_opens_settings
+12-25 07:32:55.761I Dockby  : TEST privacy_link_present
+12-25 07:35:43.950I Dockby  : TEST swipe_clear
+12-25 07:37:13.901I Dockby  : screen: left while the phone is in use, closing
+12-25 07:37:13.917I Dockby  : open: not now, closed by the user until the next lock
+12-25 07:38:21.783I Dockby  : TEST pomodoro_background_notification
+12-25 07:38:24.537I Dockby  : event: ACTION_POWER_DISCONNECTED
+12-25 07:38:28.932I Dockby  : event: ACTION_POWER_CONNECTED
+12-25 07:38:28.932I Dockby  : event: charging resumed after a short drop-out
+12-25 07:38:33.254I Dockby  : event: SCREEN_OFF
+12-25 07:38:33.395I Dockby  : open: launching (charging=true, orientation=1)
+12-25 07:38:33.661I Dockby  : event: SCREEN_ON
+12-25 07:38:36.615I Dockby  : open: not now, already showing
+12-25 07:38:40.626I Dockby  : TEST auto_open_landscape
+12-25 07:38:47.166I Dockby  : screen: left while the phone is in use, closing
+12-25 07:38:47.194I Dockby  : open: not now, closed by the user until the next lock
+12-25 07:38:48.093I Dockby  : TEST after_home_screen_closed
+12-25 07:38:52.466I Dockby  : event: SCREEN_OFF
+12-25 07:38:52.792I Dockby  : open: launching (charging=true, orientation=1)
+12-25 07:38:52.920I Dockby  : event: SCREEN_ON
+12-25 07:38:56.005I Dockby  : open: not now, already showing
+12-25 07:39:00.102I Dockby  : TEST reopen_after_settings_change
+12-25 07:39:06.684I Dockby  : screen: left while the phone is in use, closing
+12-25 07:39:06.686I Dockby  : open: not now, closed by the user until the next lock
+12-25 07:39:13.454I Dockby  : event: SCREEN_OFF
+12-25 07:39:14.393I Dockby  : open: launching (charging=true, orientation=1)
+12-25 07:39:14.597I Dockby  : event: SCREEN_ON
+12-25 07:39:17.627I Dockby  : open: not now, already showing
+12-25 07:39:20.508I Dockby  : TEST reopen_second_time
+12-25 07:39:22.571I Dockby  : screen: left while the phone is in use, closing
+12-25 07:39:22.656I Dockby  : open: not now, closed by the user until the next lock
+12-25 07:39:29.276I Dockby  : screen: switched off with the power button, closing
+12-25 07:39:29.357I Dockby  : event: SCREEN_OFF
+12-25 07:39:30.525I Dockby  : open: launching (charging=true, orientation=1)
+12-25 07:39:30.669I Dockby  : event: SCREEN_ON
+12-25 07:39:33.753I Dockby  : open: not now, already showing
+12-25 07:39:36.935I Dockby  : TEST reopen_after_locking_on_preview
+12-25 07:39:37.301I Dockby  : screen: switched off with the power button, closing
+12-25 07:39:37.325I Dockby  : open: not now, switched off with the power button until the next unlock
+12-25 07:39:37.370I Dockby  : event: SCREEN_OFF
+12-25 07:39:43.048I Dockby  : TEST stays_off_after_power_button
+12-25 07:39:43.563I Dockby  : event: ACTION_POWER_DISCONNECTED
+12-25 07:39:46.586I Dockby  : event: ACTION_POWER_CONNECTED
+12-25 07:39:46.586I Dockby  : event: charging resumed after a short drop-out
+12-25 07:39:54.132I Dockby  : TEST stays_off_after_charger_drop_out
+12-25 07:39:54.215I Dockby  : open: not now, phone is unlocked and in use
+12-25 07:39:54.277I Dockby  : event: SCREEN_ON
+12-25 07:39:58.347I Dockby  : event: SCREEN_OFF
+12-25 07:39:58.459I Dockby  : open: launching (charging=true, orientation=1)
+12-25 07:39:58.772I Dockby  : event: SCREEN_ON
+12-25 07:40:01.693I Dockby  : open: not now, already showing
+12-25 07:40:05.687I Dockby  : TEST reopen_after_unlock
+12-25 07:40:07.926I Dockby  : screen: left while the phone is in use, closing
+12-25 07:40:07.995I Dockby  : open: not now, closed by the user until the next lock
+12-25 07:40:11.187I Dockby  : event: SCREEN_OFF
+12-25 07:40:12.039I Dockby  : open: not now, covered, as in a pocket
+12-25 07:40:18.810I Dockby  : TEST charger_stays_shut_when_covered
+12-25 07:40:19.780I Dockby  : open: launching (charging=true, orientation=1)
+12-25 07:40:19.823I Dockby  : open: not now, just launched
+12-25 07:40:20.007I Dockby  : event: SCREEN_ON
+12-25 07:40:22.981I Dockby  : open: not now, already showing
+12-25 07:40:25.847I Dockby  : TEST charger_opens_when_uncovered
+12-25 07:40:25.859I Dockby  : event: ACTION_POWER_DISCONNECTED
+12-25 07:40:25.867I Dockby  : screen: no longer resting on a charger or stand (charging=false, orientation=0), closing
+12-25 07:40:29.896I Dockby  : TEST auto_close_on_unplug
+12-25 07:40:34.491I Dockby  : event: ACTION_POWER_CONNECTED
+12-25 07:40:34.492I Dockby  : event: charging resumed after a short drop-out
+12-25 07:40:35.632I Dockby  : open: not now, phone is unlocked and in use
+12-25 07:40:38.677I Dockby  : event: SCREEN_OFF
+12-25 07:40:38.832I Dockby  : open: launching (charging=true, orientation=2)
+12-25 07:40:39.008I Dockby  : event: SCREEN_ON
+12-25 07:40:42.062I Dockby  : open: not now, already showing
+12-25 07:40:46.134I Dockby  : TEST auto_open_upright
+12-25 07:40:51.365I Dockby  : screen: no longer resting on a charger or stand (charging=true, orientation=3), closing
+12-25 07:40:56.512I Dockby  : TEST auto_close_when_flat
+12-25 07:41:01.404I Dockby  : event: ACTION_POWER_DISCONNECTED
+12-25 07:41:04.883I Dockby  : event: SCREEN_OFF
+12-25 07:41:06.549I Dockby  : open: not now, not still for long enough
+12-25 07:41:08.048I Dockby  : open: launching (charging=false, orientation=1)
+12-25 07:41:08.304I Dockby  : event: SCREEN_ON
+12-25 07:41:11.271I Dockby  : open: not now, already showing
+12-25 07:41:14.516I Dockby  : TEST battery_open_when_still
+12-25 07:41:19.360I Dockby  : screen: phone picked up, closing
+12-25 07:41:20.428I Dockby  : open: not now, closed by the user until the next lock
+12-25 07:41:22.874I Dockby  : TEST battery_close_when_picked_up
+12-25 07:41:28.362I Dockby  : event: SCREEN_OFF
+12-25 07:41:30.172I Dockby  : open: not now, not still for long enough
+12-25 07:41:31.671I Dockby  : open: not now, battery below the limit
+12-25 07:41:38.026I Dockby  : TEST battery_stays_shut_below_20
+12-25 07:41:38.355I Dockby  : event: SCREEN_ON
+12-25 07:41:46.064I Dockby  : event: SCREEN_OFF
+12-25 07:41:55.670I Dockby  : TEST battery_option_off_stays_shut
+12-25 07:41:55.850I Dockby  : event: SCREEN_ON
+12-25 07:42:01.191I Dockby  : event: ACTION_POWER_CONNECTED
+12-25 07:42:02.359I Dockby  : open: not now, phone is unlocked and in use
+12-25 07:42:05.455I Dockby  : open: not now, the screen is still switching off
+12-25 07:42:05.569I Dockby  : event: SCREEN_OFF
+12-25 07:42:06.457I Dockby  : open: launching (charging=true, orientation=3)
+12-25 07:42:06.631I Dockby  : event: SCREEN_ON
+12-25 07:42:09.689I Dockby  : open: not now, already showing
+12-25 07:42:13.192I Dockby  : TEST flat_open_on_charger
+12-25 07:42:30.081I Dockby  : screen: left while the phone is in use, closing
+12-25 07:42:30.084I Dockby  : open: not now, closed by the user until the next lock
+12-25 07:42:33.147I Dockby  : event: ACTION_POWER_DISCONNECTED
+12-25 07:42:36.476I Dockby  : event: SCREEN_OFF
+12-25 07:42:38.332I Dockby  : open: not now, not still for long enough
+12-25 07:42:39.832I Dockby  : open: launching (charging=false, orientation=3)
+12-25 07:42:39.991I Dockby  : event: SCREEN_ON
+12-25 07:42:43.055I Dockby  : open: not now, already showing
+12-25 07:42:46.168I Dockby  : TEST flat_battery_open_when_still
+12-25 07:42:52.400I Dockby  : screen: left while the phone is in use, closing
+12-25 07:42:52.428I Dockby  : open: not now, closed by the user until the next lock
+12-25 07:42:57.595I Dockby  : event: SCREEN_OFF
+12-25 07:43:07.242I Dockby  : TEST flat_battery_needs_flat_option
+12-25 07:43:07.640I Dockby  : event: SCREEN_ON
+12-25 07:43:12.339I Dockby  : event: ACTION_POWER_CONNECTED
+12-25 07:43:13.438I Dockby  : open: not now, phone is unlocked and in use
+12-25 07:43:16.513I Dockby  : open: not now, a call is ringing or in progress
+12-25 07:43:19.814I Dockby  : event: SCREEN_OFF
+12-25 07:43:21.205I Dockby  : event: SCREEN_ON
+12-25 07:43:27.490I Dockby  : TEST info_during_call
+12-25 07:43:32.092I Dockby  : open: not now, phone is unlocked and in use
+12-25 07:43:39.660I Dockby  : TEST cutout_kept_clear
+12-25 07:43:39.689I Dockby  : TEST screens_rendered

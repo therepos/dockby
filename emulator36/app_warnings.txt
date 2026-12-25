@@ -1,0 +1,120 @@
+73122:12-25 07:50:58.054   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=47
+73124:12-25 07:50:59.053   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=48
+73128:12-25 07:51:00.053   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=49
+73130:12-25 07:51:00.069   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=50
+73148:12-25 07:51:01.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=51
+73150:12-25 07:51:02.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=52
+73152:12-25 07:51:03.053   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=53
+73170:12-25 07:51:04.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=54
+73172:12-25 07:51:05.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=55
+73177:12-25 07:51:06.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=56
+73195:12-25 07:51:07.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=57
+73197:12-25 07:51:08.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=58
+73199:12-25 07:51:09.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=59
+73218:12-25 07:51:10.054   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=60
+73220:12-25 07:51:11.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=61
+73223:12-25 07:51:12.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=62
+73593:12-25 07:51:13.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=63
+73693:12-25 07:51:14.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=64
+73695:12-25 07:51:15.055   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=65
+73713:12-25 07:51:16.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=66
+73715:12-25 07:51:17.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=67
+73724:12-25 07:51:18.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=68
+73743:12-25 07:51:19.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=69
+73746:12-25 07:51:20.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=70
+73748:12-25 07:51:21.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=71
+73767:12-25 07:51:22.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=72
+73773:12-25 07:51:23.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=73
+73776:12-25 07:51:24.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=74
+73794:12-25 07:51:25.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=75
+73796:12-25 07:51:26.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=76
+73798:12-25 07:51:27.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=77
+73817:12-25 07:51:28.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=78
+73820:12-25 07:51:29.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=79
+73823:12-25 07:51:30.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=80
+73852:12-25 07:51:31.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=81
+73875:12-25 07:51:32.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=82
+73877:12-25 07:51:33.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=83
+73895:12-25 07:51:34.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=84
+73897:12-25 07:51:35.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=85
+73899:12-25 07:51:36.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=86
+73917:12-25 07:51:37.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=87
+73922:12-25 07:51:38.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=88
+73938:12-25 07:51:38.770   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=89
+73940:12-25 07:51:38.802   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=90
+73942:12-25 07:51:38.840   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=91
+73944:12-25 07:51:38.858   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=92
+74019:12-25 07:51:38.921   596  1316 E AppOps  : attributionTag  not declared in manifest of com.ry4nyeo.dockby
+74020:12-25 07:51:38.922   596  2091 E AppOps  : attributionTag  not declared in manifest of com.ry4nyeo.dockby
+74029:12-25 07:51:39.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=93
+74050:12-25 07:51:40.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=94
+74053:12-25 07:51:40.256   596  1316 E AppOps  : attributionTag  not declared in manifest of com.ry4nyeo.dockby
+74054:12-25 07:51:40.256   596  1316 E AppOps  : attributionTag  not declared in manifest of com.ry4nyeo.dockby
+74056:12-25 07:51:41.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=95
+74059:12-25 07:51:42.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=96
+74083:12-25 07:51:43.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=97
+74093:12-25 07:51:44.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=98
+74095:12-25 07:51:45.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=99
+74117:12-25 07:51:46.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=100
+74119:12-25 07:51:47.052   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=101
+74121:12-25 07:51:48.053   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=102
+74139:12-25 07:51:49.053   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=103
+74143:12-25 07:51:50.054   538   538 E SurfaceFlinger: Out of order buffers detected for RequestedLayerState{com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity#276 parentId=271} producedId=18 frameNumber=105 -> producedId=18 frameNumber=104
+74923:12-25 07:51:57.080   596   765 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 247690065)
+75261:12-25 07:51:57.417   596  2089 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+75355:12-25 07:51:57.662   596  2088 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+75357:12-25 07:51:57.666  4217  4217 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@47cd90e
+76086:12-25 07:52:57.442   596  1316 E AppOps  : attributionTag  not declared in manifest of com.ry4nyeo.dockby
+76123:12-25 07:52:58.786   596  2088 E AppOps  : attributionTag  not declared in manifest of com.ry4nyeo.dockby
+76308:12-25 07:53:05.566   596   765 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 176659262)
+76405:12-25 07:53:05.988   596  1880 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+77655:12-25 07:53:17.202   596  1940 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+77910:12-25 07:53:17.534   596  2088 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+79460:12-25 07:53:30.567  4217  4217 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@ae30377
+79573:12-25 07:53:31.796   596   765 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 45451139)
+79953:12-25 07:53:32.321   596  2088 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+80566:12-25 07:53:36.095   596  2116 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+81959:12-25 07:53:49.481  4217  4217 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@fae0a26
+82082:12-25 07:53:50.833   596   765 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 62486537)
+82465:12-25 07:53:51.430   596  2089 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+83514:12-25 07:53:56.967   596   826 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+83738:12-25 07:53:57.237   596  1016 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+84459:12-25 07:54:04.979  4217  4217 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@2642811
+85099:12-25 07:54:07.443   596   759 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+85295:12-25 07:54:11.658  4217  4217 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@8583ae7
+85589:12-25 07:54:12.009   596  2049 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+85931:12-25 07:54:19.690  4217  4217 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@ce77d7f
+86701:12-25 07:54:36.764   596  2091 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+87784:12-25 07:54:40.294   596  2089 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+87955:12-25 07:54:40.538   596  1016 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+88575:12-25 07:54:49.214   596  1725 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+88657:12-25 07:54:49.347  4217  4217 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@9a820ce
+89440:12-25 07:55:02.042   596   647 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+90171:12-25 07:55:08.627  4217  4217 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@d9ad620
+91467:12-25 07:55:21.133   596  2089 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+92588:12-25 07:55:33.856  4217  4217 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@17f0521
+92723:12-25 07:55:40.698   596   765 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 118834269)
+92843:12-25 07:55:41.063   596  2089 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+93763:12-25 07:55:50.050   596  2089 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+93987:12-25 07:55:50.335   596  2088 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+95560:12-25 07:56:01.840  4217  4217 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@cd39d88
+102835:12-25 07:56:22.160   596   765 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 181730178)
+103200:12-25 07:56:22.819   596  2061 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+103882:12-25 07:56:25.028   596  1064 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+104797:12-25 07:56:38.849   596   765 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 248523777)
+105110:12-25 07:56:39.433   596  2117 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+105581:12-25 07:56:41.655   596  1389 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+106537:12-25 07:56:47.176   596   759 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+108042:12-25 07:57:00.297   596   826 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+109356:12-25 07:57:09.996   596  2061 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+109509:12-25 07:57:10.334  4217  4217 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@fd1f34d
+109551:12-25 07:57:10.806   596   765 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 104992950)
+109756:12-25 07:57:11.358   596  2061 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+110557:12-25 07:57:20.149   596  2117 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+111746:12-25 07:57:32.222  4217  4217 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@75db9e9
+111775:12-25 07:57:32.917   596   765 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 93117661)
+111891:12-25 07:57:33.373   596  2061 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+112703:12-25 07:57:49.576   596   765 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 99691591)
+112825:12-25 07:57:50.043   596   648 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0
+118585:12-25 07:58:16.635   596   765 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 42804978)
+118993:12-25 07:58:17.403   596  1090 W PackageConfigPersister: App-specific configuration not found for packageName: com.ry4nyeo.dockby and userId: 0

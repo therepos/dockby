@@ -1,0 +1,120 @@
+34958:12-25 07:35:27.525   522  1633 W InputManager-JNI: Input channel object '4afc2dc com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity (client)' was disposed without first being removed with the input manager!
+34959:12-25 07:35:27.527   522   548 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 52203705)
+34997:12-25 07:35:27.876  5343  5343 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.ry4nyeo.dockby>
+34998:12-25 07:35:27.894   522  1663 W InputManager-JNI: Input channel object '3817ee2 Splash Screen com.ry4nyeo.dockby (client)' was disposed without first being removed with the input manager!
+35498:12-25 07:35:38.993  5343  5343 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.ry4nyeo.dockby>
+35517:12-25 07:35:39.097  5343  5343 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.ry4nyeo.dockby>
+35905:12-25 07:35:48.390   522  1663 W InputManager-JNI: Input channel object '4466e06 com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity (client)' was disposed without first being removed with the input manager!
+35910:12-25 07:35:48.409   522   548 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 52932804)
+36108:12-25 07:35:49.168   522   821 W InputManager-JNI: Input channel object '41cce56 Splash Screen com.ry4nyeo.dockby (client)' was disposed without first being removed with the input manager!
+36112:12-25 07:35:49.313   522   542 W ActivityTaskManager: Activity pause timeout for ActivityRecord{5e3bdfb u0 com.ry4nyeo.dockby/.MainActivity t8}
+36478:12-25 07:36:00.295  5343  5343 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.ry4nyeo.dockby>
+38832:12-25 07:37:13.122   522  1843 W InputManager-JNI: Input channel object 'eb99142 com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity (client)' was disposed without first being removed with the input manager!
+38833:12-25 07:37:13.124   522   548 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 16551448)
+39044:12-25 07:37:13.760   522  2226 W InputManager-JNI: Input channel object 'eea6d39 Splash Screen com.ry4nyeo.dockby (client)' was disposed without first being removed with the input manager!
+39052:12-25 07:37:13.920  5343  5343 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@8a3b5c8
+39054:12-25 07:37:13.926   522  2226 W InputManager-JNI: Input channel object '4451f38 com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity (client)' was disposed without first being removed with the input manager!
+39056:12-25 07:37:13.945   522  2461 W InputManager-JNI: Input channel object 'Letterbox_fullWindow_ActivityRecord{be0f9d7 u0 com.ry4nyeo.dockby/.StandbyActivity t9} (client)' was disposed without first being removed with the input manager!
+39506:12-25 07:38:21.832   522   536 W InputManager-JNI: Input channel object '4becfdb com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity (client)' was disposed without first being removed with the input manager!
+39510:12-25 07:38:21.853   522   548 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 42359683)
+39565:12-25 07:38:22.235   522   539 W ziparchive: Unable to open '/data/app/~~vDUZqMPxWtrNrjA8g1C7Dg==/com.ry4nyeo.dockby-48iFO-G6dm7mGn6-Ium8Vg==/base.dm': No such file or directory
+39580:12-25 07:38:22.339   522  2295 W InputManager-JNI: Input channel object 'c0f759d Splash Screen com.ry4nyeo.dockby (client)' was disposed without first being removed with the input manager!
+40637:12-25 07:38:33.397   522   536 W ActivityTaskManager: Background activity start for com.ry4nyeo.dockby allowed because SYSTEM_ALERT_WINDOW permission is granted.
+42644:12-25 07:38:33.835   522   539 W ziparchive: Unable to open '/data/app/~~vDUZqMPxWtrNrjA8g1C7Dg==/com.ry4nyeo.dockby-48iFO-G6dm7mGn6-Ium8Vg==/base.dm': No such file or directory
+43447:12-25 07:38:47.195  5343  5343 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@7c67e05
+43451:12-25 07:38:47.206   522  1843 W InputManager-JNI: Input channel object 'ff9f0bd com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity (client)' was disposed without first being removed with the input manager!
+43452:12-25 07:38:47.209   522   912 W InputManager-JNI: Input channel object 'Letterbox_fullWindow_ActivityRecord{16cb7b4 u0 com.ry4nyeo.dockby/.StandbyActivity t10} (client)' was disposed without first being removed with the input manager!
+43473:12-25 07:38:48.143   522  2119 W InputManager-JNI: Input channel object '4f6b7d1 com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity (client)' was disposed without first being removed with the input manager!
+43475:12-25 07:38:48.160   522   548 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 161205126)
+43702:12-25 07:38:48.822   522   539 W ziparchive: Unable to open '/data/app/~~vDUZqMPxWtrNrjA8g1C7Dg==/com.ry4nyeo.dockby-48iFO-G6dm7mGn6-Ium8Vg==/base.dm': No such file or directory
+43720:12-25 07:38:49.009   522   904 W InputManager-JNI: Input channel object '7c8bb74 Splash Screen com.ry4nyeo.dockby (client)' was disposed without first being removed with the input manager!
+43926:12-25 07:38:52.793   522  2119 W ActivityTaskManager: Background activity start for com.ry4nyeo.dockby allowed because SYSTEM_ALERT_WINDOW permission is granted.
+44157:12-25 07:38:52.994   522   539 W ziparchive: Unable to open '/data/app/~~vDUZqMPxWtrNrjA8g1C7Dg==/com.ry4nyeo.dockby-48iFO-G6dm7mGn6-Ium8Vg==/base.dm': No such file or directory
+44823:12-25 07:39:06.687  5343  5343 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@84129e8
+44825:12-25 07:39:06.760   522   904 W InputManager-JNI: Input channel object '637de89 com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity (client)' was disposed without first being removed with the input manager!
+44826:12-25 07:39:06.766   522   904 W InputManager-JNI: Input channel object 'Letterbox_fullWindow_ActivityRecord{687fcf4 u0 com.ry4nyeo.dockby/.StandbyActivity t11} (client)' was disposed without first being removed with the input manager!
+44845:12-25 07:39:07.668   522   912 W InputManager-JNI: Input channel object '1b4b81a com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity (client)' was disposed without first being removed with the input manager!
+44848:12-25 07:39:07.676   522   548 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 209038556)
+44849:12-25 07:39:07.677   522  2651 W InputManager-JNI: Input channel object 'Letterbox_fullWindow_ActivityRecord{f8ecd4f u0 com.ry4nyeo.dockby/.MainActivity t8} (client)' was disposed without first being removed with the input manager!
+45032:12-25 07:39:08.324   522   539 W ziparchive: Unable to open '/data/app/~~vDUZqMPxWtrNrjA8g1C7Dg==/com.ry4nyeo.dockby-48iFO-G6dm7mGn6-Ium8Vg==/base.dm': No such file or directory
+45043:12-25 07:39:08.637   522  1974 W InputManager-JNI: Input channel object '89de9da Splash Screen com.ry4nyeo.dockby (client)' was disposed without first being removed with the input manager!
+45286:12-25 07:39:12.354   522  2643 W InputManager-JNI: Input channel object 'aa25230 com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity (client)' was disposed without first being removed with the input manager!
+45288:12-25 07:39:12.361   522  2643 W InputManager-JNI: Input channel object 'Letterbox_fullWindow_ActivityRecord{691aece u0 com.ry4nyeo.dockby/.MainActivity t8} (client)' was disposed without first being removed with the input manager!
+45443:12-25 07:39:14.394   522  1974 W ActivityTaskManager: Background activity start for com.ry4nyeo.dockby allowed because SYSTEM_ALERT_WINDOW permission is granted.
+45712:12-25 07:39:14.685   522   539 W ziparchive: Unable to open '/data/app/~~vDUZqMPxWtrNrjA8g1C7Dg==/com.ry4nyeo.dockby-48iFO-G6dm7mGn6-Ium8Vg==/base.dm': No such file or directory
+46381:12-25 07:39:22.601  5343  5343 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@903a3b0
+46383:12-25 07:39:22.640   522  2403 W InputManager-JNI: Input channel object '715cb21 com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity (client)' was disposed without first being removed with the input manager!
+46384:12-25 07:39:22.650   522  2403 W InputManager-JNI: Input channel object 'Letterbox_fullWindow_ActivityRecord{3a46f0e u0 com.ry4nyeo.dockby/.StandbyActivity t12} (client)' was disposed without first being removed with the input manager!
+46585:12-25 07:39:24.453   522  2643 W InputManager-JNI: Input channel object '60bf580 Splash Screen com.ry4nyeo.dockby (client)' was disposed without first being removed with the input manager!
+46594:12-25 07:39:24.809   522   539 W ziparchive: Unable to open '/data/app/~~vDUZqMPxWtrNrjA8g1C7Dg==/com.ry4nyeo.dockby-48iFO-G6dm7mGn6-Ium8Vg==/base.dm': No such file or directory
+46600:12-25 07:39:24.823   522  2642 W InputManager-JNI: Input channel object '4048699 Splash Screen com.ry4nyeo.dockby (client)' was disposed without first being removed with the input manager!
+46733:12-25 07:39:29.340  5343  5343 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@dfa98a0
+46737:12-25 07:39:29.345   522  2630 W InputManager-JNI: Input channel object 'e8af958 com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity (client)' was disposed without first being removed with the input manager!
+46738:12-25 07:39:29.348   522  2403 W InputManager-JNI: Input channel object 'Letterbox_fullWindow_ActivityRecord{1e8b3c8 u0 com.ry4nyeo.dockby/.StandbyActivity t14} (client)' was disposed without first being removed with the input manager!
+47591:12-25 07:39:30.526   522  2470 W ActivityTaskManager: Background activity start for com.ry4nyeo.dockby allowed because SYSTEM_ALERT_WINDOW permission is granted.
+47823:12-25 07:39:30.739   522   539 W ziparchive: Unable to open '/data/app/~~vDUZqMPxWtrNrjA8g1C7Dg==/com.ry4nyeo.dockby-48iFO-G6dm7mGn6-Ium8Vg==/base.dm': No such file or directory
+48087:12-25 07:39:37.331  5343  5343 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@e361656
+48088:12-25 07:39:37.333   522  2470 W InputManager-JNI: Input channel object '721afac com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity (client)' was disposed without first being removed with the input manager!
+48095:12-25 07:39:37.349   522  2630 W InputManager-JNI: Input channel object 'Letterbox_fullWindow_ActivityRecord{9e27b25 u0 com.ry4nyeo.dockby/.StandbyActivity t15} (client)' was disposed without first being removed with the input manager!
+48438:12-25 07:39:54.154   522   566 E ActivityTaskManager: setVisibility=true while transition is not collecting or finishing ActivityRecord{d406168 u0 com.ry4nyeo.dockby/.MainActivity t13} caller=com.android.server.wm.ActivityRecord.setVisibility:5287 com.android.server.wm.TaskFragment.resumeTopActivity:1393 com.android.server.wm.Task.resumeTopActivityInnerLocked:5044 com.android.server.wm.Task.resumeTopActivityUncheckedLocked:4974 com.android.server.wm.Task.resumeTopActivityUncheckedLocked:5025 com.android.server.wm.RootWindowContainer.lambda$applySleepTokens$20:2428 com.android.server.wm.RootWindowContainer.$r8$lambda$9xL80GDJRExKql35hTmQVg_ieD8:0 com.android.server.wm.RootWindowContainer$$ExternalSyntheticLambda10.accept:0 
+49050:12-25 07:39:58.459   522  2403 W ActivityTaskManager: Background activity start for com.ry4nyeo.dockby allowed because SYSTEM_ALERT_WINDOW permission is granted.
+49405:12-25 07:39:59.023   522   539 W ziparchive: Unable to open '/data/app/~~vDUZqMPxWtrNrjA8g1C7Dg==/com.ry4nyeo.dockby-48iFO-G6dm7mGn6-Ium8Vg==/base.dm': No such file or directory
+49987:12-25 07:40:07.996  5343  5343 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@751802
+49996:12-25 07:40:08.039   522  1170 W InputManager-JNI: Input channel object 'f3901a com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity (client)' was disposed without first being removed with the input manager!
+49997:12-25 07:40:08.042   522   535 W InputManager-JNI: Input channel object 'Letterbox_fullWindow_ActivityRecord{6d5454f u0 com.ry4nyeo.dockby/.StandbyActivity t16} (client)' was disposed without first being removed with the input manager!
+50178:12-25 07:40:19.780   522  1391 W ActivityTaskManager: Background activity start for com.ry4nyeo.dockby allowed because SYSTEM_ALERT_WINDOW permission is granted.
+50532:12-25 07:40:20.340   522   539 W ziparchive: Unable to open '/data/app/~~vDUZqMPxWtrNrjA8g1C7Dg==/com.ry4nyeo.dockby-48iFO-G6dm7mGn6-Ium8Vg==/base.dm': No such file or directory
+50995:12-25 07:40:26.984  5343  5343 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@57389f8
+51008:12-25 07:40:27.089   522   535 W InputManager-JNI: Input channel object 'e9e44a4 com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity (client)' was disposed without first being removed with the input manager!
+51009:12-25 07:40:27.092   522   535 W InputManager-JNI: Input channel object 'Letterbox_fullWindow_ActivityRecord{1e5157 u0 com.ry4nyeo.dockby/.StandbyActivity t17} (client)' was disposed without first being removed with the input manager!
+51386:12-25 07:40:38.833   522  1170 W ActivityTaskManager: Background activity start for com.ry4nyeo.dockby allowed because SYSTEM_ALERT_WINDOW permission is granted.
+51624:12-25 07:40:39.056   522   539 W ziparchive: Unable to open '/data/app/~~vDUZqMPxWtrNrjA8g1C7Dg==/com.ry4nyeo.dockby-48iFO-G6dm7mGn6-Ium8Vg==/base.dm': No such file or directory
+52179:12-25 07:40:52.254  5343  5343 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@9e3799c
+52181:12-25 07:40:52.292   522  2295 W InputManager-JNI: Input channel object '60808e8 com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity (client)' was disposed without first being removed with the input manager!
+52182:12-25 07:40:52.312   522  2064 W InputManager-JNI: Input channel object 'Letterbox_fullWindow_ActivityRecord{4b1ea7a u0 com.ry4nyeo.dockby/.StandbyActivity t18} (client)' was disposed without first being removed with the input manager!
+52246:12-25 07:40:58.627   522  1663 W InputManager-JNI: Input channel object 'a6ef212 com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity (client)' was disposed without first being removed with the input manager!
+52249:12-25 07:40:58.632   522  1170 W InputManager-JNI: Input channel object 'Letterbox_fullWindow_ActivityRecord{d406168 u0 com.ry4nyeo.dockby/.MainActivity t13} (client)' was disposed without first being removed with the input manager!
+52250:12-25 07:40:58.632   522   548 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 28088870)
+52286:12-25 07:40:59.172   522   539 W ziparchive: Unable to open '/data/app/~~vDUZqMPxWtrNrjA8g1C7Dg==/com.ry4nyeo.dockby-48iFO-G6dm7mGn6-Ium8Vg==/base.dm': No such file or directory
+52288:12-25 07:40:59.182   522  1663 W InputManager-JNI: Input channel object '3cb616b Splash Screen com.ry4nyeo.dockby (client)' was disposed without first being removed with the input manager!
+52640:12-25 07:41:08.049   522  1843 W ActivityTaskManager: Background activity start for com.ry4nyeo.dockby allowed because SYSTEM_ALERT_WINDOW permission is granted.
+52976:12-25 07:41:08.571   522   539 W ziparchive: Unable to open '/data/app/~~vDUZqMPxWtrNrjA8g1C7Dg==/com.ry4nyeo.dockby-48iFO-G6dm7mGn6-Ium8Vg==/base.dm': No such file or directory
+53562:12-25 07:41:19.888  5343  5343 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@6684f05
+53586:12-25 07:41:19.915   522  2253 W InputManager-JNI: Input channel object '63fb6ac com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity (client)' was disposed without first being removed with the input manager!
+53587:12-25 07:41:19.917   522  2253 W InputManager-JNI: Input channel object 'Letterbox_fullWindow_ActivityRecord{7bb1cc1 u0 com.ry4nyeo.dockby/.StandbyActivity t19} (client)' was disposed without first being removed with the input manager!
+54297:12-25 07:41:40.527   522  2295 W InputManager-JNI: Input channel object '62f7a3f com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity (client)' was disposed without first being removed with the input manager!
+54298:12-25 07:41:40.543   522   548 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 7238629)
+54466:12-25 07:41:41.503   522   539 W ziparchive: Unable to open '/data/app/~~vDUZqMPxWtrNrjA8g1C7Dg==/com.ry4nyeo.dockby-48iFO-G6dm7mGn6-Ium8Vg==/base.dm': No such file or directory
+54468:12-25 07:41:41.515   522  2064 W InputManager-JNI: Input channel object 'a802ca9 Splash Screen com.ry4nyeo.dockby (client)' was disposed without first being removed with the input manager!
+55287:12-25 07:41:57.989   522  2064 W InputManager-JNI: Input channel object 'b9d3389 com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity (client)' was disposed without first being removed with the input manager!
+55289:12-25 07:41:57.993   522   548 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 19144407)
+55290:12-25 07:41:57.994   522   535 W InputManager-JNI: Input channel object 'Letterbox_fullWindow_ActivityRecord{3662e56 u0 com.ry4nyeo.dockby/.MainActivity t13} (client)' was disposed without first being removed with the input manager!
+55462:12-25 07:41:58.894   522   539 W ziparchive: Unable to open '/data/app/~~vDUZqMPxWtrNrjA8g1C7Dg==/com.ry4nyeo.dockby-48iFO-G6dm7mGn6-Ium8Vg==/base.dm': No such file or directory
+55481:12-25 07:41:59.185   522  2295 W InputManager-JNI: Input channel object '88bb073 Splash Screen com.ry4nyeo.dockby (client)' was disposed without first being removed with the input manager!
+56212:12-25 07:42:06.458   522  2064 W ActivityTaskManager: Background activity start for com.ry4nyeo.dockby allowed because SYSTEM_ALERT_WINDOW permission is granted.
+56456:12-25 07:42:06.709   522   539 W ziparchive: Unable to open '/data/app/~~vDUZqMPxWtrNrjA8g1C7Dg==/com.ry4nyeo.dockby-48iFO-G6dm7mGn6-Ium8Vg==/base.dm': No such file or directory
+57701:12-25 07:42:30.085  5343  5343 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@a5ff166
+57703:12-25 07:42:30.090   522   911 W InputManager-JNI: Input channel object '4451d5c com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity (client)' was disposed without first being removed with the input manager!
+57704:12-25 07:42:30.094   522   911 W InputManager-JNI: Input channel object 'Letterbox_fullWindow_ActivityRecord{4c705da u0 com.ry4nyeo.dockby/.StandbyActivity t20} (client)' was disposed without first being removed with the input manager!
+57719:12-25 07:42:30.283   522  2253 W InputManager-JNI: Input channel object 'c83190 com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity (client)' was disposed without first being removed with the input manager!
+57720:12-25 07:42:30.310   522  2253 W InputManager-JNI: Input channel object 'Letterbox_fullWindow_ActivityRecord{18d96c4 u0 com.ry4nyeo.dockby/.MainActivity t13} (client)' was disposed without first being removed with the input manager!
+57722:12-25 07:42:30.313   522   548 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 215030189)
+57760:12-25 07:42:30.902   522   539 W ziparchive: Unable to open '/data/app/~~vDUZqMPxWtrNrjA8g1C7Dg==/com.ry4nyeo.dockby-48iFO-G6dm7mGn6-Ium8Vg==/base.dm': No such file or directory
+57762:12-25 07:42:30.944   522  2647 W InputManager-JNI: Input channel object 'a45128f Splash Screen com.ry4nyeo.dockby (client)' was disposed without first being removed with the input manager!
+58064:12-25 07:42:39.833   522  2253 W ActivityTaskManager: Background activity start for com.ry4nyeo.dockby allowed because SYSTEM_ALERT_WINDOW permission is granted.
+58309:12-25 07:42:40.062   522   539 W ziparchive: Unable to open '/data/app/~~vDUZqMPxWtrNrjA8g1C7Dg==/com.ry4nyeo.dockby-48iFO-G6dm7mGn6-Ium8Vg==/base.dm': No such file or directory
+58814:12-25 07:42:52.437  5343  5343 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=com.ry4nyeo.dockby.StandbyActivity$$ExternalSyntheticLambda5@25da5b7
+58816:12-25 07:42:52.468   522  2253 W InputManager-JNI: Input channel object 'e894dcf com.ry4nyeo.dockby/com.ry4nyeo.dockby.StandbyActivity (client)' was disposed without first being removed with the input manager!
+58817:12-25 07:42:52.478   522  2253 W InputManager-JNI: Input channel object 'Letterbox_fullWindow_ActivityRecord{65d0b00 u0 com.ry4nyeo.dockby/.StandbyActivity t21} (client)' was disposed without first being removed with the input manager!
+58828:12-25 07:42:52.654   522  2642 W InputManager-JNI: Input channel object '33e24d9 com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity (client)' was disposed without first being removed with the input manager!
+58848:12-25 07:42:52.696   522   548 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 7751219)
+58862:12-25 07:42:53.094   522   539 W ziparchive: Unable to open '/data/app/~~vDUZqMPxWtrNrjA8g1C7Dg==/com.ry4nyeo.dockby-48iFO-G6dm7mGn6-Ium8Vg==/base.dm': No such file or directory
+58866:12-25 07:42:53.170   522  2253 W InputManager-JNI: Input channel object 'b8a8b09 Splash Screen com.ry4nyeo.dockby (client)' was disposed without first being removed with the input manager!
+59449:12-25 07:43:09.786   522  2643 W InputManager-JNI: Input channel object '9674bd4 com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity (client)' was disposed without first being removed with the input manager!
+59450:12-25 07:43:09.789   522   548 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 245832386)
+59484:12-25 07:43:10.264   522   539 W ziparchive: Unable to open '/data/app/~~vDUZqMPxWtrNrjA8g1C7Dg==/com.ry4nyeo.dockby-48iFO-G6dm7mGn6-Ium8Vg==/base.dm': No such file or directory
+59489:12-25 07:43:10.303   522  2470 W InputManager-JNI: Input channel object '51c2287 Splash Screen com.ry4nyeo.dockby (client)' was disposed without first being removed with the input manager!
+63517:12-25 07:43:36.860   522  2642 W InputManager-JNI: Input channel object 'f5cdb7f com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity (client)' was disposed without first being removed with the input manager!
+63519:12-25 07:43:36.871   522   548 W UsageStatsService: Unexpected activity event reported! (com.ry4nyeo.dockby/com.ry4nyeo.dockby.MainActivity event : 23 instanceId : 176801451)
+63695:12-25 07:43:37.529   522   539 W ziparchive: Unable to open '/data/app/~~vDUZqMPxWtrNrjA8g1C7Dg==/com.ry4nyeo.dockby-48iFO-G6dm7mGn6-Ium8Vg==/base.dm': No such file or directory
+63699:12-25 07:43:37.721   522  1663 W InputManager-JNI: Input channel object 'df531bf Splash Screen com.ry4nyeo.dockby (client)' was disposed without first being removed with the input manager!

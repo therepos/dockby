@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ry4nyeo.dockby.OpenRulesTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-25T07:28:28.787Z" hostname="ip-10-0-140-193" time="0.022">
+  <properties/>
+  <testcase name="opensOnBatteryOnceStillUncoveredAndCharged" classname="com.ry4nyeo.dockby.OpenRulesTest" time="0.001"/>
+  <testcase name="reasonsOnlyANewEventCanChangeAreNotRetried" classname="com.ry4nyeo.dockby.OpenRulesTest" time="0.01"/>
+  <testcase name="stopsWaitingIfTheNoticeNeverComes" classname="com.ry4nyeo.dockby.OpenRulesTest" time="0.0"/>
+  <testcase name="givesTheLastAttemptTimeToAppearThenTriesAgainAFewTimes" classname="com.ry4nyeo.dockby.OpenRulesTest" time="0.007"/>
+  <testcase name="staysShutDuringACall" classname="com.ry4nyeo.dockby.OpenRulesTest" time="0.0"/>
+  <testcase name="anOldOffNoticeDoesNotCountForTheNextTimeTheScreenGoesOff" classname="com.ry4nyeo.dockby.OpenRulesTest" time="0.0"/>
+  <testcase name="onAChargerAShortRestIsEnough" classname="com.ry4nyeo.dockby.OpenRulesTest" time="0.0"/>
+  <testcase name="waitsForAPhoneThatLocksAMomentAfterItsScreenGoesOff" classname="com.ry4nyeo.dockby.OpenRulesTest" time="0.0"/>
+  <testcase name="waitsWhileTheScreenIsStillSwitchingOff" classname="com.ry4nyeo.dockby.OpenRulesTest" time="0.0"/>
+  <testcase name="screenCountsAsSwitchingOffUntilTheSystemSaysItIsOff" classname="com.ry4nyeo.dockby.OpenRulesTest" time="0.0"/>
+  <testcase name="staysShutWhileCoveredEvenOnACharger" classname="com.ry4nyeo.dockby.OpenRulesTest" time="0.0"/>
+  <testcase name="opensWhenLockedAndRestingOnACharger" classname="com.ry4nyeo.dockby.OpenRulesTest" time="0.0"/>
+  <testcase name="staysShutWhenTheUserSaidSo" classname="com.ry4nyeo.dockby.OpenRulesTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

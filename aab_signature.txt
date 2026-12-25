@@ -1,0 +1,25 @@
+Signer #1
+
+Certificate #1
+Owner CN=Dockby, O=ry4nyeo, C=SG
+Issuer CN=Dockby, O=ry4nyeo, C=SG
+Serial number 8e51dc9eb642d076
+Valid from Sun Dec 06 081953 UTC 2026 until Thu Apr 23 081953 UTC 2054
+Certificate fingerprints
+	 SHA1 5C4C91F0057408453C424A21525F7F64A82DA0E9
+	 SHA256 43C27067FA71C92A0BA2DF438E6A0F122A1DE93F99E55A1D007811AFCFE12A2F
+Signature algorithm name SHA384withRSA
+Subject Public Key Algorithm 2048-bit RSA key
+Version 3
+
+Extensions 
+
+#1 ObjectId 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000 B5 C3 61 6C 9A 87 83 9A   95 79 BD F0 06 B5 AB C6  ..al.....y......
+0010 B2 BD A7 DF                                        ....
+]
+]
+
+

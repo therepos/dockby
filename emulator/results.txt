@@ -1,0 +1,34 @@
+notice_shown: yes
+notice_decline_stays_in_app: topResumedActivity=ActivityRecord{1df05b6 u0 com.ry4nyeo.dockby/.MainActivity t8}
+notice_agree_opens_setting: topResumedActivity=ActivityRecord{d812c45 u0 com.android.settings/.Settings$NotificationAccessSettingsActivity t8}
+battery_button_opens_settings: topResumedActivity=ActivityRecord{cdbe3a3 u0 com.android.settings/.spa.SpaActivity t8}
+alarm_button_opens_settings: topResumedActivity=ActivityRecord{6000178 u0 com.android.settings/.spa.SpaActivity t8}
+privacy_link_present: yes
+swipe_clear: notifications before=9 after=8
+pomodoro_background_notification: records mentioning the app=2
+auto_open_landscape: topResumedActivity=ActivityRecord{16cb7b4 u0 com.ry4nyeo.dockby/.StandbyActivity t10}
+after_home_screen_closed: topResumedActivity=ActivityRecord{3dfca01 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+reopen_after_settings_change: topResumedActivity=ActivityRecord{687fcf4 u0 com.ry4nyeo.dockby/.StandbyActivity t11}
+reopen_second_time: topResumedActivity=ActivityRecord{3a46f0e u0 com.ry4nyeo.dockby/.StandbyActivity t12}
+reopen_after_locking_on_preview: topResumedActivity=ActivityRecord{9e27b25 u0 com.ry4nyeo.dockby/.StandbyActivity t15}
+stays_off_after_power_button:  mWakefulness=Asleep
+stays_off_after_charger_drop_out: 
+reopen_after_unlock: topResumedActivity=ActivityRecord{6d5454f u0 com.ry4nyeo.dockby/.StandbyActivity t16}
+charger_stays_shut_when_covered: 
+charger_opens_when_uncovered: topResumedActivity=ActivityRecord{1e5157 u0 com.ry4nyeo.dockby/.StandbyActivity t17}
+auto_close_on_unplug: topResumedActivity=ActivityRecord{3dfca01 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+auto_open_upright: topResumedActivity=ActivityRecord{4b1ea7a u0 com.ry4nyeo.dockby/.StandbyActivity t18}
+auto_close_when_flat: topResumedActivity=ActivityRecord{3dfca01 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+battery_open_when_still: topResumedActivity=ActivityRecord{7bb1cc1 u0 com.ry4nyeo.dockby/.StandbyActivity t19}
+battery_close_when_picked_up: topResumedActivity=ActivityRecord{3dfca01 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+battery_stays_shut_below_20: 
+battery_option_off_stays_shut: 
+flat_open_on_charger: topResumedActivity=ActivityRecord{4c705da u0 com.ry4nyeo.dockby/.StandbyActivity t20}
+flat_battery_open_when_still: topResumedActivity=ActivityRecord{65d0b00 u0 com.ry4nyeo.dockby/.StandbyActivity t21}
+flat_battery_needs_flat_option: 
+info_during_call: topResumedActivity=ActivityRecord{e0a3d23 u0 com.google.android.dialer/com.android.incallui.LegacyInCallActivity t22} - mode (internal) = NORMAL
+cutout_kept_clear: cutout=128 sideways_left=212 upright_top=160
+screens_rendered: ok
+fatal_exceptions_in_log: 0
+app_not_responding: 0
+opened_while_screen_switching_off: 0

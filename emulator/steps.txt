@@ -1,0 +1,316 @@
+Performing Streamed Install
+Success
+[07:30:57] android 14 api 34
+[07:30:57] open: digital,nopomo,nocity,autoapps,focus25
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.ry4nyeo.dockby/.MainActivity
+TotalTime: 1597
+WaitTime: 1663
+Complete
+[07:31:07] tap 'Open notification access' at 374 1076
+00_notification_notice: 4 labelled nodes
+[07:31:16] captured 00_notification_notice
+[07:31:18] tap 'No thanks' at 667 1645
+topResumedActivity=ActivityRecord{1df05b6 u0 com.ry4nyeo.dockby/.MainActivity t8}
+[07:31:22] tap 'Open notification access' at 374 1076
+[07:31:26] tap 'Agree' at 889 1645
+topResumedActivity=ActivityRecord{d812c45 u0 com.android.settings/.Settings$NotificationAccessSettingsActivity t8}
+00b_notification_access_setting: 9 labelled nodes
+[07:31:36] captured 00b_notification_access_setting
+[07:31:39] posting sample notifications
+posting:
+  Notification(channel=shell_cmd shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x0 color=0x00000000 vis=PRIVATE)
+posting:
+  Notification(channel=shell_cmd shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x0 color=0x00000000 vis=PRIVATE)
+posting:
+  Notification(channel=shell_cmd shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x0 color=0x00000000 vis=PRIVATE)
+posting:
+  Notification(channel=shell_cmd shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x0 color=0x00000000 vis=PRIVATE)
+posting:
+  Notification(channel=shell_cmd shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x0 color=0x00000000 vis=PRIVATE)
+[07:31:41] open: digital,nopomo,nocity,autoapps,focus25
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.ry4nyeo.dockby/.MainActivity
+TotalTime: 719
+WaitTime: 722
+Complete
+01_setup: 17 labelled nodes
+[07:31:52] captured 01_setup
+[07:32:00] tap 'Open Dockby in settings' at 362 1484
+topResumedActivity=ActivityRecord{cdbe3a3 u0 com.android.settings/.spa.SpaActivity t8}
+01b_battery_app_settings: 18 labelled nodes
+[07:32:09] captured 01b_battery_app_settings
+01c_setup_timer_step: 18 labelled nodes
+[07:32:17] captured 01c_setup_timer_step
+[07:32:19] tap 'Allow alarms and reminders' at 413 2024
+topResumedActivity=ActivityRecord{6000178 u0 com.android.settings/.spa.SpaActivity t8}
+01d_alarms_and_reminders_setting: 6 labelled nodes
+[07:32:28] captured 01d_alarms_and_reminders_setting
+01e_setup_privacy: 16 labelled nodes
+[07:33:00] captured 01e_setup_privacy
+[07:33:00] open: digital,nopomo,nocity,landscape,demo,standby
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.ry4nyeo.dockby/.StandbyActivity
+TotalTime: 1729
+WaitTime: 1733
+Complete
+02_land_digital: 29 labelled nodes
+[07:33:12] captured 02_land_digital
+[07:33:12] open: digital,pomo,city,pomoreset,landscape,demo,standby
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.ry4nyeo.dockby/.StandbyActivity
+WaitTime: 1182
+Complete
+03_land_digital_pomodoro: 34 labelled nodes
+[07:33:24] captured 03_land_digital_pomodoro
+[07:33:24] open: analog,nopomo,city,landscape,demo,standby
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.ry4nyeo.dockby/.StandbyActivity
+WaitTime: 1877
+Complete
+04_land_analog: 27 labelled nodes
+[07:33:36] captured 04_land_analog
+[07:33:36] open: analog,pomo,city,pomostart,landscape,demo,standby
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.ry4nyeo.dockby/.StandbyActivity
+WaitTime: 961
+Complete
+05_land_analog_pomodoro_running: 32 labelled nodes
+[07:33:51] captured 05_land_analog_pomodoro_running
+[07:33:54] tap 'Pomodoro timer' at 922 306
+06_pomodoro_after_tap: 32 labelled nodes
+[07:34:00] captured 06_pomodoro_after_tap
+[07:34:02] tap 'Short break' at 929 614
+07_pomodoro_short_break_selected: 32 labelled nodes
+[07:34:09] captured 07_pomodoro_short_break_selected
+[07:34:11] tap 'Lock touches' at 2284 95
+08_locked: 32 labelled nodes
+[07:34:16] captured 08_locked
+[07:34:18] tap 'Jia Hui' at 1775 247
+topResumedActivity=ActivityRecord{be0f9d7 u0 com.ry4nyeo.dockby/.StandbyActivity t9}
+09_locked_after_tap: 32 labelled nodes
+[07:34:25] captured 09_locked_after_tap
+[07:34:27] hold 'Touches locked' at 2284 95
+10_unlocked: 32 labelled nodes
+[07:34:34] captured 10_unlocked
+[07:34:36] swipe card from 1775,247
+11_after_swipe_demo: 32 labelled nodes
+[07:34:43] captured 11_after_swipe_demo
+[07:34:43] open: digital,nopomo,city,portrait,demo,standby
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.ry4nyeo.dockby/.StandbyActivity
+WaitTime: 1053
+Complete
+12_port_digital: 35 labelled nodes
+[07:34:54] captured 12_port_digital
+[07:34:54] open: digital,pomo,city,pomoreset,portrait,demo,standby
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.ry4nyeo.dockby/.StandbyActivity
+WaitTime: 545
+Complete
+13_port_digital_pomodoro: 34 labelled nodes
+[07:35:05] captured 13_port_digital_pomodoro
+[07:35:05] open: analog,pomo,city,portrait,demo,standby
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.ry4nyeo.dockby/.StandbyActivity
+WaitTime: 499
+Complete
+14_port_analog_pomodoro: 32 labelled nodes
+[07:35:16] captured 14_port_analog_pomodoro
+[07:35:16] open: analog,nopomo,nocity,portrait,demo,standby
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.ry4nyeo.dockby/.StandbyActivity
+WaitTime: 451
+Complete
+15_port_analog: 27 labelled nodes
+[07:35:27] captured 15_port_analog
+[07:35:27] open: digital,nopomo,nocity,shellapps,landscape,standby
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.ry4nyeo.dockby/.StandbyActivity
+WaitTime: 588
+Complete
+16_real_notifications: 22 labelled nodes
+[07:35:38] captured 16_real_notifications
+17_real_after_swipe: 22 labelled nodes
+[07:35:48] captured 17_real_after_swipe
+[07:35:48] open: digital,pomo,nocity,short1,pomostart,landscape,demo,standby
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.ry4nyeo.dockby/.StandbyActivity
+WaitTime: 1078
+Complete
+18_pomodoro_one_minute_running: 33 labelled nodes
+[07:36:03] captured 18_pomodoro_one_minute_running
+19_pomodoro_after_time_up: 33 labelled nodes
+[07:37:13] captured 19_pomodoro_after_time_up
+[07:37:13] open: short1,pomostart
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.ry4nyeo.dockby/.MainActivity
+TotalTime: 574
+WaitTime: 580
+Complete
+[07:38:22] open: focus25,nopomo
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.ry4nyeo.dockby/.MainActivity
+TotalTime: 430
+WaitTime: 433
+Complete
+OK
+OK
+topResumedActivity=ActivityRecord{16cb7b4 u0 com.ry4nyeo.dockby/.StandbyActivity t10}
+  mWakefulness=Awake
+21_auto_open_landscape: 22 labelled nodes
+[07:38:45] captured 21_auto_open_landscape
+topResumedActivity=ActivityRecord{3dfca01 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+[07:38:48] open: analog,pomo
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.ry4nyeo.dockby/.MainActivity
+TotalTime: 708
+WaitTime: 712
+Complete
+topResumedActivity=ActivityRecord{687fcf4 u0 com.ry4nyeo.dockby/.StandbyActivity t11}
+21b_reopen_after_settings_change: 25 labelled nodes
+[07:39:04] captured 21b_reopen_after_settings_change
+[07:39:07] open: digital,nopomo
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.ry4nyeo.dockby/.MainActivity
+TotalTime: 693
+WaitTime: 696
+Complete
+topResumedActivity=ActivityRecord{3a46f0e u0 com.ry4nyeo.dockby/.StandbyActivity t12}
+[07:39:23] open: digital,nopomo,standby
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.ry4nyeo.dockby/.StandbyActivity
+TotalTime: 1232
+WaitTime: 1246
+Complete
+topResumedActivity=ActivityRecord{9e27b25 u0 com.ry4nyeo.dockby/.StandbyActivity t15}
+topResumedActivity=ActivityRecord{6d5454f u0 com.ry4nyeo.dockby/.StandbyActivity t16}
+OK
+OK
+topResumedActivity=ActivityRecord{1e5157 u0 com.ry4nyeo.dockby/.StandbyActivity t17}
+topResumedActivity=ActivityRecord{3dfca01 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+OK
+topResumedActivity=ActivityRecord{4b1ea7a u0 com.ry4nyeo.dockby/.StandbyActivity t18}
+23_auto_open_upright: 27 labelled nodes
+[07:40:50] captured 23_auto_open_upright
+OK
+topResumedActivity=ActivityRecord{3dfca01 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+[07:40:58] open: onbattery,noflat,digital,nopomo
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.ry4nyeo.dockby/.MainActivity
+TotalTime: 584
+WaitTime: 586
+Complete
+OK
+OK
+topResumedActivity=ActivityRecord{7bb1cc1 u0 com.ry4nyeo.dockby/.StandbyActivity t19}
+25_on_battery: 22 labelled nodes
+[07:41:19] captured 25_on_battery
+OK
+topResumedActivity=ActivityRecord{3dfca01 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+OK
+[07:41:40] open: nobattery
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.ry4nyeo.dockby/.MainActivity
+TotalTime: 1014
+WaitTime: 1017
+Complete
+[07:41:58] open: flat
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.ry4nyeo.dockby/.MainActivity
+TotalTime: 914
+WaitTime: 918
+Complete
+OK
+topResumedActivity=ActivityRecord{4c705da u0 com.ry4nyeo.dockby/.StandbyActivity t20}
+29_flat_on_charger: 28 labelled nodes
+[07:42:17] captured 29_flat_on_charger
+[07:42:19] tap 'Rotate layout' at 838 223
+30_flat_after_rotate: 23 labelled nodes
+[07:42:28] captured 30_flat_after_rotate
+[07:42:30] open: flat,onbattery
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.ry4nyeo.dockby/.MainActivity
+TotalTime: 677
+WaitTime: 678
+Complete
+OK
+OK
+topResumedActivity=ActivityRecord{65d0b00 u0 com.ry4nyeo.dockby/.StandbyActivity t21}
+30b_flat_on_battery: 28 labelled nodes
+[07:42:50] captured 30b_flat_on_battery
+[07:42:52] open: noflat,onbattery
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.ry4nyeo.dockby/.MainActivity
+TotalTime: 499
+WaitTime: 512
+Complete
+[07:43:10] open: noflat,nobattery
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.ry4nyeo.dockby/.MainActivity
+TotalTime: 508
+WaitTime: 511
+Complete
+OK
+OK
+topResumedActivity=ActivityRecord{e0a3d23 u0 com.google.android.dialer/com.android.incallui.LegacyInCallActivity t22}
+30c_during_call: 7 labelled nodes
+[07:43:32] captured 30c_during_call
+OK
+[07:43:37] open: noflat,nobattery
+Starting: Intent { flg=0x8000 cmp=com.ry4nyeo.dockby/.MainActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.ry4nyeo.dockby/.MainActivity
+TotalTime: 690
+WaitTime: 692
+Complete
+[07:43:39] camera cut-out depth: 128 px
+[07:43:40] crashes in other apps: none
+[07:43:40] done
