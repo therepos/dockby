@@ -115,8 +115,8 @@ Google Play is planned (see Status).
 - Checked only in the emulator, not yet on the owner's phone: lying flat with the
   rotate button, the pomodoro chime and vibration, work-profile notifications, and Samsung's pages for setup
   steps 4 and 5.
-- Open question for the owner: the analog hands pass over the date and second-city windows; drawing the windows
-  above the hands is an option.
+- Decided by the owner: the analog hands stay drawn over the date and second-city windows. With the windows on
+  top the hands nearly vanish at times like 9:15.
 - Google Play: publishing free as threeminuteslab (registered with ACRA) through a US$25 organisation account,
   which needs a D-U-N-S number and avoids the 12-tester rule. The app side is ready (`store/`). Waiting on the
   owner: the D-U-N-S number, the Play Console account, and moving `com.ry4nyeo.dockby` out of the
